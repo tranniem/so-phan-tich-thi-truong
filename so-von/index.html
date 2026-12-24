@@ -477,7 +477,7 @@ function donut(data,center){
       s+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${L} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${L} 0 ${x4} ${y4}Z" fill="${d.c}"><title>${esc(d.l)}: ${(f*100).toFixed(1)}%</title></path>`}
     a0+=f*Math.PI*2});
   const lg=data.filter(d=>d.v>0).sort((a,b)=>b.v-a.v).map(d=>`<div><span class="sw" style="background:${d.c}"></span>${esc(d.l)}<span class="n">${pct(d.v/tot*100,false)}</span></div>`).join('');
-  return`<div class="donutwrap"><svg viewBox="0 0 190 190">${s}<text x="95" y="90" text-anchor="middle" font-size="11">${esc(center[0])}</text><text x="95" y="110" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--tx)">${esc(center[1])}</text></svg><div class="legend">${lg}</div></div>`;
+  return`<div class="donutwrap"><svg viewBox="0 0 190 190">${s}<text x="95" y="90" text-anchor="middle" font-size="11">${esc(center[0])}</text><text x="95" y="110" text-anchor="middle" font-size="${String(center[1]).length>10?12:15}" font-weight="800" style="fill:var(--tx)">${esc(center[1])}</text></svg><div class="legend">${lg}</div></div>`;
 }
 function lineChart(pts,base,c0){
   if(pts.length<2)return'<div class="empty">Chưa đủ dữ liệu để vẽ: cần ít nhất 2 mốc trong kỳ đang xem</div>';
@@ -558,7 +558,7 @@ function dash(){
   <div class="tw"><table><thead><tr><th>Ví</th><th class="num">Vốn hiện tại</th><th class="num">Lãi/lỗ đã chốt · ${pl}</th><th class="num">Thắng %</th><th class="num">Hệ số LN</th><th class="num">R TB</th><th class="num">Đang mở</th><th class="num">Rủi ro treo</th></tr></thead>
   <tbody>${['spotCR'].map(accRow).join('')}</tbody></table></div>
   <div class="grid g2 sec">
-    <div class="card"><h3>📈 Đường vốn <span style="margin-left:auto">${seg([['total','Toàn bộ'],['hold','Dài hạn'],['spotCR','Lướt spot']],F.eq,'setEq')}</span></h3>${lineChart(E.pts,E.base,Ec)}<div class="small muted">Sụt giảm tối đa${Pd.y!=='all'?' trong '+pl:''}: <b class="down">${pct(-E.mdd,false)}</b>${F.eq==='total'?' · Toàn bộ = dài hạn + ví lướt spot; đường ngang = '+(Pd.y==='all'?'tổng vốn đã bỏ vào':'giá trị đầu kỳ'):F.eq==='hold'?' · ghi theo giá bạn cập nhật mỗi ngày mở sổ':''}</div></div>
+    <div class="card"><h3>📈 Đường vốn <span style="margin-left:auto">${seg([['total','Toàn bộ'],['hold','Dài hạn'],['spotCR','Lướt spot']],F.eq,'setEq')}</span></h3>${lineChart(E.pts,E.base,Ec)}<div class="small muted">Sụt giảm tối đa${Pd.y!=='all'?' trong '+pl:''}: <b class="down">${pct(E.mdd?-E.mdd:0,false)}</b>${F.eq==='total'?' · Toàn bộ = dài hạn + ví lướt spot; đường ngang = '+(Pd.y==='all'?'tổng vốn đã bỏ vào':'giá trị đầu kỳ'):F.eq==='hold'?' · ghi theo giá bạn cập nhật mỗi ngày mở sổ':''}</div></div>
     <div class="card"><h3>🧩 Phân bổ tổng tài sản</h3>${donut(alloc,['Tổng tài sản',money(total,'VND',true)])}</div>
   </div>
   <div class="grid g2 sec">
