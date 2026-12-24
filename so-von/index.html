@@ -89,7 +89,7 @@ tbody tr:hover td{background:rgba(37,99,235,.04)}
 tfoot td{font-weight:800;background:var(--bg2)}
 td select.st{width:auto;padding:4px 8px;font-size:12px;font-weight:700;border-radius:99px}
 .sym{font-weight:800;display:flex;align-items:center;gap:8px}
-.sym .av{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800;flex-shrink:0}
+.sym .av,.co .av{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800;flex-shrink:0}
 .tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .tag .d{width:7px;height:7px;border-radius:50%}
 .bar{height:7px;background:var(--bg2);border-radius:9px;overflow:hidden;position:relative;min-width:80px;border:1px solid var(--line)}
@@ -173,6 +173,10 @@ dl.gloss{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:8px 16px
 .grid.rules{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.rblk{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}.rh{font-weight:800;color:var(--c)}
 .plan{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px dashed var(--blue);font-size:13.5px;line-height:1.6}
 input.auto{background:var(--bg2);color:var(--blue);font-weight:700;cursor:not-allowed}
+.colist{position:absolute;top:100%;left:0;z-index:5;margin-top:4px;width:max(100%,300px);max-width:calc(100vw - 60px);max-height:300px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.25);color:var(--tx)}
+.colist[hidden]{display:none}.cohd{padding:9px 12px;font-size:11.5px;font-weight:500;color:var(--tx2);border-bottom:1px solid var(--line)}
+.co{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;min-height:44px}.co:hover,.co.on{background:rgba(37,99,235,.13)}
+.co .cn{flex:1;min-width:0;font-size:13.5px}.co small{display:block;font-size:11.5px;font-weight:500}.co .cn small{color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.co i{font-style:normal;font-size:10.5px;font-weight:600;color:#2563eb;margin-left:6px}.co .cp{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
 .hfx{white-space:nowrap}
 @media(max-width:760px){.hfx{display:inline-flex!important;font-size:11px}input,select,textarea{font-size:16px!important}}
 </style>
@@ -624,7 +628,7 @@ function editHold(id){const h=id?S.holdings.find(x=>x.id===id):{cls:'Crypto'};
   if(h.sym==='USDT')return form('Sửa số USDT chưa mua coin',[{k:'qty',l:'Số USDT đang chờ mua',t:'number',req:1,full:1}],h,v=>{if(N(v.qty)<0){toast('Số tiền không được âm');return false}h.qty=N(v.qty);commit('Đã lưu')});
   const old=id?N(h.qty)*N(h.cost):0;
   form(id?'Sửa coin dài hạn':'Thêm coin dài hạn',[
-    {k:'sym',l:'Mã coin',req:1,ph:'VD: BTC'},{k:'name',l:'Tên đầy đủ'},
+    {k:'sym',l:'Mã coin',req:1,ph:'Bấm để chọn',coin:id?1:2},{k:'name',l:'Tên đầy đủ'},
     {k:'qty',l:'Số lượng',t:'number',req:1,ph:'VD: 0.5'},{k:'cost',l:'Giá mua trung bình (USDT)',t:'number',req:1,ph:'VD: 60000'},{k:'price',l:'Giá hiện tại (USDT)',t:'number',ph:'Tự lấy từ Binance'},
     {k:'target',l:'Tỷ trọng mục tiêu (%)',t:'number'},{k:'riskPct',l:'Rủi ro tối đa cho coin này (% lỗ trên giá vốn)',t:'number',list:['10','15','20','25','30']},
     {k:'use',l:'Tiền mua lấy từ',t:'select',o:['cash','no'],ol:['USDT chưa mua coin','Không trừ (tiền ngoài sổ)']},
@@ -710,7 +714,7 @@ function spotFields(closing,edit){
   const setups=setupList();
   if(closing)return[{k:'dateOut',l:'Ngày bán',t:'date',req:1},{k:'exit',l:'Giá bán',t:'number',req:1,vn:v=>v.mkt!=='Crypto'},{k:'fee',l:'Tổng phí + thuế (mua và bán)',t:'number',vn:v=>v.mkt!=='Crypto'},{k:'lesson',l:'Bài học rút ra',t:'textarea',full:1}];
   return[
-    {k:'mkt',l:'Thị trường',t:'select',o:['Crypto']},{k:'dateIn',l:'Ngày mua',t:'date',req:1},{k:'sym',l:'Mã',req:1,ph:'VD: BTC, SOL'},
+    {k:'mkt',l:'Thị trường',t:'select',o:['Crypto']},{k:'dateIn',l:'Ngày mua',t:'date',req:1},{k:'sym',l:'Mã coin',req:1,ph:'Bấm để chọn',coin:1},
     {k:'entry',l:'Giá mua',t:'number',req:1,vn:v=>v.mkt!=='Crypto'},{k:'capPct',l:'Bỏ vào (% vốn ví)',t:'number',list:['10','20','30','50','100'],ph:'VD: 50'},{k:'riskPct',l:'% rủi ro mã = % cắt lỗ',t:'number',req:1,list:['5','7','10','15','20','30'],ph:'VD: 10'},{k:'sl',l:'Giá cắt lỗ · tự tính',t:'number',vn:v=>v.mkt!=='Crypto'},{k:'qty',l:'Khối lượng · tự tính',t:'number',req:1,vn:v=>v.mkt!=='Crypto'},{k:'tp',l:'Giá chốt lời mục tiêu',t:'number',vn:v=>v.mkt!=='Crypto'},...(edit?[{k:'sl0',l:'Cắt lỗ lúc vào lệnh (dùng tính R)',t:'number',vn:v=>v.mkt!=='Crypto'}]:[]),
     {k:'cur',l:'Giá hiện tại (khi còn giữ)',t:'number',vn:v=>v.mkt!=='Crypto'},{k:'setup',l:'Chiến lược',t:'select',o:['',...setups],ol:['— Chọn chiến lược —',...setups]},
     {calc:1},
@@ -1271,6 +1275,7 @@ function form(title,fields,obj,onSave,calc){
       if((f.t==='number'||f.vn)&&x!==''&&!/^-?\d+([.,]\d+)?$/.test(String(x).trim())){el.focus();el.style.borderColor='var(--red)';toast('Ô “'+f.l+'” phải là số (số lẻ dùng dấu chấm hoặc dấu phẩy)');return}
       v[f.k]=(f.t==='number'||f.vn)?(x===''?'':N(x)):x}
     if(onSave(v)===false)return;closeModal(true)};
+  $('mBody').onpointerdown=null;fields.forEach(f=>{if(f.coin)coPick(f.k,f.coin===2)});
   $('mask').classList.add('on');$('mask')._read=read;$('mask')._init=JSON.stringify(read());setTimeout(()=>$('mBody').querySelector('input,select,textarea')?.focus(),50);
 }
 function tryClose(){const m=$('mask');if(m._read&&JSON.stringify(m._read())!==m._init)return askBox('Đóng mà không lưu?','Những gì vừa nhập trong biểu mẫu sẽ mất.',()=>closeModal(),'Đóng, không lưu','Nhập tiếp');closeModal()}
@@ -1337,6 +1342,43 @@ function pxCard(){const m={};pxWatch().forEach(s=>m[s]={q:0,cost:0});
   <div class="tw"><table><thead><tr><th>Coin</th><th class="num">Giá (USDT)</th><th class="num">24 giờ</th><th class="num">Đang giữ</th><th class="num">Danh mục đổi trong 24 giờ</th><th class="num">Lãi/lỗ so với giá mua</th></tr></thead><tbody>${rows}</tbody>${sv?`<tfoot><tr><td colspan="2">Tổng coin đang giữ</td><td class="num ${cls(sd)}">${pct(base?sd/base*100:0)}</td><td class="num">${money(sv)}</td><td class="num ${cls(sd)}">${sMoney(sd)}</td><td class="num ${cls(sv-sc)}">${sMoney(sv-sc)}</td></tr></tfoot>`:''}</table></div>`}
 setInterval(()=>{if(!document.hidden)pxPull()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pxPull()});
+/* ===================================================================
+   Ô CHỌN COIN: bấm vào ô mã thì sổ danh sách cặp USDT trên Binance, gõ để lọc.
+   Bỏ cổ phiếu mã hoá (đuôi B: NVDAB, TSLAB...) và đồng ổn định, vì sổ chỉ dùng crypto.
+   =================================================================== */
+const CO_B=new Set('BNB SHIB ARB BB TRB DGB CKB YB'.split(' '));
+const CO_BO=new Set('USDC USD1 U RLUSD XUSD FDUSD TUSD USDE USDS USDEB FRAX BFUSD RWUSD EUR EURI KGST'.split(' '));
+const CO_TEN={BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',SOL:'Solana',XRP:'XRP',DOGE:'Dogecoin',ADA:'Cardano',TRX:'TRON',SUI:'Sui',INJ:'Injective',AVAX:'Avalanche',LINK:'Chainlink',DOT:'Polkadot',TON:'Toncoin',LTC:'Litecoin',BCH:'Bitcoin Cash',NEAR:'NEAR Protocol',APT:'Aptos',ARB:'Arbitrum',OP:'Optimism',POL:'Polygon',ATOM:'Cosmos',UNI:'Uniswap',AAVE:'Aave',FIL:'Filecoin',ICP:'Internet Computer',ETC:'Ethereum Classic',XLM:'Stellar',HBAR:'Hedera',VET:'VeChain',ALGO:'Algorand',SEI:'Sei',TIA:'Celestia',FET:'Artificial Superintelligence Alliance',RENDER:'Render',ONDO:'Ondo',ENA:'Ethena',PEPE:'Pepe',SHIB:'Shiba Inu',BONK:'Bonk',WIF:'dogwifhat',FLOKI:'Floki',TAO:'Bittensor',STX:'Stacks',IMX:'Immutable',GRT:'The Graph',LDO:'Lido DAO',JUP:'Jupiter',PENDLE:'Pendle',ZEC:'Zcash',DASH:'Dash',HYPE:'Hyperliquid',KAIA:'Kaia',SAND:'The Sandbox',MANA:'Decentraland',AXS:'Axie Infinity',GALA:'Gala',CAKE:'PancakeSwap',CRV:'Curve DAO',RUNE:'THORChain',PYTH:'Pyth Network',WLD:'Worldcoin',XTZ:'Tezos',NEO:'NEO',PAXG:'PAX Gold',XAUT:'Tether Gold'};
+let CO={at:0,l:[],p:null};
+function coLoad(){if(CO.l.length&&Date.now()-CO.at<60000)return Promise.resolve();return CO.p=CO.p||(async()=>{let err;
+  for(const h of PX_HOST){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+    try{const r=await fetch(h+'/api/v3/ticker/24hr?type=MINI&symbolStatus=TRADING',{signal:ac.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);
+      CO.l=(await r.json()).filter(t=>/^[A-Z0-9]{1,15}USDT$/.test(t.symbol)&&+t.lastPrice>0).map(t=>({s:t.symbol.slice(0,-4),p:+t.lastPrice,ch:(+t.lastPrice/+t.openPrice-1)*100||0,v:+t.quoteVolume}))
+        .filter(c=>!CO_BO.has(c.s)&&(!/B$/.test(c.s)||CO_B.has(c.s))).sort((a,b)=>b.v-a.v);CO.at=Date.now();err=null;break}catch(e){err=e}finally{clearTimeout(tm)}}
+  if(err)throw err})().finally(()=>CO.p=null)}
+function coFind(q){q=pxBase(q);const own=new Set(S.holdings.map(h=>pxBase(h.sym)));const rank=c=>{if(!q)return own.has(c.s)?0:1;const n=(CO_TEN[c.s]||'').toUpperCase().replace(/\s/g,'');return c.s===q?0:c.s.startsWith(q)?1:n.startsWith(q)?2:c.s.includes(q)||(q.length>2&&n.includes(q))?3:9};
+  return CO.l.map(c=>({c,r:rank(c),own:own.has(c.s)})).filter(x=>x.r<9).sort((a,b)=>a.r-b.r||b.c.v-a.c.v)}
+/* them=1: đang thêm coin dài hạn mới, chọn coin đã có thì mở thẳng dòng đó để sửa */
+function coPick(k,them){const el=$('fm_'+k);if(!el)return;const box=document.createElement('div');box.className='colist';box.hidden=true;box.id='coList';const lb=el.closest('label');lb.style.position='relative';lb.appendChild(box);
+  el.autocomplete='off';el.setAttribute('autocapitalize','characters');el.spellcheck=false;el.setAttribute('role','combobox');el.setAttribute('aria-expanded','false');el.setAttribute('aria-controls','coList');box.setAttribute('role','listbox');
+  let all=false,cur=-1,list=[],mute=false,err=false,autoName='';
+  const show=on=>{box.hidden=!on;el.setAttribute('aria-expanded',on);if(!on)cur=-1};
+  const mark=()=>{[...box.querySelectorAll('.co')].forEach((x,i)=>{x.classList.toggle('on',i===cur);if(i===cur)x.scrollIntoView({block:'nearest'})})};
+  const draw=()=>{list=coFind(all?'':el.value);box.innerHTML=list.length?`<div class="cohd">${list.length} coin · xếp theo khối lượng giao dịch 24 giờ, không phải gợi ý mua</div>`+list.map((x,i)=>`<div class="co" role="option" data-i="${i}">${av(x.c.s)}<span class="cn"><b>${esc(x.c.s)}</b>${x.own?'<i>trong danh mục</i>':''}<small>${esc(CO_TEN[x.c.s]||'')}</small></span><span class="cp">${price(x.c.p)}<small class="${cls(x.c.ch)}">${pct(x.c.ch)}</small></span></div>`).join('')
+      :`<div class="cohd">${CO.l.length?'Không thấy mã này trong danh sách coin Binance. Vẫn lưu được, giá thì tự nhập.':err?'Chưa tải được danh sách Binance. Gõ mã bằng tay vẫn được.':'Đang tải danh sách coin…'}</div>`;mark()};
+  const open=a=>{all=a;cur=-1;show(true);draw();box.scrollTop=0;coLoad().then(()=>{err=false},()=>{err=true}).then(()=>{if(!box.hidden&&box.isConnected){const y=box.scrollTop;draw();box.scrollTop=y}})};
+  const pick=c=>{show(false);const h=them&&S.holdings.find(h=>pxBase(h.sym)===c.s);if(h){editHold(h.id);toast(c.s+' đã có trong danh mục, mở dòng đó để anh nhập');return}
+    mute=true;el.value=c.s;el.style.borderColor='';const nm=$('fm_name');if(nm&&(!nm.value.trim()||nm.value===autoName||!them))nm.value=autoName=CO_TEN[c.s]||c.s;
+    const pr=$('fm_price');if(pr&&k==='sym')pr.value=c.p;el.dispatchEvent(new Event('input',{bubbles:true}));mute=false;($('fm_qty')||$('fm_entry'))?.focus()};
+  el.addEventListener('focus',()=>{if(!el.value&&box.hidden)open(true)});
+  el.addEventListener('click',()=>{if(box.hidden)open(true)});
+  el.addEventListener('input',()=>{if(!mute)open(false)});
+  el.addEventListener('keydown',e=>{if(e.key==='Tab')return show(false);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(box.hidden)return open(true);cur=Math.max(0,Math.min(list.length-1,cur+(e.key==='ArrowDown'?1:-1)));return mark()}
+    if(box.hidden)return;if(e.key==='Escape'){e.stopPropagation();show(false)}
+    if(e.key==='Enter'){e.preventDefault();e.stopPropagation();const x=list[cur]||(!all&&el.value.trim()&&list[0]);if(x)pick(x.c);else show(false)}});
+  box.addEventListener('mousedown',e=>e.preventDefault());
+  box.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const o=e.target.closest('.co');if(o)pick(list[+o.dataset.i].c)});
+  $('mBody').onpointerdown=e=>{if(!lb.contains(e.target))show(false)}}
 /* ===================================================================
    ĐỒNG BỘ qua kho GitHub riêng tư. Khoá truy cập chỉ nằm trong trình duyệt của máy đã kết nối.
    =================================================================== */
