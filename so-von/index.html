@@ -554,6 +554,7 @@ function dash(){
     ${kpi('Lệnh đang mở','⏱','#ca8a04',String(open.length),`Tạm tính <b class="${cls(openPnl)}">${sMoney(openPnl,'VND',true)}</b>`)}
     ${kpi('Rủi ro treo','⚠','#e11d48',money(reserve,'VND',true),'Mất nếu mọi lệnh treo chạm cắt lỗ')}
   </div>
+  ${pxCard()}
   <div class="sech"><h2>Ví lướt spot</h2></div>
   <div class="tw"><table><thead><tr><th>Ví</th><th class="num">Vốn hiện tại</th><th class="num">Lãi/lỗ đã chốt · ${pl}</th><th class="num">Thắng %</th><th class="num">Hệ số LN</th><th class="num">R TB</th><th class="num">Đang mở</th><th class="num">Rủi ro treo</th></tr></thead>
   <tbody>${['spotCR'].map(accRow).join('')}</tbody></table></div>
@@ -587,7 +588,7 @@ function hold(){
   const P=portfolio();const tsum=S.holdings.reduce((a,h)=>a+N(h.target),0);
   const rows=P.rows.map(r=>{const c=CLASSES[r.cls]||'#94a3b8';
     return`<tr><td><div class="sym">${av(r.sym,c)}<div>${esc(r.sym)}<div class="small muted" style="font-weight:500">${esc(r.name)}</div></div></div></td>
-    <td>${tag(r.cls,c)}</td><td class="num">${qtyFmt(r.qty)}</td><td class="num">${price(r.cost)}</td><td class="num">${price(r.price)}</td>
+    <td>${tag(r.cls,c)}</td><td class="num">${qtyFmt(r.qty)}</td><td class="num">${price(r.cost)}</td><td class="num">${price(r.price)}${px24(r.sym)}</td>
     <td class="num"><b>${money(r.value)}</b></td><td class="num ${cls(r.pnl)}"><b>${sMoney(r.pnl)}</b><div class="small">${pct(r.pp)}</div></td>
     <td class="num">${r.rk?`<b class="${r.rst==='hit'?'down':r.rst==='near'?'':'muted'}" style="${r.rst==='near'?'color:var(--amber)':''}">${r.rst==='hit'?'⛔ ':r.rst==='near'?'⚠️ ':''}${pct(r.rk,false)}</b><div class="small muted">ngưỡng ${price(r.stop)}</div><div class="small down">tối đa ${money(r.maxLoss,'VND',true)}</div>`:'<span class="muted small">chưa đặt</span>'}</td>
     <td style="min-width:150px"><div class="small" style="display:flex;justify-content:space-between"><span>${pct(r.w,false)}</span><span class="muted">mục tiêu ${pct(r.tw,false)}</span></div>${N(r.target)?`<div class="small muted">= ${money(P.total*r.tw/100)}</div>`:""}<div class="bar"><span style="width:${Math.max(0,Math.min(r.w,100))}%;background:${c}"></span>${N(r.target)?`<em style="left:${Math.min(r.tw,100)}%"></em>`:''}</div></td>
@@ -624,7 +625,7 @@ function editHold(id){const h=id?S.holdings.find(x=>x.id===id):{cls:'Crypto'};
   const old=id?N(h.qty)*N(h.cost):0;
   form(id?'Sửa coin dài hạn':'Thêm coin dài hạn',[
     {k:'sym',l:'Mã coin',req:1,ph:'VD: BTC'},{k:'name',l:'Tên đầy đủ'},
-    {k:'qty',l:'Số lượng',t:'number',req:1,ph:'VD: 0.5'},{k:'cost',l:'Giá mua trung bình (USDT)',t:'number',req:1,ph:'VD: 60000'},{k:'price',l:'Giá hiện tại (USDT)',t:'number',ph:'Trống = giá mua'},
+    {k:'qty',l:'Số lượng',t:'number',req:1,ph:'VD: 0.5'},{k:'cost',l:'Giá mua trung bình (USDT)',t:'number',req:1,ph:'VD: 60000'},{k:'price',l:'Giá hiện tại (USDT)',t:'number',ph:'Tự lấy từ Binance'},
     {k:'target',l:'Tỷ trọng mục tiêu (%)',t:'number'},{k:'riskPct',l:'Rủi ro tối đa cho coin này (% lỗ trên giá vốn)',t:'number',list:['10','15','20','25','30']},
     {k:'use',l:'Tiền mua lấy từ',t:'select',o:['cash','no'],ol:['USDT chưa mua coin','Không trừ (tiền ngoài sổ)']},
     {calc:1},{t:'hint',l:'Dấu chấm là số lẻ, không dùng để ngăn hàng nghìn: sáu mươi nghìn gõ 60000. Xem dòng “Tiền mua” để kiểm lại trước khi lưu.'},
@@ -634,7 +635,7 @@ function editHold(id){const h=id?S.holdings.find(x=>x.id===id):{cls:'Crypto'};
       if(S.holdings.some(x=>x.sym===v.sym&&x.id!==id)){toast(v.sym+' đã có trong danh mục: bấm ✎ ở dòng đó để sửa');return false}
       if(!N(v.price))v.price=v.cost;const d=N(v.qty)*N(v.cost)-old,use=v.use;delete v.use;
       if(use==='cash'&&d>cashH()+0.005){toast('Tiền mua vượt số USDT còn lại ('+money(cashH())+')');return false}
-      if(id)Object.assign(h,v);else S.holdings.push({id:uid(),...v,cls:'Crypto'});if(use==='cash'&&d)addCash(-d);commit('Đã lưu '+v.sym)},
+      v.pxAt=Date.now();if(id)Object.assign(h,v);else S.holdings.push({id:uid(),...v,cls:'Crypto'});setTimeout(pxPull,300);if(use==='cash'&&d)addCash(-d);commit('Đã lưu '+v.sym)},
     v=>{const t=N(v.qty)*N(v.cost),d=t-old,left=cashH()-(v.use==='cash'?d:0);return'<div class="t">Tiền mua</div><div class="cg"><div><span>Số lượng × giá mua</span><b>'+money(t)+'</b></div><div><span>USDT chưa mua coin còn lại</span><b class="'+(left<-0.005?'down':'')+'">'+money(left)+'</b></div></div>'})}
 /* Bán khoản dài hạn: ghi lãi/lỗ đã chốt vào S.holdSales; bán hết thì khoản rời danh mục; tiền bán có thể chuyển vào Tiền mặt */
 function sellHold(id){const h=S.holdings.find(x=>x.id===id);if(!h)return;
@@ -647,7 +648,7 @@ function sellHold(id){const h=S.holdings.find(x=>x.id===id);if(!h)return;
     if(v.toCash==='Tiền mặt'&&cash>0){let c=S.holdings.find(x=>x.sym==='USDT');if(!c){c={id:uid(),sym:'USDT',name:'USDT chưa mua coin',cls:'Tiền mặt',qty:0,cost:1,price:1,target:0,riskPct:0,note:''};S.holdings.push(c)}c.qty=+(N(c.qty)+cash).toFixed(2)}
     commit('Đã bán '+qtyFmt(q)+' '+h.sym+' · '+(pnl>=0?'lãi ':'lỗ ')+money(Math.abs(pnl),'VND',true))})}
 function delSale(id){const x=S.holdSales.find(y=>y.id===id);askBox('Xoá dòng bán này?','Lãi/lỗ đã chốt của lần bán <b>'+esc(x.sym)+'</b> bị bỏ khỏi sổ. Số lượng và USDT <b>không</b> tự hoàn lại; nếu bán nhầm, hãy sửa lại khoản đầu tư bằng ✎.',()=>{snap();S.holdSales=S.holdSales.filter(y=>y.id!==id);commit('Đã xoá dòng bán')},'Có, xoá')}
-function quickPrice(id){const h=S.holdings.find(x=>x.id===id);form('Cập nhật giá · '+h.sym,[{k:'price',l:'Giá hiện tại (USDT)',t:'number',req:1,full:1}],h,v=>{h.price=v.price;commit('Đã cập nhật giá '+h.sym)})}
+function quickPrice(id){const h=S.holdings.find(x=>x.id===id);if(h.sym==='USDT')return editHold(id);if(PX[pxBase(h.sym)])return pxPull(1);form('Cập nhật giá · '+h.sym,[{k:'price',l:'Giá hiện tại (USDT)',t:'number',req:1,full:1}],h,v=>{h.price=v.price;h.pxAt=Date.now();commit('Đã cập nhật giá '+h.sym)})}
 function delHold(id){const h=S.holdings.find(x=>x.id===id);askBox('Xoá khoản đầu tư này?',`Xoá <b>${esc(h.sym)}</b> khỏi danh mục dài hạn (tiền mua không tự cộng lại; muốn ghi bán thì bấm Bán). Giá trị, lãi/lỗ và tỷ trọng danh mục sẽ tính lại.`,()=>{snap();S.holdings=S.holdings.filter(x=>x.id!==id);commit('Đã xoá. Lấy lại lần xoá gần nhất: Cài đặt → Dữ liệu → Hoàn tác')},'Có, xoá')}
 
 /* ===================================================================
@@ -753,7 +754,7 @@ function spotCalcBox(v,id){
 }
 function editSpot(id){const t=id?S.spot.find(x=>x.id===id):{dateIn:today(),mkt:'Crypto',riskPct:''};
   form(id?'Sửa lệnh spot':'Ghi lệnh spot',spotFields(false,!!id),t,v=>{v.sym=v.sym.toUpperCase();if(!(N(v.riskPct)>0&&N(v.riskPct)<100)){toast('% rủi ro phải lớn hơn 0 và dưới 100');return false}if(!(N(v.entry)>0)||!(N(v.qty)>0)){toast('Giá mua và khối lượng phải lớn hơn 0');return false}if(v.dateOut&&v.dateIn&&v.dateOut<v.dateIn){toast('Ngày bán đang trước ngày mua');return false}
-    v.sl0=!id?v.sl:(N(v.sl0)>0?N(v.sl0):(t.sl0||t.sl||v.sl));if(v.exit!==''&&!v.dateOut)v.dateOut=today();if(id)Object.assign(t,v);else S.spot.push({id:uid(),...v});commit('Đã lưu lệnh spot')},v=>spotCalcBox(v,id))}
+    v.sl0=!id?v.sl:(N(v.sl0)>0?N(v.sl0):(t.sl0||t.sl||v.sl));if(v.exit!==''&&!v.dateOut)v.dateOut=today();v.pxAt=Date.now();if(id)Object.assign(t,v);else S.spot.push({id:uid(),...v});setTimeout(pxPull,300);commit('Đã lưu lệnh spot')},v=>spotCalcBox(v,id))}
 /* Đóng một phần: tách phần đã bán thành một lệnh đã đóng riêng (ghi chú "Đóng một phần"), lệnh gốc giữ phần còn lại */
 function partSpot(id){const t=S.spot.find(x=>x.id===id);if(!t)return;const vn=t.mkt!=='Crypto';
   form('Đóng một phần · '+t.sym,[{k:'dateOut',l:'Ngày bán',t:'date',req:1},{k:'qty',l:'Khối lượng bán (đang giữ '+qtyFmt(t.qty)+')',t:'number',req:1,vn:vn},{k:'exit',l:'Giá bán',t:'number',req:1,vn:vn},{k:'fee',l:'Phí + thuế phần này',t:'number',vn:vn},{k:'lesson',l:'Bài học rút ra',t:'textarea',full:1}],{dateOut:today(),exit:t.cur||''},v=>{
@@ -767,8 +768,8 @@ function partLev(id){const t=S.lev.find(x=>x.id===id);if(!t)return;
     S.lev.push({...t,id:uid(),lot:q,lotIn:'',status:pnl>0?'Chốt lời':'Cắt lỗ',close:v.close,exit:N(v.exit),fee:N(v.fee),cur:'',lesson:v.lesson||'',note:'Đóng một phần'+(t.note?' · '+t.note:''),partOf:t.id,open:t.open||t.placed});
     t.lot=+(N(t.lot)-q).toFixed(8);if(N(t.lotIn)>0)t.lotIn=t.lot;commit('Đã đóng '+qtyFmt(q)+' lot '+t.sym+', còn mở '+qtyFmt(t.lot))})}
 /* Cập nhật nhanh giá hiện tại cho lệnh đang giữ */
-function quickCur(kind,id){const t=(kind==='lev'?S.lev:S.spot).find(x=>x.id===id);if(!t)return;const vn=kind==='spot'&&t.mkt!=='Crypto';
-  form('Cập nhật giá hiện tại · '+t.sym,[{k:'cur',l:'Giá hiện tại'+(vn?' (USDT)':' (USDT)'),t:'number',req:1,full:1,vn:vn}],t,v=>{t.cur=N(v.cur);commit('Đã cập nhật giá '+t.sym)})}
+function quickCur(kind,id){const t=(kind==='lev'?S.lev:S.spot).find(x=>x.id===id);if(!t)return;const vn=false;if(PX[pxBase(t.sym)])return pxPull(1);
+  form('Cập nhật giá hiện tại · '+t.sym,[{k:'cur',l:'Giá hiện tại'+(vn?' (USDT)':' (USDT)'),t:'number',req:1,full:1,vn:vn}],t,v=>{t.cur=N(v.cur);t.pxAt=Date.now();commit('Đã cập nhật giá '+t.sym)})}
 function closeSpot(id){const t=S.spot.find(x=>x.id===id);
   form('Bán / đóng lệnh · '+t.sym,spotFields(true),{...t,dateOut:today(),exit:t.cur||''},v=>{Object.assign(t,v);t.cur='';commit('Đã đóng lệnh '+t.sym);lessonPrompt('spot',id)})}
 /* Xoá lệnh: lệnh chưa đóng (chờ, đang mở, huỷ) xoá ngay; lệnh đã chốt lời / cắt lỗ phải bấm đồng ý vì lãi/lỗ đã vào danh mục */
@@ -1202,6 +1203,7 @@ function set(){
   return`<div class="grid g2">
   <div class="card"><h3>👤 Thông tin sổ</h3><div class="grid" style="gap:12px">
     ${fld('owner','Tên chủ sổ (hiện trên tiêu đề)','text')}
+    <label class="f">Coin theo dõi thêm giá Binance (cách nhau dấu phẩy)<input value="${esc(s.watch??'BTC, ETH')}" onchange="S.settings.watch=this.value;commit('Đã lưu');pxPull(1)"></label>
     <div class="small muted">Đồng bộ: <b>${syText()}</b></div><div class="flt"><button class="btn sm" onclick="syPull(1)">↻ Đồng bộ ngay</button><button class="btn sm" onclick="syOut()">Ngắt máy này</button></div>
   </div></div>
   ${allocCard()}
@@ -1300,6 +1302,42 @@ function exportCSV(kind){
   download(`${kind==='hold'?'danh-muc':'lenh-'+(kind==='lev'?'future':kind)}-${today()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv');toast('Đã xuất CSV')
 }
 /* ===================================================================
+   GIÁ BINANCE (công khai, không cần khoá). Tự cập nhật mỗi 30 giây khi trang đang mở.
+   Giá chạy liên tục nên không tính là "sửa sổ": không gây hỏi trùng giữa hai máy.
+   =================================================================== */
+const PX_HOST=['https://data-api.binance.vision','https://api.binance.com'];
+let PX={},pxAt='',pxErr=false,pxBusy=false;const pxBad=new Set();
+const pxBase=s=>String(s||'').toUpperCase().replace(/[\s/_-]/g,'').replace(/USDT$/,'');
+const pxWatch=()=>String(S.settings.watch??'BTC, ETH').split(/[,;\s]+/).map(pxBase).filter(x=>/^[A-Z0-9]{1,15}$/.test(x));
+const pxOpen=()=>S.spot.filter(t=>!t.dateOut);
+function pxSyms(){return[...new Set([...S.holdings.map(h=>pxBase(h.sym)),...pxOpen().map(t=>pxBase(t.sym)),...pxWatch()])].filter(x=>/^[A-Z0-9]{1,15}$/.test(x))}
+async function pxGet(list){let last;for(const h of PX_HOST){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);
+  try{const r=await fetch(h+'/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(list.map(x=>x+'USDT'))),{signal:ac.signal,cache:'no-store'});if(r.status===400)return null;if(r.ok)return await r.json();last=new Error(r.status)}catch(e){last=e}finally{clearTimeout(tm)}}throw last}
+async function pxPull(loud){if(pxBusy||!SY.token)return;pxBusy=true;
+  try{const list=pxSyms().filter(x=>loud||!pxBad.has(x));let out=[];
+    if(list.length){out=await pxGet(list);
+      if(!out){out=[];for(const x of list){const o=await pxGet([x]);if(o){out.push(...o);pxBad.delete(x)}else{pxBad.add(x);delete PX[x]}}}}
+    out.forEach(t=>{const p=+t.lastPrice;if(p>0)PX[t.symbol.slice(0,-4)]={p,ch:+t.priceChangePercent}});
+    pxAt=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});pxErr=false;if(loud)toast('Đã cập nhật giá Binance')}
+  catch(e){pxErr=true;if(loud)toast('Chưa lấy được giá Binance')}
+  pxBusy=false;pxApply();if(syReady&&!syAsk){recordHold();save()}pxDraw()}
+function pxApply(){S.holdings.forEach(h=>{const x=PX[pxBase(h.sym)];if(x)h.price=x.p});pxOpen().forEach(t=>{const x=PX[pxBase(t.sym)];if(x)t.cur=x.p})}
+/* Vẽ lại mà không ngắt việc đang gõ, giữ chỗ đang cuộn của các bảng */
+function pxDraw(){const a=document.activeElement;if(!SY.token||!['dash','hold','spot','ana'].includes(TAB)||$('mask').classList.contains('on')||$('ask').classList.contains('on')||(a&&$('main').contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))return;
+  const sl=[...$('main').querySelectorAll('.tw')].map(x=>x.scrollLeft),y=scrollY;render();$('main').querySelectorAll('.tw').forEach((x,i)=>{if(sl[i])x.scrollLeft=sl[i]});scrollTo({top:y,behavior:'instant'})}
+function px24(sym){const x=PX[pxBase(sym)];return x?`<div class="small ${cls(x.ch)}">${pct(x.ch)} 24h</div>`:''}
+function pxCard(){const m={};pxWatch().forEach(s=>m[s]={q:0,cost:0});
+  S.holdings.filter(h=>h.sym!=='USDT').forEach(h=>{const g=m[pxBase(h.sym)]=m[pxBase(h.sym)]||{q:0,cost:0};g.q+=N(h.qty);g.cost+=N(h.qty)*N(h.cost)});
+  pxOpen().forEach(t=>{const g=m[pxBase(t.sym)]=m[pxBase(t.sym)]||{q:0,cost:0};g.q+=N(t.qty);g.cost+=N(t.qty)*N(t.entry)});
+  let sv=0,sd=0,sc=0;const rows=Object.entries(m).map(([s,g])=>{const x=PX[s];if(!x)return{v:-1,h:`<tr><td><b>${esc(s)}</b></td><td class="num muted" colspan="5">${pxBad.has(s)?'Binance không có cặp '+esc(s)+'/USDT':'Đang chờ giá'}</td></tr>`};
+    const v=g.q*x.p,d=v-v/(1+x.ch/100),pl=v-g.cost;sv+=v;sd+=d;sc+=g.cost;
+    return{v,h:`<tr><td><div class="sym">${av(s)}${esc(s)}</div></td><td class="num"><b>${price(x.p)}</b></td><td class="num ${cls(x.ch)}"><b>${pct(x.ch)}</b></td><td class="num">${g.q?money(v):'<span class="muted">chưa giữ</span>'}</td><td class="num ${cls(d)}">${g.q?sMoney(d):'—'}</td><td class="num ${cls(pl)}">${g.q?sMoney(pl)+`<div class="small">${g.cost?pct(pl/g.cost*100):''}</div>`:'—'}</td></tr>`}}).sort((a,b)=>b.v-a.v).map(r=>r.h).join('');
+  const base=sv-sd;
+  return`<div class="sech"><h2>📡 Giá Binance và biến động danh mục</h2><span class="sp"></span><span class="small ${pxErr?'down':'muted'}">${pxErr?'Chưa lấy được giá mới'+(pxAt?', đang hiện giá lúc '+pxAt:''):pxAt?'Cập nhật '+pxAt:'Đang lấy giá…'}</span><button class="btn sm" onclick="pxPull(1)">↻ Lấy giá</button></div>
+  <div class="tw"><table><thead><tr><th>Coin</th><th class="num">Giá (USDT)</th><th class="num">24 giờ</th><th class="num">Đang giữ</th><th class="num">Danh mục đổi trong 24 giờ</th><th class="num">Lãi/lỗ so với giá mua</th></tr></thead><tbody>${rows}</tbody>${sv?`<tfoot><tr><td colspan="2">Tổng coin đang giữ</td><td class="num ${cls(sd)}">${pct(base?sd/base*100:0)}</td><td class="num">${money(sv)}</td><td class="num ${cls(sd)}">${sMoney(sd)}</td><td class="num ${cls(sv-sc)}">${sMoney(sv-sc)}</td></tr></tfoot>`:''}</table></div>`}
+setInterval(()=>{if(!document.hidden)pxPull()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pxPull()});
+/* ===================================================================
    ĐỒNG BỘ qua kho GitHub riêng tư. Khoá truy cập chỉ nằm trong trình duyệt của máy đã kết nối.
    =================================================================== */
 const GH='https://api.github.com/repos/tranniem/so-quan-tri-von/contents/so.json';
@@ -1309,9 +1347,10 @@ let syMsg='',syT=0,syBusy=false,syReady=false,syAsk=false;
 function sySave(){try{localStorage.setItem(SYK,JSON.stringify(SY))}catch(e){}}
 function syText(){return SY.token?(syMsg||'Đang kết nối…'):'Chưa kết nối'}
 function sySay(m){syMsg=m;$('hFx').textContent=syText()}
-/* Dấu vân tay nội dung, bỏ lịch sử giá trị theo ngày và nền sáng/tối: hai thứ này không tính là sửa đổi */
-function sySig(d){const{holdHist,...r}=d;const t=JSON.stringify({...r,settings:{...r.settings,theme:0}});let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h+'.'+t.length}
-const syFull=()=>sySig(S)+'|'+JSON.stringify((S.holdHist||[]).slice(-1));
+/* Dấu vân tay nội dung. Không tính là sửa đổi: lịch sử giá trị theo ngày, nền sáng/tối, giá đang chạy (giá gõ tay có pxAt) */
+function sySig(d){const{holdHist,...r}=d;const t=JSON.stringify({...r,settings:{...r.settings,theme:0},holdings:r.holdings.map(h=>({...h,price:0})),spot:r.spot.map(x=>x.dateOut?x:{...x,cur:0})});let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h+'.'+t.length}
+/* Giá trị danh mục theo ngày được gửi kèm, nhiều nhất mỗi giờ một lần */
+const syFull=()=>sySig(S)+'|'+nowLocal().slice(0,13);
 const b64=t=>{const b=new TextEncoder().encode(t);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
 const unb64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 async function syReq(opt={}){const r=await fetch(GH+(opt.method?'':'?t='+Date.now()),{cache:'no-store',...opt,headers:{Authorization:'Bearer '+SY.token,Accept:'application/vnd.github+json'}});
@@ -1326,7 +1365,7 @@ async function syPush(){if(syBusy||syAsk||!SY.token){if(syBusy)syQueue();return}
   catch(e){syFail(e)}
   syBusy=false;if(clash)return syPull();if(syFull()!==now)syQueue()}
 function syFail(e){sySay(e.message==='khoa'?'⚠ Khoá hết hạn hoặc sai':'⚠ Chưa gửi được, sẽ thử lại')}
-function syTake(d,sha){S=fix(d);SY.sha=sha;SY.sig=sySig(S);SY.full=syFull();sySave();C=null;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function syTake(d,sha){S=fix(d);pxApply();SY.sha=sha;SY.sig=sySig(S);SY.full=syFull();sySave();C=null;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 async function syPull(loud){if(!SY.token||syBusy||syAsk||$('mask').classList.contains('on'))return false;syBusy=true;let ok=false;
   try{const r=await syReq();
     if(r.status===404)throw new Error('khoa');if(!r.ok)throw new Error(r.status);
@@ -1343,13 +1382,13 @@ async function syPull(loud){if(!SY.token||syBusy||syAsk||$('mask').classList.con
 function lockHtml(){return`<div class="card" style="max-width:460px;margin:40px auto"><h3>🔒 Sổ riêng tư</h3><p class="muted" style="line-height:1.6;margin:0 0 14px">Dán khoá truy cập để mở sổ trên máy này. Mỗi máy chỉ cần dán một lần.</p>
   <label class="f">Khoá truy cập<input id="syKey" type="password" autocomplete="off" placeholder="github_pat_…" onkeydown="if(event.key==='Enter')syIn()"></label>
   <div id="syErr" class="small down" style="min-height:20px;margin:8px 0"></div><button class="btn pri" onclick="syIn()">Mở sổ</button></div>`}
-async function syIn(){const k=$('syKey').value.trim(),er=t=>{const x=$('syErr');if(x)x.textContent=t};if(!k)return er('Chưa dán khoá.');er('Đang kiểm tra…');SY={token:k};
-  if(await syPull()){sySave();render();return}SY={};er('Không mở được. Khoá chưa đúng, đã hết hạn, hoặc máy đang mất mạng.');$('hFx').textContent=syText()}
+async function syIn(){const k=$('syKey').value.trim(),er=t=>{const x=$('syErr');if(x)x.textContent=t};if(!k)return er('Chưa dán khoá.');er('Đang kiểm tra…');SY={token:k,v:2};
+  if(await syPull()){sySave();render();pxPull();return}SY={};er('Không mở được. Khoá chưa đúng, đã hết hạn, hoặc máy đang mất mạng.');$('hFx').textContent=syText()}
 function syOut(){askBox('Ngắt máy này?','Xoá khoá và bản sổ đang lưu trên máy này. Sổ trong kho riêng tư vẫn còn nguyên.'+(sySig(S)!==SY.sig?'<br><b>Máy này còn thay đổi chưa gửi, ngắt là mất.</b>':''),()=>{clearTimeout(syT);syReady=false;Object.keys(localStorage).filter(k=>k.startsWith(LS)).forEach(k=>localStorage.removeItem(k));SY={};syMsg='';S=blank();render()},'Ngắt','Thôi')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SY.token)syPull();else if(document.hidden&&syReady){clearTimeout(syT);syPush()}});
 window.addEventListener('online',()=>{if(SY.token)syPull()});
-S=load();render();
-if(SY.token)syPull().then(ok=>{if(!ok&&!syAsk){syReady=true;recordHold();save();render()}});
+S=load();if(SY.token&&SY.v!==2)SY.sig=sySig(S);SY.v=2;render();
+pxPull();if(SY.token)syPull().then(ok=>{if(!ok&&!syAsk){syReady=true;recordHold();save();render()}});
 </script>
 </body>
 </html>
