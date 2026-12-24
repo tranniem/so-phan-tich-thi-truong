@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sổ Vốn">
+<title>Sổ Quản Trị Vốn Crypto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--bg2:#f8fafc;--card:#ffffff;--line:#e2e8f0;--line2:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#94a3b8;
+  --blue:#2563eb;--violet:#7c3aed;--green:#059669;--red:#e11d48;--amber:#d97706;
+  --up:#059669;--down:#e11d48;--shadow:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05);--r:14px;
+}
+[data-theme=dark]{
+  --bg:#0b1226;--bg2:#0f1a33;--card:#121d38;--line:#1f2d4f;--line2:#2c3d66;
+  --tx:#e6ecf7;--tx2:#a5b2cc;--tx3:#6b7a99;--up:#34d399;--down:#fb7185;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg2);color:var(--tx);font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--up)}.down{color:var(--down)}.muted{color:var(--tx2)}.small{font-size:12px}
+header{background:linear-gradient(180deg,#0b1633 0%,#13244f 100%);color:#fff;padding:18px 24px 0;border-bottom:1px solid #1e3a8a}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1360px;margin:0 auto}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;font-weight:800;font-size:18px;border:1px solid rgba(255,255,255,.3)}
+.htitle h1{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.htitle p{font-size:12.5px;opacity:.85}
+.hact{margin-left:auto;display:flex;gap:8px;align-items:center}
+.hfx{font-size:12px;opacity:.9;margin-right:4px}
+.hbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+nav{display:flex;gap:4px;max-width:1360px;margin:16px auto 0;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;color:rgba(255,255,255,.82);padding:10px 15px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:8px}
+nav button .dot{width:8px;height:8px;border-radius:50%}
+nav button:hover{color:#fff;background:rgba(255,255,255,.1)}
+nav button.on{background:var(--bg2);color:var(--tx);box-shadow:inset 0 3px 0 var(--tc)}
+main{max-width:1360px;margin:0 auto;padding:22px 24px 40px}
+.banner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,rgba(217,119,6,.12),rgba(219,39,119,.1));border:1px solid rgba(217,119,6,.35);border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:13px}
+.banner b{color:var(--amber)}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;min-width:0}
+.card h3{font-size:14.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kpi{position:relative;overflow:hidden;padding:16px 18px 14px}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:100px;height:100px;border-radius:50%;background:var(--c);opacity:.08}
+.kpi .lb{font-size:12px;color:var(--tx2);font-weight:600;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.kpi .lb i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#fff;font-style:normal;font-size:12px;flex-shrink:0}
+.kpi .v{font-size:23px;font-weight:800;margin-top:8px;letter-spacing:-.02em}
+.kpi .s{font-size:12.5px;color:var(--tx2);margin-top:2px}
+.sec{margin-top:16px}
+.sech{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}
+.sech h2{font-size:17px;font-weight:800}
+.sech .sp{flex:1}
+.btn{border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0}
+.btn.pri:hover{filter:brightness(1.08);color:#fff}
+.btn.grn{background:var(--green);color:#fff;border:0}
+.btn.red{background:var(--red);color:#fff;border:0}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:8px}
+.ibtn{border:0;background:none;cursor:pointer;padding:4px 6px;border-radius:6px;color:var(--tx2)}
+.ibtn:hover{background:var(--bg2);color:var(--blue)}
+.ibtn.del:hover{color:var(--red)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--tx2)}
+#mask label.f>input,#mask label.f>select{margin-top:auto} /* nhãn hai dòng vẫn giữ ô thẳng hàng */
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--card);padding:7px 12px;cursor:pointer;font-weight:600;font-size:12.5px;color:var(--tx2)}
+.seg button.on{background:var(--blue);color:#fff}
+.flt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flt input,.flt select{width:auto;min-width:130px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--bg2);text-align:left;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx2);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(37,99,235,.04)}
+tfoot td{font-weight:800;background:var(--bg2)}
+td select.st{width:auto;padding:4px 8px;font-size:12px;font-weight:700;border-radius:99px}
+.sym{font-weight:800;display:flex;align-items:center;gap:8px}
+.sym .av{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800;flex-shrink:0}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.tag .d{width:7px;height:7px;border-radius:50%}
+.bar{height:7px;background:var(--bg2);border-radius:9px;overflow:hidden;position:relative;min-width:80px;border:1px solid var(--line)}
+.bar>span{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.bar>em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tx)}
+.empty{padding:34px;text-align:center;color:var(--tx3)}
+svg text{font-family:inherit;fill:var(--tx2)}
+.legend{display:flex;flex-direction:column;gap:7px;font-size:13px}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend .sw{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+.legend .n{margin-left:auto;font-weight:700}
+.donutwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donutwrap svg{flex:0 0 190px}
+.donutwrap .legend{flex:1;min-width:180px}
+.sizing{display:flex;gap:22px;flex-wrap:wrap;align-items:center;border-left:4px solid var(--c,#7c3aed)}
+.sizing .it .l{font-size:11.5px;color:var(--tx2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sizing .it .v{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.sizing .it .s{font-size:12px;color:var(--tx2)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--c,#7c3aed);color:#fff;font-weight:800;cursor:pointer;font-size:13px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.lesson{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;background:var(--card);box-shadow:var(--shadow)}
+.lesson h4{font-size:14px;margin:6px 0 8px;display:flex;gap:6px;align-items:flex-start}
+.lesson h4 span:first-child{flex:1}
+.lesson .row{font-size:12.5px;margin:4px 0}
+.lesson .row b{color:var(--tx2);font-weight:700}
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-start;justify-content:center;padding:40px 14px;z-index:50;overflow-y:auto;backdrop-filter:blur(3px)}
+.mask.on{display:flex}
+.modal{background:var(--card);border-radius:18px;width:100%;max-width:780px;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid var(--line)}
+.mh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;font-weight:800;font-size:16px}
+.mh button{margin-left:auto}
+.mb{padding:18px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px}
+.mb .full{grid-column:1/-1}
+.mb .hint{grid-column:1/-1;background:var(--bg2);border:1px dashed var(--line2);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--tx2)}
+.calcbox{grid-column:1/-1;background:linear-gradient(135deg,rgba(37,99,235,.07),rgba(124,58,237,.07));border:1px solid rgba(124,58,237,.3);border-radius:12px;padding:12px 14px}
+.calcbox .t{font-weight:800;font-size:13px;margin-bottom:8px;color:var(--violet)}
+.calcbox .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.calcbox .cg div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.calcbox .cg span{font-size:11.5px;color:var(--tx2);display:block}
+.calcbox .cg b{font-size:15px}
+.calcbox .warn{margin-top:8px;font-size:12.5px;color:var(--amber);font-weight:600}
+.mf{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.calc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.calc .res div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.calc .res b{display:block;font-size:18px;margin-top:2px}
+.rules li{list-style:none;padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:center;font-size:13px;flex-wrap:wrap}
+.rules li:last-child{border-bottom:0}
+.gauge{height:12px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin:10px 0 4px}
+.gauge span{display:block;height:100%;border-radius:9px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;transition:.25s;z-index:60;font-size:13px}
+.toast.on{transform:translateX(-50%) translateY(0)}
+footer{max-width:1360px;margin:0 auto;padding:0 24px 30px;color:var(--tx3);font-size:12px}
+@media(max-width:760px){
+  header{padding:14px 14px 0}main{padding:16px 12px 30px}
+  .g2,.g3{grid-template-columns:1fr}.mb{grid-template-columns:1fr 1fr}
+  .hact .hbtn span,.hfx{display:none}.kpi .v{font-size:20px}
+}
+@media print{header nav,.hact,.btn,.ibtn,.banner{display:none!important}body{background:#fff}}
+.rkpick .rkb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.rkpick .rkb button{border:1px solid var(--c);background:transparent;color:var(--c);border-radius:8px;padding:5px 11px;font:600 13px/1 inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.rkpick .rkb button:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.rkpick .rkb button.on{background:var(--c);color:#fff}
+.perbar{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.perbar select{padding:6px 10px}
+details.qgrp{border:1px solid var(--line2);border-radius:12px;margin:0 0 10px;background:var(--card)}
+details.qgrp>summary{cursor:pointer;padding:10px 14px;display:flex;gap:12px;align-items:center;list-style:none;font-variant-numeric:tabular-nums}
+details.qgrp>summary::before{content:'▸';color:var(--tx2);transition:transform .15s}
+details.qgrp[open]>summary::before{transform:rotate(90deg)}
+details.qgrp>summary::-webkit-details-marker{display:none}
+details.qgrp>.lessons,details.qgrp>.tw{padding:0 12px 12px}
+tr.qrow{cursor:pointer}tr.qrow:hover td{background:var(--bg2)}tr.qrow.on td{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+/* Ô số: bỏ nút tăng/giảm của trình duyệt, chỉ giữ một mũi tên chọn nhanh (datalist) */
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.card.skill{border-left:5px solid var(--c);cursor:default}
+.card.skill:not(.big){cursor:pointer}.card.skill:not(.big):hover{box-shadow:0 0 0 2px var(--c)}
+.card.skill .sv{font-size:18px;font-weight:800;color:var(--c);margin:4px 0}
+.card.skill.big .sv{font-size:22px}
+ul.ck{list-style:none;padding:0;margin:6px 0 0;font-size:13px;line-height:1.7}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+dl.gloss{display:grid;grid-template-columns:minmax(160px,220px) 1fr;gap:8px 16px;margin:0;font-size:13.5px;line-height:1.55}dl.gloss dt{font-weight:700}dl.gloss dd{margin:0;color:var(--tx2)}@media(max-width:640px){dl.gloss{grid-template-columns:1fr}dl.gloss dd{margin-bottom:6px}}
+.grid.rules{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.rblk{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}.rh{font-weight:800;color:var(--c)}
+.plan{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px dashed var(--blue);font-size:13.5px;line-height:1.6}
+input.auto{background:var(--bg2);color:var(--blue);font-weight:700;cursor:not-allowed}
+.hfx{white-space:nowrap}
+@media(max-width:760px){.hfx{display:inline-flex!important;font-size:11px}input,select,textarea{font-size:16px!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="logo">₮</div>
+    <div class="htitle"><h1 id="hName">Sổ Quản Trị Vốn Crypto</h1><p>Crypto · Đầu tư dài hạn · Lướt spot · tính bằng USDT</p></div>
+    <div class="hact">
+      <span class="hfx" id="hFx"></span>
+      <button class="hbtn" onclick="toggleTheme()" title="Đổi nền sáng / tối">◐ <span>Sáng / Tối</span></button>
+      <button class="hbtn" onclick="exportJSON()" title="Sao lưu dữ liệu">⤓ <span>Sao lưu</span></button>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<footer>Dữ liệu lưu trên máy này và trong kho GitHub riêng tư của chủ sổ. Công cụ dùng để ghi chép và tự quản trị, không phải khuyến nghị đầu tư.</footer>
+
+<div class="mask" id="ask" style="z-index:60;align-items:center"><div class="modal" style="max-width:460px"><div class="mh"><span id="aTitle"></span></div><div class="mb" id="aBody" style="display:block;line-height:1.6;font-size:14.5px"></div><div class="mf"><button class="btn" id="aNo">Không xoá</button><button class="btn" id="aYes" style="background:var(--red);border-color:var(--red);color:#fff">Có, xoá lệnh</button></div></div></div>
+<div class="mask" id="mask"><div class="modal"><div class="mh"><span id="mTitle"></span><button class="ibtn" onclick="tryClose()">✕</button></div><div class="mb" id="mBody"></div><div class="mf"><button class="btn" onclick="closeModal()">Huỷ</button><button class="btn pri" id="mSave">Lưu</button></div></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" accept=".json" style="display:none" onchange="importJSON(this)">
+
+<script>
+/* ===================================================================
+   CẤU HÌNH
+   =================================================================== */
+const LS='so-von-crypto-v1';
+const CLASSES={'Crypto':'#ea580c','Tiền mặt':'#64748b'};
+const PALETTE=['#2563eb','#7c3aed','#db2777','#ea580c','#059669','#0891b2','#ca8a04','#4f46e5','#e11d48','#65a30d','#0d9488','#9333ea'];
+const EMOTIONS=['Bình tĩnh','Tự tin','Hưng phấn','FOMO','Sợ hãi','Tham','Trả thù','Vội vàng'];
+const EMO_COLOR={'Bình tĩnh':'#059669','Tự tin':'#2563eb','Hưng phấn':'#ca8a04','FOMO':'#ea580c','Sợ hãi':'#7c3aed','Tham':'#db2777','Trả thù':'#e11d48','Vội vàng':'#0891b2'};
+/* Ba ví giao dịch: mỗi ví một đơn vị tiền, vốn riêng, quy tắc riêng */
+const ACC={
+  spotVN:{n:'Spot chứng khoán',c:'VND',col:'#2563eb'},
+  spotCR:{n:'Spot crypto',c:'USDT',col:'#ea580c'},
+  lev:{n:'Future',c:'USDT',col:'#7c3aed'}
+};
+/* Future: thông số pip lấy từ file Quản Trị Giao Dịch.
+   pip = 1 đơn vị pip (theo giá); pipVal = số USDT trên 1 lot khi giá chạy 1 pip; minLot = lô nhỏ nhất.
+   Công thức: pipSL = |Entry − SL| / pip  →  Lot = Sizing / (pipSL × pipVal) */
+/* Future chỉ dùng cho crypto: pip = 1 đơn vị giá, 1 lot = 1 đồng coin → mỗi lot ăn 1 USDT khi giá chạy 1 pip */
+const CRYPTO_SYMS=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','SUIUSDT','LINKUSDT','AVAXUSDT','TONUSDT','LTCUSDT'];
+const LOT_STEP=0.0001;
+const ORDER_TYPES=['Buy Limit','Sell Limit','Buy Stop','Sell Stop','Buy Market','Sell Market'];
+const LEV_STATUS=['Chờ lệnh','Đang mở','Đã dời về 0','Đã dời về dương','Chốt lời','Cắt lỗ','Huỷ lệnh'];
+const ST_COLOR={'Chờ lệnh':'#64748b','Đang mở':'#d97706','Đã dời về 0':'#0891b2','Đã dời về dương':'#2563eb','Chốt lời':'#059669','Cắt lỗ':'#e11d48','Huỷ lệnh':'#94a3b8'};
+const LESSON_CATS=['Kỷ luật','Tâm lý','Điểm vào','Điểm ra','Quản trị vốn','Phân tích','Khác'];
+const CAT_COLOR={'Kỷ luật':'#e11d48','Tâm lý':'#7c3aed','Điểm vào':'#2563eb','Điểm ra':'#0891b2','Quản trị vốn':'#ca8a04','Phân tích':'#059669','Khác':'#64748b'};
+const TABS=[['dash','Tổng quan','#3b82f6'],['hold','Đầu tư dài hạn','#10b981'],['spot','Lướt spot','#f97316'],
+  ['log','Nhật ký & Đúc kết','#eab308'],['risk','Rủi ro & Khối lượng','#ef4444'],['ana','Phân tích','#06b6d4'],['set','Cài đặt','#94a3b8']];
+
+/* ===================================================================
+   DỮ LIỆU
+   =================================================================== */
+const DEF_SETTINGS={owner:'',fx:1,theme:'light',
+  capVN:0,capCR:0,capLev:0,
+  capTotal:0,alloc:{hold:60,spotVN:20,spotCR:10,lev:10},capHold:0,
+  riskLev:0,ladderStep:10,lotVN:100,stepCR:0.0001,
+  maxOpenRiskPct:6,maxPosPct:25,minRR:1.5,maxPosVN:25,maxPosCR:25,maxOpenVN:6,maxOpenCR:6,maxOpenLev:6,stepBySym:'BTC 0.00001, ETH 0.0001, SOL 0.001',
+  setups:['Tỷ lệ vàng','Chỉ báo','Breakout']};
+let S=null,TAB='dash';try{TAB=sessionStorage.getItem('tab')||'dash'}catch(e){}
+let F={spot:{mkt:'spotCR',st:'all',q:''},lev:{st:'all',q:''},log:{acc:'all',cat:''},ana:'hold',eq:'total'};
+function uid(){return Math.random().toString(36).slice(2,10)}
+let LOAD_WARN='';
+function load(){let raw=null;try{raw=localStorage.getItem(LS);const d=JSON.parse(raw);if(d&&d.holdings&&d.spot&&d.lev)return fix(d)}catch(e){}
+  if(raw){try{localStorage.setItem(LS+'-hong-'+Date.now(),raw)}catch(e){}LOAD_WARN='Dữ liệu cũ trong trình duyệt bị lỗi nên không đọc được. Bản gốc đã được giữ lại riêng; hãy khôi phục từ file sao lưu gần nhất.'}
+  return blank()}
+/* Chia tổng vốn theo %: Dài hạn · Spot chứng khoán · Spot crypto · Future (cộng đủ 100%).
+   Vốn ban đầu từng ví được chốt theo tỷ giá lúc chia, để số USDT không trôi theo tỷ giá về sau. */
+const ALLOC_KEYS=[['hold','Đầu tư dài hạn','VND','#10b981'],['spotVN','Lướt spot chứng khoán','VND','#f97316'],['spotCR','Lướt spot crypto','USDT','#f59e0b'],['lev','Future','USDT','#8b5cf6']];
+function _n(v){if(typeof v==='string'&&v.includes(',')&&!v.includes('.'))v=v.replace(',','.');const x=parseFloat(v);return isFinite(x)?x:0} /* dùng được trước khi N khai báo */
+function allocSum(s){return["hold","spotVN","spotCR","lev"].reduce((t,k)=>t+_n((s.alloc||{})[k]),0)}
+function applyAlloc(s){const T=_n(s.capTotal),a=s.alloc||{},fx=_n(s.fx)||26000;if(!(T>0)||Math.abs(allocSum(s)-100)>0.001)return false;
+  s.capHold=Math.round(T*_n(a.hold)/100);s.capVN=Math.round(T*_n(a.spotVN)/100);
+  s.capCR=Math.round(T*_n(a.spotCR)/100/fx*100)/100;s.capLev=Math.round(T*_n(a.lev)/100/fx*100)/100;s.allocFx=fx;return true}
+const RISK_LV=[1,2,3,5]; /* mức rủi ro Future được chọn */
+function fix(d){const o=d.settings||{};['maxPosVN','maxPosCR'].forEach(k=>{if(o[k]==null&&o.maxPosPct!=null)o[k]=o.maxPosPct});['maxOpenVN','maxOpenCR','maxOpenLev'].forEach(k=>{if(o[k]==null&&o.maxOpenRiskPct!=null)o[k]=o.maxOpenRiskPct});d.settings=o;
+  d.settings={...DEF_SETTINGS,...d.settings,fx:1,capVN:0,capLev:0};d.settings.alloc={...DEF_SETTINGS.alloc,...(d.settings.alloc||{})};if(!(N(d.settings.ladderStep)>0))d.settings.ladderStep=DEF_SETTINGS.ladderStep;if(!(N(d.settings.riskLev)>0))d.settings.riskLev=0;if(N(d.settings.riskLev)>0&&!RISK_LV.includes(N(d.settings.riskLev)))d.settings.riskLev=RISK_LV.reduce((b,v)=>Math.abs(v-N(d.settings.riskLev))<Math.abs(b-N(d.settings.riskLev))?v:b,5);delete d.settings.setupsSpot;delete d.settings.setupsLev;d.capLog=d.capLog||[];d.lessons=d.lessons||[];
+  d.capLog.forEach(x=>{if(x.type==='N\u1ea1p')x.type='Tăng vốn';if(x.type==='R\u00fat')x.type='Giảm vốn'});
+  /* chuẩn hoá: dữ liệu cũ hoặc file nhập thiếu trường không làm trang trắng */
+  const sid=v=>String(v||'').replace(/[^A-Za-z0-9_-]/g,'')||uid(),okAcc=a=>['spotVN','spotCR','lev'].includes(a)?a:'';
+  if(!Array.isArray(d.holdHist))d.holdHist=[];d.holdHist=d.holdHist.filter(x=>x&&x.d);
+  ['holdings','holdSales','spot','lev','capLog','lessons'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[];d[k]=d[k].filter(x=>x&&typeof x==='object')});
+  [...d.holdings,...d.spot,...d.lev].forEach(x=>{x.id=sid(x.id);x.sym=String(x.sym||'');if(x.sl0==null||x.sl0==='')x.sl0=x.sl||''});
+  d.capLog.forEach(x=>{x.id=sid(x.id);x.acc=okAcc(x.acc)||'spotVN'});d.lessons.forEach(x=>{x.id=sid(x.id);x.acc=okAcc(x.acc);x.stars=String(Math.min(5,Math.max(0,Math.round(N(x.stars)))))});
+  if(!Array.isArray(d.settings.setups))d.settings.setups=[...DEF_SETTINGS.setups];
+  ['maxPosVN','maxPosCR','maxOpenVN','maxOpenCR','maxOpenLev','lotVN','stepCR','fx','minRR'].forEach(k=>{if(!(N(d.settings[k])>0))d.settings[k]=DEF_SETTINGS[k]});
+  return d}
+function save(){syQueue();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){try{toast('⚠ Chưa lưu được vào trình duyệt (bộ nhớ đầy hoặc chế độ ẩn danh). Hãy bấm Sao lưu ngay.')}catch(_){}}}
+function blank(){return{sample:false,holdSales:[],settings:{...DEF_SETTINGS,alloc:{...DEF_SETTINGS.alloc},setups:[...DEF_SETTINGS.setups],theme:S?.settings?.theme||'light'},holdings:[],spot:[],lev:[],capLog:[],lessons:[]}}
+function sample(){
+  const d={sample:true,settings:{...DEF_SETTINGS},holdings:[],holdSales:[],spot:[],lev:[],capLog:[],lessons:[]};
+  [['CP01','Cổ phiếu mẫu 01','Cổ phiếu',2000,118000,132500,15],['CP02','Cổ phiếu mẫu 02','Cổ phiếu',5000,27500,26200,10],
+   ['CP03','Cổ phiếu mẫu 03','Cổ phiếu',1500,88000,94300,12],['CP04','Cổ phiếu mẫu 04','Cổ phiếu',1000,61000,68400,8],
+   ['BTC','Bitcoin','Crypto',0.15,2250000000,2480000000,10],['SJC','Vàng miếng (lượng)','Vàng',5,128000000,152000000,20],
+   ['TPDN','Trái phiếu doanh nghiệp','Trái phiếu',1,300000000,300000000,10],['TGTK','Tiền gửi 12 tháng','Tiền gửi',1,400000000,400000000,10],
+   ['CASH','Tiền mặt dự phòng','Tiền mặt',1,150000000,150000000,5]
+  ].forEach(r=>d.holdings.push({id:uid(),sym:r[0],name:r[1],cls:r[2],qty:r[3],cost:r[4],price:r[5],target:r[6],riskPct:{'Cổ phiếu':20,'Crypto':30,'Vàng':15}[r[2]]||'',note:'Ví dụ: ghi luận điểm nắm giữ và điều kiện bán'}));
+  // Lướt spot: [ngày mua, thị trường, mã, giá mua, KL, cắt lỗ, chốt lời, ngày bán, giá bán, chiến lược, tâm lý, ghi chú, bài học, giá hiện tại]
+  const SP=[
+   ['2026-06-03','Chứng khoán','CP02',28000,5000,26800,31000,'2026-06-20',30600,'Breakout','Bình tĩnh','Vào đúng điểm phá nền, khối lượng xác nhận','Kiên nhẫn chờ khối lượng là đúng'],
+   ['2026-06-10','Chứng khoán','CP05',34500,4000,33000,38000,'2026-06-18',32900,'Chỉ báo','FOMO','Mua đuổi khi giá đã chạy xa MA20','Lần sau tôi chờ giá về vùng vào lệnh trong kế hoạch'],
+   ['2026-07-01','Chứng khoán','CP01',120000,1000,114000,135000,'2026-07-25',133000,'Chỉ báo','Bình tĩnh','Giữ theo kế hoạch',''],
+   ['2026-07-08','Chứng khoán','CP06',102000,800,97000,115000,'2026-07-15',96500,'Breakout','Vội vàng','Phá nền giả, khối lượng thấp','Tôi đã vào khi chưa có xác nhận theo kế hoạch của mình'],
+   ['2026-07-20','Chứng khoán','CP04',58000,2000,55500,64000,'2026-08-12',63500,'Chỉ báo','Tự tin','',''],
+   ['2026-08-05','Chứng khoán','CP07',18500,10000,17600,20500,'2026-08-09',17500,'Breakout','FOMO','Trượt giá khi cắt lỗ','Tôi chưa tính trượt giá khi đặt khối lượng'],
+   ['2026-08-10','Crypto','SOL',165,10,155,195,'2026-09-02',192,'Chỉ báo','Bình tĩnh','',''],
+   ['2026-08-18','Chứng khoán','CP03',89000,1500,86000,96000,'2026-09-10',95200,'Tỷ lệ vàng','Bình tĩnh','',''],
+   ['2026-09-02','Chứng khoán','CP02',26800,6000,25800,29500,'2026-09-08',25700,'Breakout','Tham','Tăng khối lượng gấp đôi bình thường','Không vượt mức rủi ro mỗi lệnh'],
+   ['2026-09-15','Chứng khoán','CP08',36000,4000,34500,40500,'2026-10-06',40200,'Chỉ báo','Bình tĩnh','',''],
+   ['2026-09-20','Crypto','ETH',3300,0.66,3150,3750,'2026-10-01',3140,'Breakout','FOMO','Vào sau tin tốt, giá đã chạy',''],
+   ['2026-10-09','Chứng khoán','CP09',98000,1000,94000,108000,'2026-10-20',93800,'Tỷ lệ vàng','Sợ hãi','',''],
+   ['2026-10-15','Crypto','LINK',14.5,100,13.5,17.5,'2026-11-10',17.2,'Tỷ lệ vàng','Bình tĩnh','',''],
+   ['2026-10-22','Chứng khoán','CP01',125000,1200,120000,138000,'2026-11-14',136500,'Breakout','Bình tĩnh','',''],
+   ['2026-11-05','Chứng khoán','CP05',31000,5000,29800,34500,'2026-11-12',29900,'Chỉ báo','Trả thù','Vào lại ngay sau lệnh thua','Quy tắc của tôi: thua xong nghỉ một phiên'],
+   ['2026-11-18','Chứng khoán','CP10',24500,8000,23500,27500,'2026-12-05',27100,'Chỉ báo','Tự tin','',''],
+   ['2026-12-02','Chứng khoán','CP01',130000,1000,125000,145000,'',0,'Breakout','Bình tĩnh','','',132500],
+   ['2026-12-05','Crypto','SOL',180,8,168,215,'',0,'Chỉ báo','Bình tĩnh','','',186],
+   ['2026-12-08','Chứng khoán','CP02',26000,5000,25000,29000,'',0,'Tỷ lệ vàng','Bình tĩnh','','',26200]
+  ];
+  SP.forEach(t=>{const cr=t[1]==='Crypto',buy=cr?0.001:0.0015,sell=cr?0.001:0.0025;
+    d.spot.push({id:uid(),riskPct:t[5]?+((t[3]-t[5])/t[3]*100).toFixed(2):1,dateIn:t[0],mkt:t[1],sym:t[2],entry:t[3],qty:t[4],sl:t[5],tp:t[6],dateOut:t[7],exit:t[8]||'',cur:t[13]||'',
+      fee:+(t[3]*t[4]*buy+(t[8]?t[8]*t[4]*sell:0)).toFixed(cr?2:0),setup:t[9],emo:t[10],note:t[11],lesson:t[12]})});
+  // Future (crypto): [mở, đóng, mã, loại lệnh, chiến lược, trạng thái, entry, SL, TP, giá đóng, phí, tâm lý, giá hiện tại]
+  const LV=[
+   ['2026-09-03T09:15','2026-09-03T15:40','BTCUSDT','Buy Limit','Tỷ lệ vàng','Chốt lời',95000,94000,97500,97500,6,'Bình tĩnh'],
+   ['2026-09-10T20:30','2026-09-11T02:10','ETHUSDT','Sell Stop','Breakout','Cắt lỗ',3400,3450,3250,3450,5,'FOMO'],
+   ['2026-09-24T14:00','2026-09-25T11:30','SOLUSDT','Buy Limit','Tỷ lệ vàng','Chốt lời',180,176,192,192,6,'Bình tĩnh'],
+   ['2026-10-06T15:20','2026-10-06T21:05','BTCUSDT','Sell Limit','Chỉ báo','Cắt lỗ',98000,98800,95600,98800,6,'Vội vàng'],
+   ['2026-10-19T08:45','2026-10-21T16:00','ETHUSDT','Buy Stop','Breakout','Chốt lời',3500,3440,3680,3650,8,'Tự tin'],
+   ['2026-11-02T14:30','2026-11-03T10:15','BNBUSDT','Sell Limit','Tỷ lệ vàng','Chốt lời',700,710,670,670,6,'Bình tĩnh'],
+   ['2026-11-12T21:00','2026-11-13T03:40','BTCUSDT','Buy Limit','Tỷ lệ vàng','Cắt lỗ',92000,91000,95000,91000,5,'Tham'],
+   ['2026-11-25T09:30','2026-11-25T18:20','SOLUSDT','Buy Limit','Tỷ lệ vàng','Chốt lời',200,195,215,215,7,'Bình tĩnh'],
+   ['2026-12-03T21:35','2026-12-04T00:50','ETHUSDT','Buy Stop','Breakout','Cắt lỗ',3600,3560,3720,3560,4,'Trả thù'],
+   ['2026-12-14T10:00','','BTCUSDT','Buy Limit','Tỷ lệ vàng','Đang mở',96000,95000,99000,'',0,'Bình tĩnh',96800],
+   ['2026-12-12T20:00','','ETHUSDT','Sell Limit','Tỷ lệ vàng','Đã dời về 0',3800,3800,3600,'',0,'Bình tĩnh',3720],
+   ['','','SOLUSDT','Buy Limit','Chỉ báo','Chờ lệnh',210,205,225,'',0,'']
+  ];
+  LV.forEach(t=>{const sl0=t[6]===t[7]?(t[3].startsWith('Sell')?t[6]+50:t[6]-50):t[7];const lot=lotFor(100,Math.abs(t[6]-sl0));
+    d.lev.push({id:uid(),placed:t[0]||'2026-12-15T09:00',open:t[0],close:t[1],sym:t[2],ordertype:t[3],setup:t[4],status:t[5],entry:t[6],sl:t[7],sl0,tp:t[8],exit:t[9],
+      lot,pip:1,pipVal:1,fee:t[10],emo:t[11],cur:t[12]||'',note:'',lesson:''})});
+  d.capLog.push({id:uid(),date:'2026-10-01',acc:'lev',type:'Tăng vốn',amount:1000,note:'Tăng vốn Future'});
+  d.lessons.push(
+    {id:uid(),date:'2026-11-13',acc:'lev',sym:'BTCUSDT',result:'Cắt lỗ',cat:'Tâm lý',stars:'5',title:'Vào lệnh vì nghĩ “chắc ăn”',situation:'Thấy vùng Fibo đẹp, nghĩ chắc chắn bật lên.',mistake:'Không đợi nến xác nhận, đặt lệnh sớm.',lesson:'Không có “chắc ăn”, chỉ có xác suất.',action:'Quy tắc của tôi: chờ nến xác nhận đóng cửa rồi mới vào.'},
+    {id:uid(),date:'2026-11-12',acc:'spotVN',sym:'CP05',result:'Cắt lỗ',cat:'Kỷ luật',stars:'4',title:'Giao dịch trả thù',situation:'Vừa thua một lệnh, vào lại ngay mã đó.',mistake:'Để cảm xúc quyết định, bỏ qua checklist.',lesson:'Với tôi, lệnh vào ngay sau một lệnh thua thường lệch kế hoạch.',action:'Quy tắc của tôi: thua 2 lệnh liền thì nghỉ hết phiên.'},
+    {id:uid(),date:'2026-11-25',acc:'lev',sym:'SOLUSDT',result:'Chốt lời',cat:'Điểm vào',stars:'5',title:'Vào ở vùng tỷ lệ vàng đúng quy trình',situation:'Giá hồi về vùng 0,618 rồi đóng nến rút chân mạnh.',mistake:'',lesson:'Lần này chờ nến xác nhận giúp tôi vào đúng kế hoạch.',action:'Giữ nguyên quy trình, lưu ảnh chụp mẫu.'}
+  );
+  {const c=d.holdings.reduce((a,h)=>a+h.qty*h.cost,0),v=d.holdings.reduce((a,h)=>a+h.qty*h.price,0);const ms=['2026-06-30','2026-07-31','2026-08-31','2026-09-30','2026-10-31','2026-11-30'],k=[0.97,1.01,0.99,1.03,1.05,1.07];
+   d.holdHist=ms.map((m,i)=>({d:m,v:Math.round(c*k[i]),c:Math.round(c)}));d.holdHist.push({d:'2026-12-15',v:Math.round(v),c:Math.round(c)})}
+  d.settings.capTotal=3500000000;d.settings.alloc={hold:70,spotVN:15,spotCR:10,lev:5};applyAlloc(d.settings);
+  return d;
+}
+
+/* ===================================================================
+   TIỆN ÍCH
+   =================================================================== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=v=>{if(typeof v==='string'&&v.includes(',')&&!v.includes('.'))v=v.replace(',','.');const n=parseFloat(v);return isFinite(n)?n:0};
+const fx=()=>1;
+const mRR=()=>N(S.settings.minRR)||1.5;
+/* Quy tắc riêng từng ví */
+const posLim=a=>N(S.settings[a==='spotVN'?'maxPosVN':'maxPosCR'])||25;
+const openLim=a=>N(S.settings[{spotVN:'maxOpenVN',spotCR:'maxOpenCR',lev:'maxOpenLev'}[a]])||6;
+/* Bước khối lượng crypto theo mã: đọc danh sách "BTC 0.00001, ETH 0.0001"; mã chưa có thì dùng bước mặc định */
+const LOT_VN=100,STEP_CR=0.00001; /* làm tròn khối lượng gợi ý: cổ phiếu VN theo lô 100, crypto tới 0,00001 */
+const toV=(v,c)=>c==='VND'?v:v*fx();
+function money(v,c,short){v=N(v);const a=Math.abs(v),sg=v<0?'-':'';
+  if(short&&a>=1e6)return sg+(a/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+'M USDT';
+  return sg+a.toLocaleString('vi-VN',{minimumFractionDigits:a%1&&a<1e4?2:0,maximumFractionDigits:a<1e4?2:0})+' USDT'}
+const sMoney=(v,c,short)=>(N(v)>0?'+':'')+money(v,c,short);
+function price(v){v=N(v);const a=Math.abs(v);return v.toLocaleString('vi-VN',{maximumFractionDigits:a<0.01?8:a<2?5:a<1000?2:a<1e4?1:0})}
+function qtyFmt(v){return N(v).toLocaleString('vi-VN',{maximumFractionDigits:6})}
+function pct(v,sign=true){if(!isFinite(v))return'—';return(sign&&v>0?'+':'')+v.toLocaleString('vi-VN',{maximumFractionDigits:2})+'%'}
+const cls=v=>v>0?'up':v<0?'down':'muted';
+function color(sym){let h=0;for(const ch of String(sym))h=(h*31+ch.charCodeAt(0))>>>0;return PALETTE[h%PALETTE.length]}
+function av(sym,c){return`<span class="av" style="background:${c||color(sym)}">${esc(String(sym).slice(0,4))}</span>`}
+function tag(t,c){return`<span class="tag" style="background:${c}1f;color:${c}"><span class="d" style="background:${c}"></span>${esc(t)}</span>`}
+function accTag(a){return ACC[a]?tag(ACC[a].n,ACC[a].col):''}
+function fdate(d){if(!d)return'';const[dd,tt]=String(d).split('T');const[y,m,x]=dd.split('-');return`${x}/${m}/${y}`+(tt?' '+tt.slice(0,5):'')}
+function dur(ms){if(!(ms>0))return'—';const m=Math.round(ms/6e4),h=Math.floor(m/60),dd=Math.floor(h/24);if(dd)return`${dd} ngày ${h%24} giờ`;if(h)return`${h} giờ ${m%60} phút`;return`${m} phút`}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function f2(x){return N(x).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function round8(x){return +(+x).toFixed(8)}
+/* Làm tròn XUỐNG theo bước lô (không để rủi ro vượt sizing). Ra 0 nếu không đủ một bước. */
+function floorStep(x,step){if(!(step>0))return round8(x);return round8(Math.floor(x/step+1e-9)*step)}
+/* Khối lượng Future crypto: Lot = số tiền cắt lỗ (sizing) ÷ số pip SL, làm tròn xuống 0,0001 */
+function lotFor(sz,pipSL){if(!(pipSL>0)||!(sz>0))return 0;return floorStep(sz/pipSL,LOT_STEP)}
+
+/* ===================================================================
+   TÍNH TOÁN
+   =================================================================== */
+/* --- Dài hạn --- */
+/* Rủi ro từng mã dài hạn: % lỗ tối đa chấp nhận trên giá vốn → giá ngưỡng và số tiền chấp nhận mất */
+function hcalc(h){const value=N(h.qty)*N(h.price),costV=N(h.qty)*N(h.cost),pnl=value-costV,pp=costV?pnl/costV*100:NaN,rk=N(h.riskPct);
+  const stop=rk?N(h.cost)*(1-rk/100):0,maxLoss=costV*rk/100,used=rk&&pnl<0?Math.min(-pnl/maxLoss*100,999):0;
+  const rst=!rk?'':N(h.price)<=stop?'hit':used>=70?'near':'ok';
+  return{value,costV,pnl,pp,rk,stop,maxLoss,used,rst}}
+function portfolio(){
+  const rows=S.holdings.map(h=>({...h,...hcalc(h)}));
+  const total=rows.reduce((a,r)=>a+r.value,0),cost=rows.reduce((a,r)=>a+r.costV,0);
+  const tsum=rows.reduce((a,r)=>a+N(r.target),0);rows.forEach(r=>{r.w=total?r.value/total*100:0;r.tw=tsum?N(r.target)/tsum*100:0;r.gap=r.tw-r.w;r.adj=total*r.tw/100-r.value});
+  const byClass={};rows.forEach(r=>byClass[r.sym]=(byClass[r.sym]||0)+r.value);
+  return{rows,total,cost,pnl:total-cost,pp:cost?(total-cost)/cost*100:NaN,byClass};
+}
+/* --- Lướt spot (chỉ mua, không bán khống) --- */
+function spotAcc(t){return t.mkt==='Crypto'?'spotCR':'spotVN'}
+function scalc(t){
+  const acc=spotAcc(t),c=ACC[acc].c,e=N(t.entry),q=N(t.qty),sl=N(t.sl),tp=N(t.tp);
+  const closed=N(t.exit)>0;const px=closed?N(t.exit):N(t.cur);
+  const has=closed||!!px;const gross=has?(px-e)*q:0;const pnl=closed?gross-N(t.fee):gross;
+  const sl0=N(t.sl0)||sl;const risk=sl0&&sl0<e?(e-sl0)*q:0;const rr=sl0&&sl0<e&&tp>e?(tp-e)/(e-sl0):0;
+  const openRisk=!closed&&sl?Math.max(0,e-sl)*q:0;
+  const days=t.dateIn?Math.max(0,Math.round(((closed&&t.dateOut?new Date(t.dateOut):new Date(today()))-new Date(t.dateIn))/864e5)):0;
+  return{acc,c,closed,isOpen:!closed,pending:false,px,pnl,risk,rr,R:risk&&has?pnl/risk:0,ret:e*q?pnl/(e*q)*100:0,val:e*q,openRisk,days,hasPx:has};
+}
+/* --- Future --- */
+function specOf(t){return{pip:N(t.pip)||1,pipVal:N(t.pipVal)||1}}
+function lcalc(t){
+  const sp=specOf(t),e=N(t.entry),sl=N(t.sl),tp=N(t.tp),lot=N(t.lot),dir=String(t.ordertype).startsWith('Sell')?-1:1;
+  const pipSL=sl?Math.abs(e-sl)/sp.pip:0,pipTP=tp?Math.abs(tp-e)/sp.pip:0;
+  const sl0=N(t.sl0)||sl,pip0=sl0?Math.abs(e-sl0)/sp.pip:0;
+  /* risk = rủi ro gốc lúc vào lệnh (tính R); riskNow = rủi ro theo SL hiện tại (rủi ro treo) */
+  const risk=pip0*sp.pipVal*lot,riskNow=pipSL*sp.pipVal*lot,rr=pip0?pipTP/pip0:0;
+  const cancelled=t.status==='Huỷ lệnh',pending=t.status==='Chờ lệnh';
+  const closed=(t.status==='Chốt lời'||t.status==='Cắt lỗ')&&N(t.exit)>0;
+  const px=closed?N(t.exit):(pending?0:N(t.cur));
+  const pips=px?dir*(px-e)/sp.pip:0;
+  const gross=pips*sp.pipVal*lot;const pnl=closed?gross-N(t.fee):gross;
+  /* Rủi ro treo (luật quản trị vốn): Chờ lệnh / Đang mở giữ chỗ; dời về 0 hoặc dương thì nhả chỗ */
+  const slLoss=sl?Math.max(0,dir*(e-sl))/sp.pip*sp.pipVal*lot:0;
+  const openRisk=['Chờ lệnh','Đang mở','Đã dời về 0','Đã dời về dương'].includes(t.status)?slLoss:0;
+  const notional=lot*(sp.pipVal/sp.pip)*e;
+  const t0=t.open?new Date(t.open).getTime():0,t1=closed&&t.close?new Date(t.close).getTime():Date.now();
+  return{acc:'lev',c:'USDT',sp,dir,closed,cancelled,pending,isOpen:!closed&&!cancelled&&!pending,px,pipSL,pipTP,risk,rr,pnl,R:risk&&px?pnl/risk:0,
+    openRisk,notional,hold:t0?Math.max(0,t1-t0):0,days:t0?Math.max(0,Math.round((t1-t0)/864e5)):0,val:notional,hasPx:!!px};
+}
+/* --- Vốn từng ví = vốn đầu + tăng vốn − giảm vốn + lãi/lỗ đã chốt --- */
+function capInit(a){return N(a==='spotVN'?S.settings.capVN:a==='spotCR'?S.settings.capCR:S.settings.capLev)}
+function capFlows(a){return S.capLog.filter(x=>x.acc===a).reduce((s,x)=>s+(x.type==='Giảm vốn'?-1:1)*N(x.amount),0)}
+/* Danh sách lệnh đã chuẩn hoá (spot + Future) của 1 ví hoặc tất cả */
+function trades(a){
+  const sp=S.spot.map(t=>({...t,kind:'spot',...scalc(t)}));
+  const lv=S.lev.map(t=>({...t,kind:'lev',dateIn:(t.open||t.placed||'').slice(0,10),dateOut:(t.close||'').slice(0,10),...lcalc(t)}));
+  const all=[...sp,...lv].filter(t=>!t.cancelled);
+  all.forEach(t=>t.pnlV=toV(t.pnl,t.c));
+  return a&&a!=='all'?all.filter(t=>t.acc===a):all;
+}
+function realized(a){return trades(a).filter(t=>t.closed).reduce((s,t)=>s+t.pnl,0)}
+function capNow(a){return capInit(a)+capFlows(a)+realized(a)}
+function openRiskOf(a,exceptId){return trades(a).filter(t=>t.id!==exceptId).reduce((s,t)=>s+t.openRisk,0)}
+/* Vốn tính rủi ro theo bậc thang:
+   · Tăng vốn hoặc lãi lập đỉnh mới → vốn tính rủi ro lên ngay theo vốn mới.
+   · Thua lỗ → vốn tính rủi ro chỉ hạ khi sụt đủ một bậc (mặc định 10% từ đỉnh), hạ từng bậc: đỉnh × 90%, 80%, ...
+   · Giảm vốn (rút ra) → đỉnh trừ đúng số tiền rút. */
+function ladder(a){
+  const step=Math.min(Math.max(N(S.settings.ladderStep)||10,1),50)/100;
+  const ev=[...S.capLog.filter(x=>x.acc===a).map(x=>({d:x.date,v:(x.type==='Giảm vốn'?-1:1)*N(x.amount),flow:1})),
+            ...trades(a).filter(t=>t.closed).map(t=>({d:t.close||t.dateOut||t.dateIn,v:t.pnl}))].sort((x,y)=>(x.d||'').localeCompare(y.d||''));
+  let eq=capInit(a),peak=eq;
+  ev.forEach(e=>{eq+=e.v;if(e.flow)peak=Math.max(0,peak+e.v);peak=Math.max(peak,eq)});
+  const dd=peak>0?Math.max(0,(peak-eq)/peak):0,k=Math.floor(dd/step+1e-9),base=Math.max(0,peak*(1-k*step));
+  return{eq,peak,dd:dd*100,step:step*100,k,base,next:peak*(1-(k+1)*step)};
+}
+/* Sizing = (vốn tính rủi ro theo bậc thang ) × % rủi ro. Future: % cố định cho cả ví. Spot: % đặt riêng từng mã. */
+/* Mức rủi ro Future: 5 → 3 → 2 → 1. Mỗi bậc vốn sụt (10% từ đỉnh) hạ một mức; 1% là sàn. Vốn hồi lên thì trả lại mức đã chọn. */
+function levPct(chosen,k){const i=RISK_LV.indexOf(N(chosen));if(i<0)return N(chosen);return RISK_LV[Math.max(0,i-k)]}
+function sizing(a,exceptId,pSpot){const L=ladder(a);const chosen=a==='lev'?N(S.settings.riskLev):N(pSpot);const p=a==='lev'?levPct(chosen,L.k):chosen;const reserve=openRiskOf(a,exceptId);/* Future: chỉ hạ %, vốn tính rủi ro = vốn hiện tại. Spot: vốn tính rủi ro theo bậc thang. */const capB=a==='lev'?Math.max(0,L.eq):L.base;const avail=Math.max(0,capB); /* % rủi ro tính thẳng trên vốn ví; tổng rủi ro treo giữ bằng mức “Tổng rủi ro treo tối đa” */return{avail,capB,p,chosen,usd:avail*p/100,reserve,L}}
+function tstats(list,f='pnl'){
+  const c=list.filter(t=>t.closed);const w=c.filter(t=>t[f]>0),l=c.filter(t=>t[f]<=0);
+  const sw=w.reduce((a,t)=>a+t[f],0),sl=l.reduce((a,t)=>a+t[f],0);const rs=c.filter(t=>t.risk);
+  return{n:c.length,w:w.length,l:l.length,wr:c.length?w.length/c.length*100:0,net:sw+sl,avgW:w.length?sw/w.length:0,avgL:l.length?sl/l.length:0,
+    pf:sl?sw/Math.abs(sl):(sw?Infinity:0),exp:c.length?(sw+sl)/c.length:0,avgR:rs.length?rs.reduce((a,t)=>a+t.R,0)/rs.length:0,list:c};
+}
+function sortClosed(list){return list.filter(t=>t.closed).sort((a,b)=>((a.close||a.dateOut||'')).localeCompare(b.close||b.dateOut||''))}
+function streaks(list){let bw=0,bl=0,cw=0,cl=0;sortClosed(list).forEach(t=>{if(t.pnl>0){cw++;cl=0}else{cl++;cw=0}bw=Math.max(bw,cw);bl=Math.max(bl,cl)});return{bw,bl}}
+function curStreak(list){const c=sortClosed(list).reverse();if(!c.length)return'—';const w=c[0].pnl>0;let n=0;for(const t of c){if((t.pnl>0)===w)n++;else break}return n+(w?' thắng':' thua')}
+/* Đường vốn 1 ví: vốn đầu, cộng tăng/giảm vốn và lãi/lỗ theo ngày đóng */
+function equity(a){
+  const ev=[...S.capLog.filter(x=>x.acc===a).map(x=>({d:x.date,v:(x.type==='Giảm vốn'?-1:1)*N(x.amount),flow:1})),
+            ...trades(a).filter(t=>t.closed).map(t=>({d:t.close||t.dateOut||t.dateIn,v:t.pnl}))].sort((x,y)=>(x.d||'').localeCompare(y.d||''));
+  let eq=capInit(a),peak=eq,mdd=0;const pts=[{d:ev[0]?.d||'',v:eq}];
+  ev.forEach(e=>{if(e.flow){const r=eq>0?(eq+e.v)/eq:1;peak=peak*r}eq+=e.v;peak=Math.max(peak,eq);mdd=Math.max(mdd,peak>0?(peak-eq)/peak*100:0);pts.push({d:e.d,v:eq})});
+  return{pts,eq,mdd,base:capInit(a)};
+}
+function groupBy(list,key,f){const g={};list.forEach(t=>{const k=t[key]||'(chưa ghi)';(g[k]=g[k]||[]).push(t)});return Object.entries(g).map(([k,v])=>({k,...tstats(v,f)}))}
+
+/* ===================================================================
+   BIỂU ĐỒ SVG
+   =================================================================== */
+function donut(data,center){
+  const tot=data.reduce((a,d)=>a+Math.max(0,d.v),0);if(!tot)return'<div class="empty">Chưa có dữ liệu</div>';
+  let a0=-Math.PI/2,s='';const R=80,r=54,cx=95,cy=95;
+  data.forEach(d=>{const f=Math.max(0,d.v)/tot;if(f<=0)return;const a1=a0+f*Math.PI*2-(f<1?0.012:0);
+    if(f>=0.9999)s+=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${d.c}" stroke-width="${R-r}"/>`;
+    else{const L=a1-a0>Math.PI?1:0,p=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const[x1,y1]=p(a0,R),[x2,y2]=p(a1,R),[x3,y3]=p(a1,r),[x4,y4]=p(a0,r);
+      s+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${L} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${L} 0 ${x4} ${y4}Z" fill="${d.c}"><title>${esc(d.l)}: ${(f*100).toFixed(1)}%</title></path>`}
+    a0+=f*Math.PI*2});
+  const lg=data.filter(d=>d.v>0).sort((a,b)=>b.v-a.v).map(d=>`<div><span class="sw" style="background:${d.c}"></span>${esc(d.l)}<span class="n">${pct(d.v/tot*100,false)}</span></div>`).join('');
+  return`<div class="donutwrap"><svg viewBox="0 0 190 190">${s}<text x="95" y="90" text-anchor="middle" font-size="11">${esc(center[0])}</text><text x="95" y="110" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--tx)">${esc(center[1])}</text></svg><div class="legend">${lg}</div></div>`;
+}
+function lineChart(pts,base,c0){
+  if(pts.length<2)return'<div class="empty">Chưa đủ dữ liệu để vẽ: cần ít nhất 2 mốc trong kỳ đang xem</div>';
+  const W=640,H=240,pl=84,pr=12,pt=14,pb=28;const vs=pts.map(p=>p.v);let mn=Math.min(...vs,base),mx=Math.max(...vs,base);const pad=(mx-mn)*.1||1;mn-=pad;mx+=pad;
+  const X=i=>pl+i*(W-pl-pr)/(pts.length-1),Y=v=>pt+(mx-v)*(H-pt-pb)/(mx-mn);
+  const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p.v).toFixed(1)}`).join('');
+  const c=pts[pts.length-1].v>=base?'#059669':'#e11d48';const gid='g'+uid();
+  let g='';for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" font-size="13">${money(v,c0,true)}</text>`}
+  const step=Math.ceil(pts.length/6);let xl='';pts.forEach((p,i)=>{if(p.d&&((i%step===0&&pts.length-1-i>=step/2)||i===pts.length-1))xl+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="13">${fdate(p.d).slice(0,5)}</text>`});
+  const dots=pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="3.2" fill="var(--card)" stroke="${c}" stroke-width="2"><title>${fdate(p.d)}: ${money(p.v,c0)}</title></circle>`).join('');
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${g}
+  <line x1="${pl}" x2="${W-pr}" y1="${Y(base)}" y2="${Y(base)}" stroke="var(--tx3)" stroke-width="1.2"/><path d="${d}L${X(pts.length-1)} ${H-pb}L${X(0)} ${H-pb}Z" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/>${dots}${xl}</svg>`;
+}
+function barChart(items,c0='VND',isCount){
+  if(!items.length)return'<div class="empty">Chưa có dữ liệu</div>';
+  const W=640,H=240,pl=84,pr=12,pt=14,pb=28;const mx=Math.max(...items.map(i=>Math.abs(i.v)),1e-9);
+  const hasNeg=items.some(i=>i.v<0),z=hasNeg?pt+(H-pt-pb)/2:H-pb,sc=(hasNeg?(H-pt-pb)/2:(H-pt-pb))/mx;
+  const bw=(W-pl-pr)/items.length,lab=v=>isCount?String(Math.round(v)):money(v,c0,true);
+  let s=`<line x1="${pl}" x2="${W-pr}" y1="${z}" y2="${z}" stroke="var(--line2)"/><text x="${pl-8}" y="${pt+8}" text-anchor="end" font-size="13">${lab(mx)}</text>`;
+  if(hasNeg)s+=`<text x="${pl-8}" y="${H-pb}" text-anchor="end" font-size="13">${lab(-mx)}</text>`;
+  items.forEach((it,i)=>{const h=Math.abs(it.v)*sc,x=pl+i*bw+bw*.18,w=bw*.64,y=it.v>=0?z-h:z;const c=it.c||(it.v>=0?'#059669':'#e11d48');
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${Math.max(h,1)}" rx="5" fill="${c}"><title>${esc(it.l)}: ${isCount?it.v:sMoney(it.v,c0)}</title></rect><text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="13">${esc(it.l)}</text>`});
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%">${s}</svg>`;
+}
+function hbars(items,fmt){
+  if(!items.length)return'<div class="empty">Chưa có dữ liệu</div>';const mx=Math.max(...items.map(i=>Math.abs(i.v)),1e-9);
+  return items.map(i=>`<div style="display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;margin:7px 0;font-size:13px"><span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.l)}</span><div class="bar" style="height:12px"><span style="width:${Math.abs(i.v)/mx*100}%;background:${i.c||(i.v>=0?'var(--up)':'var(--down)')}"></span></div><span class="num ${cls(i.v)}" style="font-weight:700">${fmt(i.v)}</span></div>`).join('');
+}
+
+/* ===================================================================
+   KHUNG TRANG
+   =================================================================== */
+function renderNav(){$('nav').innerHTML=TABS.map(([k,l,c])=>`<button class="${TAB===k?'on':''}" style="--tc:${c}" onclick="go('${k}')"><span class="dot" style="background:${c}"></span>${l}</button>`).join('')}
+function go(k){TAB=k;try{sessionStorage.setItem('tab',k)}catch(e){}render();window.scrollTo({top:0,behavior:'smooth'})}
+function render(){
+  document.documentElement.dataset.theme=S.settings.theme;
+  $('hName').textContent=S.settings.owner?`Sổ Quản Trị Đầu Tư · ${S.settings.owner}`:'Sổ Quản Trị Vốn Crypto';
+  $('hFx').textContent=syText();
+  if(!SY.token){$('nav').innerHTML='';$('main').innerHTML=lockHtml();return}
+  renderNav();
+  const ban=S.sample?`<div class="banner">✨ <span><b>Đang xem dữ liệu mẫu</b> (số liệu minh hoạ, không phải khuyến nghị). Khi sẵn sàng, xoá mẫu và bắt đầu sổ của riêng mình.</span><span style="flex:1"></span><button class="btn sm" onclick="clearAll(true)">Xoá dữ liệu mẫu, bắt đầu sổ mới</button></div>`:'';
+  $('main').innerHTML=ban+({dash,hold,spot,lev,log,risk,ana,set}[TAB])();
+  if(TAB==='risk')calcOut();
+}
+function kpi(lb,ic,c,v,s,vc=''){return`<div class="card kpi" style="--c:${c}"><div class="lb"><i>${ic}</i>${lb}</div><div class="v ${vc}">${v}</div><div class="s">${s}</div></div>`}
+/* Nút chọn nhiều lựa chọn; fn là một hàm nhận khoá k */
+function seg(opts,cur,fn){return`<div class="seg">${opts.map(([k,l])=>`<button class="${cur===k?'on':''}" onclick="${fn}('${k}')">${l}</button>`).join('')}</div>`}
+
+/* ===================================================================
+   TAB: TỔNG QUAN
+   =================================================================== */
+function dash(){
+  const P=portfolio(),Pd=perInit('dash'),inD=t=>!t.closed||inPer(t.dateOut,Pd),all=trades('all'),stAll=tstats(all,'pnlV'),st=tstats(all.filter(inD),'pnlV'),pl=perLabel(Pd);
+  const cVN=capNow('spotVN'),cCR=capNow('spotCR'),cLV=capNow('lev');
+  const tradeCap=cVN+toV(cCR,'USDT')+toV(cLV,'USDT');const total=P.total+tradeCap;
+  const open=all.filter(t=>t.isOpen);const openPnl=open.reduce((a,t)=>a+t.pnlV,0);
+  const reserve=openRiskOf('spotVN')+toV(openRiskOf('spotCR'),'USDT')+toV(openRiskOf('lev'),'USDT');
+  const tradeIn=capInit('spotVN')+capFlows('spotVN')+toV(capInit('spotCR')+capFlows('spotCR'),'USDT')+toV(capInit('lev')+capFlows('lev'),'USDT');
+  const alloc=[{l:'Đầu tư dài hạn',v:P.total,c:'#7c3aed'},{l:'Spot crypto',v:toV(cCR,'USDT'),c:ACC.spotCR.col}];
+  const B=pnlBuckets(all,Pd,'pnlV');
+  const E=clipEq(F.eq==='total'?equityAll():F.eq==='hold'?equityHold():equity(F.eq),Pd),Ec=E.c||ACC[F.eq].c;
+  const accRow=a=>{const L=trades(a).filter(inD),s=tstats(L);const c=ACC[a].c;const cap=capNow(a);const base=capInit(a)+capFlows(a);
+    return`<tr><td>${accTag(a)}</td><td class="num"><b>${money(cap,c)}</b></td><td class="num ${cls(s.net)}"><b>${sMoney(s.net,c)}</b><div class="small">${pct(base?s.net/base*100:0)}</div></td><td class="num">${pct(s.wr,false)}<div class="small muted">${s.w} thắng / ${s.l} thua</div></td><td class="num">${isFinite(s.pf)?f2(s.pf):'∞'}</td><td class="num ${cls(s.avgR)}">${f2(s.avgR)}R</td><td class="num">${L.filter(t=>t.isOpen).length}</td><td class="num down">${money(openRiskOf(a),c)}</td></tr>`};
+  const fresh=!S.sample&&!S.spot.length&&!S.lev.length&&!S.holdings.length;
+  return`
+  <div class="flt" style="margin-bottom:14px">${perBar('dash')}<span class="small muted">Lãi/lỗ, tỷ lệ thắng, đường vốn và biểu đồ theo kỳ chọn; vốn và tài sản là số hiện tại.</span></div>
+  <div class="grid kpis">
+    ${kpi('Tổng tài sản','◆','#2563eb',money(total,'VND',true),'Dài hạn + ví lướt spot')}
+    ${kpi('Đầu tư dài hạn','◈','#7c3aed',money(P.total,'VND',true),`Lãi/lỗ <b class="${cls(P.pnl)}">${sMoney(P.pnl,'VND',true)}</b> (${pct(P.pp)})`)}
+    ${kpi('Vốn giao dịch','◎','#0891b2',money(tradeCap,'VND',true),`${pct(tradeIn?stAll.net/tradeIn*100:0)} so với vốn đã bỏ vào`)}
+    ${kpi('Lãi/lỗ đã chốt · '+pl,'✓','#059669',sMoney(st.net,'VND',true),`${st.n} lệnh lướt spot`,cls(st.net))}
+    ${kpi('Tỷ lệ thắng · '+pl,'★','#db2777',pct(st.wr,false),`${st.w} thắng · ${st.l} thua`)}
+    ${kpi('Hệ số lợi nhuận · '+pl,'÷','#ea580c',isFinite(st.pf)?f2(st.pf):'∞',`Trung bình ${f2(st.avgR)}R mỗi lệnh`)}
+    ${kpi('Lệnh đang mở','⏱','#ca8a04',String(open.length),`Tạm tính <b class="${cls(openPnl)}">${sMoney(openPnl,'VND',true)}</b>`)}
+    ${kpi('Rủi ro treo','⚠','#e11d48',money(reserve,'VND',true),'Mất nếu mọi lệnh treo chạm cắt lỗ')}
+  </div>
+  <div class="sech"><h2>Ví lướt spot</h2></div>
+  <div class="tw"><table><thead><tr><th>Ví</th><th class="num">Vốn hiện tại</th><th class="num">Lãi/lỗ đã chốt · ${pl}</th><th class="num">Thắng %</th><th class="num">Hệ số LN</th><th class="num">R TB</th><th class="num">Đang mở</th><th class="num">Rủi ro treo</th></tr></thead>
+  <tbody>${['spotCR'].map(accRow).join('')}</tbody></table></div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>📈 Đường vốn <span style="margin-left:auto">${seg([['total','Toàn bộ'],['hold','Dài hạn'],['spotCR','Lướt spot']],F.eq,'setEq')}</span></h3>${lineChart(E.pts,E.base,Ec)}<div class="small muted">Sụt giảm tối đa${Pd.y!=='all'?' trong '+pl:''}: <b class="down">${pct(-E.mdd,false)}</b>${F.eq==='total'?' · Toàn bộ = dài hạn + ví lướt spot; đường ngang = '+(Pd.y==='all'?'tổng vốn đã bỏ vào':'giá trị đầu kỳ'):F.eq==='hold'?' · ghi theo giá bạn cập nhật mỗi ngày mở sổ':''}</div></div>
+    <div class="card"><h3>🧩 Phân bổ tổng tài sản</h3>${donut(alloc,['Tổng tài sản',money(total,'VND',true)])}</div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>📅 Lãi/lỗ giao dịch theo ${B.unit} · ${pl}</h3>${barChart(B.items,'VND')}</div>
+    <div class="card"><h3>🧩 Dài hạn theo từng coin</h3>${donut(Object.entries(P.byClass).map(([l,v])=>({l,v,c:l==='USDT'?'#64748b':color(l)})),['Dài hạn',money(P.total,'VND',true)])}</div>
+  </div>`;
+}
+function setEq(a){F.eq=a;render()}
+/* Đường vốn tổng (USDT) = giá trị dài hạn + vốn 3 ví giao dịch quy VND, tại mỗi ngày có sự kiện.
+   Dài hạn lấy giá trị ghi gần nhất trước ngày đó; ví giao dịch = vốn đầu + tăng/giảm vốn + lãi/lỗ đã chốt. */
+function mddOf(pts){let pk=0,m=0;pts.forEach(p=>{pk=Math.max(pk,p.v);if(pk>0)m=Math.max(m,(pk-p.v)/pk*100)});return m}
+function equityHold(){const H=(S.holdHist||[]).filter(x=>x&&x.d).map(x=>({d:x.d,v:x.v}));const P=portfolio();return{pts:H,mdd:mddOf(H),base:P.cost,c:'VND'}}
+function equityAll(){
+  const W=['spotCR'],H=(S.holdHist||[]).filter(x=>x&&x.d),P=portfolio(),dk=d=>String(d||'').slice(0,10);
+  const ev=[];W.forEach(a=>{S.capLog.filter(x=>x.acc===a).forEach(x=>ev.push({a,d:dk(x.date),v:(x.type==='Giảm vốn'?-1:1)*N(x.amount)}));trades(a).filter(t=>t.closed).forEach(t=>ev.push({a,d:dk(t.close||t.dateOut||t.dateIn),v:t.pnl}))});
+  const days=[...new Set([...H.map(x=>dk(x.d)),...ev.map(e=>e.d),today()].filter(Boolean))].sort();
+  const holdAt=d=>{let v=null;for(const x of H){if(dk(x.d)<=d)v=x.v;else break}return v==null?(H[0]?H[0].c:P.cost):v};
+  const pts=days.map(d=>{let v=holdAt(d);W.forEach(a=>{const w=capInit(a)+ev.filter(e=>e.a===a&&e.d<=d).reduce((s,e)=>s+e.v,0);v+=toV(w,ACC[a].c)});return{d,v}});
+  const base=P.cost+W.reduce((s,a)=>s+toV(capInit(a)+capFlows(a),ACC[a].c),0);
+  return{pts,mdd:mddOf(pts),base,c:'VND'}}
+
+/* ===================================================================
+   TAB: ĐẦU TƯ DÀI HẠN
+   =================================================================== */
+function hold(){
+  const P=portfolio();const tsum=S.holdings.reduce((a,h)=>a+N(h.target),0);
+  const rows=P.rows.map(r=>{const c=CLASSES[r.cls]||'#94a3b8';
+    return`<tr><td><div class="sym">${av(r.sym,c)}<div>${esc(r.sym)}<div class="small muted" style="font-weight:500">${esc(r.name)}</div></div></div></td>
+    <td>${tag(r.cls,c)}</td><td class="num">${qtyFmt(r.qty)}</td><td class="num">${price(r.cost)}</td><td class="num">${price(r.price)}</td>
+    <td class="num"><b>${money(r.value)}</b></td><td class="num ${cls(r.pnl)}"><b>${sMoney(r.pnl)}</b><div class="small">${pct(r.pp)}</div></td>
+    <td class="num">${r.rk?`<b class="${r.rst==='hit'?'down':r.rst==='near'?'':'muted'}" style="${r.rst==='near'?'color:var(--amber)':''}">${r.rst==='hit'?'⛔ ':r.rst==='near'?'⚠️ ':''}${pct(r.rk,false)}</b><div class="small muted">ngưỡng ${price(r.stop)}</div><div class="small down">tối đa ${money(r.maxLoss,'VND',true)}</div>`:'<span class="muted small">chưa đặt</span>'}</td>
+    <td style="min-width:150px"><div class="small" style="display:flex;justify-content:space-between"><span>${pct(r.w,false)}</span><span class="muted">mục tiêu ${pct(r.tw,false)}</span></div><div class="bar"><span style="width:${Math.max(0,Math.min(r.w,100))}%;background:${c}"></span>${N(r.target)?`<em style="left:${Math.min(r.tw,100)}%"></em>`:''}</div></td>
+    <td class="num">${N(r.target)?(Math.abs(r.gap)<0.5?'<span class="muted">Khớp tỷ trọng</span>':`<span class="muted">${r.gap>0?'thấp hơn':'cao hơn'} ${f2(Math.abs(r.gap))} điểm %</span>`):'—'}</td>
+    <td class="small muted" style="max-width:220px">${esc(r.note)}</td>
+    <td style="white-space:nowrap">${r.sym==='USDT'?'':`<button class="btn sm grn" onclick="sellHold('${r.id}')">Bán</button> `}<button class="ibtn" title="Cập nhật giá" onclick="quickPrice('${r.id}')">↻</button><button class="ibtn" title="Sửa" onclick="editHold('${r.id}')">✎</button><button class="ibtn del" title="Xoá" onclick="delHold('${r.id}')">🗑</button></td></tr>`}).join('');
+  const tgt={};S.holdings.forEach(h=>tgt[h.sym]=(tgt[h.sym]||0)+N(h.target));
+  const Ps=perInit('sell'),sales=S.holdSales.filter(x=>inPer(x.date,Ps)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')),sNet=sales.reduce((a,x)=>a+x.pnl,0),sAll=S.holdSales.reduce((a,x)=>a+x.pnl,0);
+  const saleHtml=`<div class="sech"><h2>💰 Đã bán · lãi/lỗ đã chốt</h2><span class="sp"></span>${perBar('sell')}</div><div class="tw"><table><thead><tr><th>Ngày bán</th><th>Mã</th><th>Loại</th><th class="num">Số lượng</th><th class="num">Giá vốn</th><th class="num">Giá bán</th><th class="num">Phí + thuế</th><th class="num">Lãi/lỗ đã chốt</th><th>Lý do</th><th></th></tr></thead><tbody>${sales.map(x=>`<tr><td>${fdate(x.date)}</td><td><b>${esc(x.sym)}</b></td><td>${tag(x.cls,CLASSES[x.cls]||'#94a3b8')}</td><td class="num">${qtyFmt(x.qty)}</td><td class="num">${price(x.cost)}</td><td class="num">${price(x.price)}</td><td class="num">${money(x.fee)}</td><td class="num ${cls(x.pnl)}"><b>${sMoney(x.pnl)}</b><div class="small">${x.cost*x.qty?pct(x.pnl/(x.cost*x.qty)*100):''}</div></td><td class="small muted">${esc(x.note)}</td><td><button class="ibtn del" title="Xoá" onclick="delSale('${x.id}')">🗑</button></td></tr>`).join('')||`<tr><td colspan="10" class="empty">Chưa bán khoản nào trong ${perLabel(Ps)}. Bấm “Bán” ở dòng khoản đầu tư để ghi.</td></tr>`}</tbody>${sales.length?`<tfoot><tr><td colspan="7">Tổng ${perLabel(Ps)}</td><td class="num ${cls(sNet)}">${sMoney(sNet)}</td><td colspan="2"></td></tr></tfoot>`:''}</table></div>`;
+  return`
+  <div class="grid kpis">
+    ${kpi('Giá trị thị trường','◆','#2563eb',money(P.total),'Theo giá cập nhật gần nhất')}
+    ${kpi('Vốn dài hạn','◎','#10b981',money(S.settings.capHold),'USDT chưa mua coin: '+money(cashH()))}
+    ${kpi('Tổng giá vốn','◇','#64748b',money(P.cost),'Số tiền đã bỏ vào')}
+    ${kpi('Lãi/lỗ chưa chốt','▲','#7c3aed',sMoney(P.pnl),pct(P.pp)+' trên giá vốn',cls(P.pnl))}
+    ${kpi('Lãi/lỗ đã chốt (đã bán)','✓','#059669',sMoney(sAll),S.holdSales.length+' lần bán',cls(sAll))}
+    ${(()=>{const R=S.holdings.map(hcalc),m=R.reduce((a,x)=>a+x.maxLoss,0),hit=R.filter(x=>x.rst==='hit').length,no=S.holdings.filter(x=>x.sym!=='USDT'&&!N(x.riskPct)).length;return kpi('Rủi ro chấp nhận (tổng các mã)','⛨','#e11d48',money(m),(P.total?pct(m/P.total*100,false)+' danh mục':'')+(hit?` · ⛔ ${hit} mã chạm ngưỡng`:'')+(no?` · ${no} mã chưa đặt`:''))})()}
+    ${kpi('Tổng tỷ trọng mục tiêu','◎',Math.abs(tsum-100)<0.01?'#059669':'#d97706',pct(tsum,false),Math.abs(tsum-100)<0.01?'Đã cân đủ 100%':'Tỷ trọng đang được quy về 100% để tính')}
+  </div>
+  <div class="sech"><h2>Các khoản đầu tư dài hạn</h2><span class="sp"></span><button class="btn" onclick="exportCSV('hold')">⤓ Xuất CSV</button><button class="btn pri" onclick="editHold()">＋ Thêm coin</button></div>
+  <div class="tw"><table><thead><tr><th>Mã / Tên</th><th>Loại</th><th class="num">Số lượng</th><th class="num">Giá vốn</th><th class="num">Giá hiện tại</th><th class="num">Giá trị</th><th class="num">Lãi/lỗ</th><th class="num">Rủi ro mã</th><th>Tỷ trọng</th><th class="num" title="Giá trị theo tỷ trọng bạn tự đặt trừ giá trị hiện có">Chênh mục tiêu</th><th>Luận điểm</th><th></th></tr></thead>
+  <tbody>${rows||'<tr><td colspan="12" class="empty">Chưa có khoản đầu tư nào. Bấm “Thêm coin”.</td></tr>'}</tbody>
+  ${rows?`<tfoot><tr><td colspan="5">Tổng</td><td class="num">${money(P.total)}</td><td class="num ${cls(P.pnl)}">${sMoney(P.pnl)}</td><td class="num down">${money(S.holdings.reduce((a,h)=>a+hcalc(h).maxLoss,0),'VND',true)}</td><td>100%</td><td colspan="3"></td></tr></tfoot>`:''}</table></div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>🧩 Phân bổ thực tế</h3>${donut(Object.entries(P.byClass).map(([l,v])=>({l,v,c:l==='USDT'?'#64748b':color(l)})),['Thực tế',money(P.total,'VND',true)])}</div>
+    <div class="card"><h3>🎯 Phân bổ mục tiêu</h3>${donut(Object.entries(tgt).map(([l,v])=>({l,v,c:l==='USDT'?'#64748b':color(l)})),['Mục tiêu',pct(tsum,false)])}</div>
+  </div>
+  ${saleHtml}`;
+}
+function cashH(){const c=S.holdings.find(x=>x.sym==='USDT');return c?N(c.qty):0}
+function addCash(v){let c=S.holdings.find(x=>x.sym==='USDT');if(!c){c={id:uid(),sym:'USDT',name:'USDT chưa mua coin',cls:'Tiền mặt',qty:0,cost:1,price:1,target:0,riskPct:0,note:''};S.holdings.push(c)}c.qty=+(N(c.qty)+v).toFixed(2)}
+function editHold(id){const h=id?S.holdings.find(x=>x.id===id):{cls:'Crypto'};
+  if(h.sym==='USDT')return form('Sửa số USDT chưa mua coin',[{k:'qty',l:'Số USDT đang chờ mua',t:'number',req:1,full:1}],h,v=>{if(N(v.qty)<0){toast('Số tiền không được âm');return false}h.qty=N(v.qty);commit('Đã lưu')});
+  const old=id?N(h.qty)*N(h.cost):0;
+  form(id?'Sửa coin dài hạn':'Thêm coin dài hạn',[
+    {k:'sym',l:'Mã coin',req:1,ph:'VD: BTC'},{k:'name',l:'Tên đầy đủ'},
+    {k:'qty',l:'Số lượng',t:'number',req:1,ph:'VD: 0.5'},{k:'cost',l:'Giá mua trung bình (USDT)',t:'number',req:1,ph:'VD: 60000'},{k:'price',l:'Giá hiện tại (USDT)',t:'number',ph:'Trống = giá mua'},
+    {k:'target',l:'Tỷ trọng mục tiêu (%)',t:'number'},{k:'riskPct',l:'Rủi ro tối đa cho coin này (% lỗ trên giá vốn)',t:'number',list:['10','15','20','25','30']},
+    {k:'use',l:'Tiền mua lấy từ',t:'select',o:['cash','no'],ol:['USDT chưa mua coin','Không trừ (tiền ngoài sổ)']},
+    {calc:1},{t:'hint',l:'Dấu chấm là số lẻ, không dùng để ngăn hàng nghìn: sáu mươi nghìn gõ 60000. Xem dòng “Tiền mua” để kiểm lại trước khi lưu.'},
+    {k:'note',l:'Luận điểm đầu tư / điều kiện bán',t:'textarea',full:1}],{use:'cash',...h},v=>{
+      if(N(v.qty)<=0||N(v.cost)<=0||N(v.price)<0||N(v.target)<0||N(v.riskPct)<0||N(v.riskPct)>=100){toast('Số lượng và giá mua phải lớn hơn 0; rủi ro phải dưới 100%');return false}
+      v.sym=v.sym.toUpperCase().replace(/[\s/]*USDT$/,'').trim();if(!v.sym){toast('Mã coin chưa đúng');return false}
+      if(S.holdings.some(x=>x.sym===v.sym&&x.id!==id)){toast(v.sym+' đã có trong danh mục: bấm ✎ ở dòng đó để sửa');return false}
+      if(!N(v.price))v.price=v.cost;const d=N(v.qty)*N(v.cost)-old,use=v.use;delete v.use;
+      if(use==='cash'&&d>cashH()+0.005){toast('Tiền mua vượt số USDT còn lại ('+money(cashH())+')');return false}
+      if(id)Object.assign(h,v);else S.holdings.push({id:uid(),...v,cls:'Crypto'});if(use==='cash'&&d)addCash(-d);commit('Đã lưu '+v.sym)},
+    v=>{const t=N(v.qty)*N(v.cost),d=t-old,left=cashH()-(v.use==='cash'?d:0);return'<div class="t">Tiền mua</div><div class="cg"><div><span>Số lượng × giá mua</span><b>'+money(t)+'</b></div><div><span>USDT chưa mua coin còn lại</span><b class="'+(left<-0.005?'down':'')+'">'+money(left)+'</b></div></div>'})}
+/* Bán khoản dài hạn: ghi lãi/lỗ đã chốt vào S.holdSales; bán hết thì khoản rời danh mục; tiền bán có thể chuyển vào Tiền mặt */
+function sellHold(id){const h=S.holdings.find(x=>x.id===id);if(!h)return;
+  form('Bán · '+h.sym,[{k:'date',l:'Ngày bán',t:'date',req:1},{k:'qty',l:'Số lượng bán (đang có '+qtyFmt(h.qty)+')',t:'number',req:1},{k:'price',l:'Giá bán (USDT)',t:'number',req:1},{k:'fee',l:'Phí + thuế (USDT)',t:'number'},
+    {k:'toCash',l:'Tiền bán chuyển vào',t:'select',o:['Tiền mặt','Không ghi (đã rút ra ngoài)'],ol:['USDT chưa mua coin','Không ghi (đã rút ra ngoài)']},{k:'note',l:'Lý do bán',t:'textarea',full:1}],{date:today(),qty:h.qty,price:h.price,toCash:'Tiền mặt'},v=>{
+    const q=N(v.qty);if(!(q>0)||q>N(h.qty)+1e-9){toast('Số lượng bán phải lớn hơn 0 và không quá '+qtyFmt(h.qty));return false}
+    const fee=N(v.fee),pnl=(N(v.price)-N(h.cost))*q-fee,cash=N(v.price)*q-fee;
+    S.holdSales.push({id:uid(),date:v.date,sym:h.sym,name:h.name||'',cls:h.cls,qty:q,price:N(v.price),cost:N(h.cost),fee,pnl,note:v.note||''});
+    h.qty=+(N(h.qty)-q).toFixed(8);if(h.qty<=0)S.holdings=S.holdings.filter(x=>x.id!==id);
+    if(v.toCash==='Tiền mặt'&&cash>0){let c=S.holdings.find(x=>x.sym==='USDT');if(!c){c={id:uid(),sym:'USDT',name:'USDT chưa mua coin',cls:'Tiền mặt',qty:0,cost:1,price:1,target:0,riskPct:0,note:''};S.holdings.push(c)}c.qty=+(N(c.qty)+cash).toFixed(2)}
+    commit('Đã bán '+qtyFmt(q)+' '+h.sym+' · '+(pnl>=0?'lãi ':'lỗ ')+money(Math.abs(pnl),'VND',true))})}
+function delSale(id){const x=S.holdSales.find(y=>y.id===id);askBox('Xoá dòng bán này?','Lãi/lỗ đã chốt của lần bán <b>'+esc(x.sym)+'</b> bị bỏ khỏi sổ. Số lượng và USDT <b>không</b> tự hoàn lại; nếu bán nhầm, hãy sửa lại khoản đầu tư bằng ✎.',()=>{snap();S.holdSales=S.holdSales.filter(y=>y.id!==id);commit('Đã xoá dòng bán')},'Có, xoá')}
+function quickPrice(id){const h=S.holdings.find(x=>x.id===id);form('Cập nhật giá · '+h.sym,[{k:'price',l:'Giá hiện tại (USDT)',t:'number',req:1,full:1}],h,v=>{h.price=v.price;commit('Đã cập nhật giá '+h.sym)})}
+function delHold(id){const h=S.holdings.find(x=>x.id===id);askBox('Xoá khoản đầu tư này?',`Xoá <b>${esc(h.sym)}</b> khỏi danh mục dài hạn (tiền mua không tự cộng lại; muốn ghi bán thì bấm Bán). Giá trị, lãi/lỗ và tỷ trọng danh mục sẽ tính lại.`,()=>{snap();S.holdings=S.holdings.filter(x=>x.id!==id);commit('Đã xoá. Lấy lại lần xoá gần nhất: Cài đặt → Dữ liệu → Hoàn tác')},'Có, xoá')}
+
+/* ===================================================================
+   TAB: LƯỚT SPOT (chứng khoán + crypto)
+   =================================================================== */
+function sizingCard(a){
+  const c=ACC[a].c,z=sizing(a),cap=capNow(a),p=a==='lev'?'riskLev':'riskSpot';
+  return`<div class="card sizing" style="--c:${ACC[a].col}">
+    <div class="it"><div class="l">${ACC[a].n} · vốn hiện tại</div><div class="v">${money(cap,c)}</div><div class="s">vốn đầu ${money(capInit(a),c,true)}${capFlows(a)?' · tăng/giảm vốn '+sMoney(capFlows(a),c,true):''}</div></div>
+    <div class="it"><div class="l">Rủi ro treo</div><div class="v down">${money(z.reserve,c)}</div><div class="s">lệnh chưa an toàn đang giữ chỗ</div></div>
+    ${a==='lev'?`<div class="it"><div class="l">Bậc thang % · theo đỉnh vốn</div><div class="v">${z.L.dd>0.005?'Sụt '+pct(z.L.dd,false)+' · bậc '+z.L.k:'Ở đỉnh'}</div><div class="s">đỉnh vốn ${money(z.L.peak,c,true)} · hạ thêm một mức % khi vốn &lt; ${money(z.L.next,c,true)}</div></div>`:`<div class="it"><div class="l">Vốn tính rủi ro · bậc thang</div><div class="v">${money(z.L.base,c)}</div><div class="s">${z.L.k?'đã hạ '+z.L.k+' bậc · đỉnh '+money(z.L.peak,c,true):'đỉnh vốn '+money(z.L.peak,c,true)} · hạ bậc khi vốn &lt; ${money(z.L.next,c,true)}</div></div>`}
+    ${a!=='lev'?`<div class="it"><div class="l">Rủi ro mỗi lệnh</div><div class="v" style="color:${ACC[a].col};font-size:17px">Đặt riêng từng mã</div><div class="s">khi ghi lệnh · khối lượng tự gợi ý theo %</div></div>`:`<div class="it"><div class="l">Rủi ro mỗi lệnh · cố định</div><div class="v" style="color:${N(z.p)>0?ACC[a].col:'#dc2626'}">${N(z.p)>0?money(z.usd,c):'Chưa chọn'}</div><div class="s">${N(z.p)>0?(z.p<z.chosen?'<b style="color:#dc2626">đang dùng '+pct(z.p,false)+'</b> · hạ từ '+pct(z.chosen,false)+' vì vốn sụt từ '+z.L.k*z.L.step+'% so với đỉnh · lên lại một mức khi vốn > '+money(z.L.base,c,true)+(z.L.k>1?' · về mức đã chọn khi vốn > '+money(z.L.peak*(1-z.L.step/100),c,true):''):pct(z.p,false)+' × vốn hiện tại'):'chọn % ở ô bên cạnh'}</div></div>
+    <div class="it rkpick"><div class="l">⚙ Chọn % rủi ro mỗi lệnh (cả ví)</div><div class="rkb">${RISK_LV.map(x=>`<button class="${N(z.chosen)===x?'on':''}" onclick="pickRisk(${x})">${String(x).replace('.',',')}%</button>`).join('')}</div><div class="s">áp dụng cho mọi lệnh Future · tối đa 5% · vốn sụt mỗi ${pct(z.L.step,false)} từ đỉnh tự hạ một mức 5→3→2→1 · ${N(z.p)>0?'bấm mức khác để đổi':'<b style="color:#dc2626">chưa chọn: bấm một mức trước khi vào lệnh</b>'}</div></div>`}
+    <div style="margin-left:auto" class="flt"><button class="btn" onclick="editCap('${a}')">✎ Tăng / giảm vốn</button></div></div>`;
+}
+function pickRisk(x){x=N(x);if(!RISK_LV.includes(x))x=RISK_LV.reduce((b,v)=>Math.abs(v-x)<Math.abs(b-x)?v:b,5);S.settings.riskLev=x;commit('Rủi ro mỗi lệnh Future: '+String(x).replace('.',',')+'%')}
+function spot(){
+  const f=F.spot;let L=trades().filter(t=>t.kind==='spot');
+  if(f.mkt!=='all')L=L.filter(t=>t.acc===f.mkt);if(f.st==='open')L=L.filter(t=>t.isOpen);if(f.st==='closed')L=L.filter(t=>t.closed);
+  if(f.q)L=L.filter(t=>t.sym.toLowerCase().includes(f.q.toLowerCase()));
+  {const P=perInit('spot');L=L.filter(t=>!t.closed||inPer(t.dateOut,P))}
+  L.sort((a,b)=>(b.dateIn||'').localeCompare(a.dateIn||''));
+  const one=f.mkt!=='all',fld=one?'pnl':'pnlV',cc=one?ACC[f.mkt].c:'VND',st=tstats(L,fld);
+  const rows=L.map(t=>`<tr>
+    <td>${fdate(t.dateIn)}${t.closed?`<div class="small muted">→ ${fdate(t.dateOut)}</div>`:''}</td>
+    <td><div class="sym">${av(t.sym)}<div>${esc(t.sym)}<div>${tag(t.mkt,ACC[t.acc].col)}</div></div></div></td>
+    <td class="num">${price(t.entry)}</td><td class="num">${qtyFmt(t.qty)}${N(t.riskPct)?`<div class="small muted">rủi ro ${pct(N(t.riskPct),false)}</div>`:''}</td>
+    <td class="num"><span class="down">${t.sl?price(t.sl):'—'}</span><div class="small up">${t.tp?price(t.tp):'—'}</div></td>
+    <td class="num">${t.rr?'1 : '+f2(t.rr):'—'}</td>
+    <td class="num">${t.closed?price(t.exit):`<span class="muted">${t.cur?price(t.cur):'—'}</span>`}</td>
+    <td class="num ${cls(t.pnl)}"><b>${t.hasPx?sMoney(t.pnl,t.c):'—'}</b><div class="small">${t.hasPx?pct(t.ret):''}</div></td>
+    <td class="num ${cls(t.R)}"><b>${t.risk&&t.hasPx?(t.R>0?'+':'')+f2(t.R)+'R':'—'}</b></td>
+    <td>${t.closed?tag(t.pnl>0?'Thắng':'Thua',t.pnl>0?'#059669':'#e11d48'):tag('Đang giữ','#d97706')}<div class="small muted">${t.days} ngày</div></td>
+    <td class="small">${esc(t.setup)}${t.emo?`<div>${tag(t.emo,EMO_COLOR[t.emo]||'#64748b')}</div>`:''}</td>
+    <td class="small muted" style="max-width:220px">${esc(t.note)}${t.lesson?`<div style="color:var(--violet)">💡 ${esc(t.lesson)}</div>`:''}</td>
+    <td style="white-space:nowrap">${t.closed?'':`<button class="btn sm grn" onclick="closeSpot('${t.id}')">Bán / đóng</button> <button class="ibtn" title="Đóng một phần" onclick="partSpot('${t.id}')">½</button><button class="ibtn" title="Cập nhật giá hiện tại" onclick="quickCur('spot','${t.id}')">↻</button>`}<button class="ibtn" title="Đúc kết" onclick="lessonFrom('spot','${t.id}')">📝</button><button class="ibtn" title="Sửa lệnh" onclick="editSpot('${t.id}')">✎</button><button class="ibtn del" title="Xoá lệnh" onclick="delSpot('${t.id}')">🗑</button></td></tr>`).join('');
+  return`
+  ${sizingCard('spotCR')}
+  <div class="grid kpis sec">
+    ${kpi('Lãi/lỗ ròng','$','#059669',sMoney(st.net,cc,true),`${st.n} lệnh đã đóng${one?'':' · quy VND'}`,cls(st.net))}
+    ${kpi('Tỷ lệ thắng · '+perLabel(perInit('spot')),'★','#db2777',pct(st.wr,false),`${st.w} thắng / ${st.l} thua`)}
+    ${kpi('Lãi TB / Lỗ TB','⇅','#7c3aed',st.avgL?f2(st.avgW/Math.abs(st.avgL)):'—',`${money(st.avgW,cc,true)} / ${money(Math.abs(st.avgL),cc,true)}`)}
+    ${kpi('Lãi/lỗ TB mỗi lệnh đã đóng','Σ','#0891b2',sMoney(st.exp,cc,true),`tính theo R: ${f2(st.avgR)}R`,cls(st.exp))}
+  </div>
+  <div class="sech"><h2>Lệnh lướt spot</h2><span class="sp"></span>
+    <div class="flt">
+    ${seg([['all','Mọi trạng thái'],['open','Đang giữ'],['closed','Đã đóng']],f.st,'setSpotSt')}${perBar('spot')}
+    <input id="qSpot" placeholder="🔍 Tìm mã…" value="${esc(f.q)}" oninput="F.spot.q=this.value;deb('qSpot')">
+    <button class="btn" onclick="exportCSV('spot')">⤓ CSV</button><button class="btn pri" onclick="editSpot()">＋ Ghi lệnh spot</button></div></div>
+  <div class="tw"><table><thead><tr><th>Ngày</th><th>Mã</th><th class="num">Giá vào</th><th class="num">KL</th><th class="num">Cắt lỗ / Chốt</th><th class="num">R:R kế hoạch</th><th class="num">Giá ra / hiện tại</th><th class="num">Lãi/lỗ</th><th class="num">R thực</th><th>Trạng thái</th><th>Chiến lược · Tâm lý</th><th>Ghi chú · Bài học</th><th></th></tr></thead>
+  <tbody>${rows||'<tr><td colspan="13" class="empty">Chưa có lệnh nào. Bấm “Ghi lệnh spot”.</td></tr>'}</tbody></table></div>
+  <div class="small muted" style="margin-top:8px">Lãi/lỗ tính bằng USDT. Lệnh đã đóng là đã trừ phí. Khối lượng theo % đã đặt = số tiền rủi ro ÷ (giá vào − giá cắt lỗ), làm tròn xuống tới 0,00001.</div>`;
+}
+function setSpotMkt(k){F.spot.mkt=k;render()}
+function setSpotSt(k){F.spot.st=k;render()}
+function deb(id){clearTimeout(window._q);window._q=setTimeout(()=>{render();const i=$(id);if(i){i.focus();i.setSelectionRange(99,99)}},250)}
+function setupList(){return[...new Set([...S.settings.setups,...S.spot.map(t=>t.setup),...S.lev.map(t=>t.setup)].filter(Boolean))]}
+function spotFields(closing,edit){
+  const setups=setupList();
+  if(closing)return[{k:'dateOut',l:'Ngày bán',t:'date',req:1},{k:'exit',l:'Giá bán',t:'number',req:1,vn:v=>v.mkt!=='Crypto'},{k:'fee',l:'Tổng phí + thuế (mua và bán)',t:'number',vn:v=>v.mkt!=='Crypto'},{k:'lesson',l:'Bài học rút ra',t:'textarea',full:1}];
+  return[
+    {k:'mkt',l:'Thị trường',t:'select',o:['Crypto']},{k:'dateIn',l:'Ngày mua',t:'date',req:1},{k:'sym',l:'Mã',req:1,ph:'VD: BTC, SOL'},
+    {k:'entry',l:'Giá mua',t:'number',req:1,vn:v=>v.mkt!=='Crypto'},{k:'capPct',l:'Bỏ vào (% vốn ví)',t:'number',list:['10','20','30','50','100'],ph:'VD: 50'},{k:'riskPct',l:'% rủi ro mã = % cắt lỗ',t:'number',req:1,list:['5','7','10','15','20','30'],ph:'VD: 10'},{k:'sl',l:'Giá cắt lỗ · tự tính',t:'number',vn:v=>v.mkt!=='Crypto'},{k:'qty',l:'Khối lượng · tự tính',t:'number',req:1,vn:v=>v.mkt!=='Crypto'},{k:'tp',l:'Giá chốt lời mục tiêu',t:'number',vn:v=>v.mkt!=='Crypto'},...(edit?[{k:'sl0',l:'Cắt lỗ lúc vào lệnh (dùng tính R)',t:'number',vn:v=>v.mkt!=='Crypto'}]:[]),
+    {k:'cur',l:'Giá hiện tại (khi còn giữ)',t:'number',vn:v=>v.mkt!=='Crypto'},{k:'setup',l:'Chiến lược',t:'select',o:['',...setups],ol:['— Chọn chiến lược —',...setups]},
+    {calc:1},
+    {k:'emo',l:'Tâm lý khi vào lệnh',t:'select',o:['',...EMOTIONS]},{k:'dateOut',l:'Ngày bán (nếu đã đóng)',t:'date'},{k:'exit',l:'Giá bán',t:'number',vn:v=>v.mkt!=='Crypto'},
+    {k:'fee',l:'Tổng phí + thuế',t:'number',vn:v=>v.mkt!=='Crypto'},{k:'note',l:'Ghi chú',t:'textarea',full:1},{k:'lesson',l:'Bài học rút ra',t:'textarea',full:1}];
+}
+/* Ô tính tự động trong form spot: sizing của ví, khối lượng gợi ý theo rủi ro */
+/* Lệnh spot: nhập Giá mua + Bỏ vào (% vốn ví) + % rủi ro mã (= khoảng cắt lỗ).
+   Sổ tự tính: giá cắt lỗ = giá mua × (1 − % rủi ro), khối lượng = vốn ví × % bỏ vào ÷ giá mua.
+   Mất trên vốn ví = % bỏ vào × % rủi ro mã. */
+function spotSlOf(a,e,r){let s=e*(1-r/100);return s>0?(a==='spotVN'?Math.ceil(s/10)*10:+s.toPrecision(6)):0}
+function setAuto(k,val,on){const el=$('fm_'+k);if(!el)return;el.readOnly=!!on;el.classList.toggle('auto',!!on);if(!on)return;const t=el.dataset.vn==='1'?fmtIn(val):String(val);if(el.value!==t)el.value=t}
+function spotCalcBox(v,id){
+  const a=v.mkt==='Crypto'?'spotCR':'spotVN',c=ACC[a].c,e=N(v.entry),r=N(v.riskPct),cp=N(v.capPct),tp=N(v.tp),step=a==='spotVN'?LOT_VN:STEP_CR,cap=capNow(a),u=a==='spotVN'?' cổ':'';
+  const pv=x=>cap?pct(x/cap*100,false)+' vốn ví':'';
+  let h=`<div class="t">⚡ Kế hoạch lệnh · ${ACC[a].n} · vốn ví ${money(cap,c)}</div>`;
+  const auto=cp>0&&r>0&&r<100&&e>0&&cap>0;
+  if(!auto){setAuto('sl',0,false);setAuto('qty',0,false)}
+  if(!(cap>0))return h+`<div class="warn">Ví chưa có vốn: vào Cài đặt nhập Tổng vốn và tỷ lệ chia.</div>`;
+  if(!auto)return h+`<div class="warn" style="color:var(--tx2)">Nhập <b>Giá mua</b>, <b>Bỏ vào (% vốn ví)</b> và <b>% rủi ro mã</b>: sổ tự tính giá cắt lỗ và khối lượng.${N(v.sl)&&N(v.qty)?' (Lệnh cũ chưa có % bỏ vào: giá cắt lỗ và khối lượng đang nhập tay.)':''}</div>`;
+  const sl=spotSlOf(a,e,r),q=floorStep(cap*cp/100/e,step);
+  setAuto('sl',sl,true);setAuto('qty',q,true);
+  if(!q)return h+`<div class="warn">⚠️ ${pct(cp,false)} vốn chưa đủ mua ${a==='spotVN'?'một lô 100 cổ':'một bước khối lượng'} ở giá này.</div>`;
+  const val=q*e,loss=q*(e-sl),wl=loss/cap*100,rr=tp>e?(tp-e)/(e-sl):0;
+  h+=`<div class="cg">
+    <div><span>Giá cắt lỗ (tự tính)</span><b>${price(sl)}</b><span>−${pct(r,false)} so với giá mua</span></div>
+    <div><span>Khối lượng (tự tính)</span><b style="color:var(--blue)">${qtyFmt(q)}${u}</b></div>
+    <div><span>Tiền bỏ vào</span><b>${money(val,c)}</b><span>${pv(val)}</span></div>
+    <div><span>Mất nếu chạm cắt lỗ</span><b class="down">${money(loss,c)}</b><span>${pct(wl,false)} vốn ví</span></div>
+    <div><span>R:R kế hoạch</span><b style="color:${rr>=mRR()?'var(--up)':rr>=1?'var(--amber)':'var(--down)'}">${rr?'1 : '+f2(rr):'—'}</b></div>
+    ${tp>e?`<div><span>Lãi nếu chạm chốt lời</span><b class="up">${money(q*(tp-e),c)}</b><span>${pv(q*(tp-e))}</span></div>`:''}</div>`;
+  h+=`<div class="plan">🎯 Bỏ vào <b>${pct(cp,false)}</b> vốn × rủi ro mã <b>${pct(r,false)}</b> = mất tối đa <b>${pct(cp*r/100,false)} vốn ví</b> nếu chạm cắt lỗ.</div>`;
+  const w=[];
+  if(cp>posLim(a))w.push(`Bỏ vào vượt ${pct(posLim(a),false)} vốn ví (mức “Một lệnh tối đa” trong Cài đặt).`);
+  {const tr=openRiskOf(a,id);if(tr+loss>cap*openLim(a)/100+0.5)w.push(`Cộng lệnh này, tổng rủi ro treo của ví là ${money(tr+loss,c)} (${pv(tr+loss)}), vượt mức ${pct(openLim(a),false)} bạn đặt.`)}
+  if(tp&&tp<=e)w.push('Giá chốt lời phải cao hơn giá mua.');
+  if(rr&&rr<mRR())w.push('R:R dưới mức tối thiểu bạn đặt (1 : '+f2(mRR())+').');
+  if(w.length)h+=`<div class="warn">⚠️ ${w.join(' ')}</div>`;
+  h+=`<div class="small muted" style="margin-top:6px">Khối lượng làm tròn xuống ${a==='spotVN'?'theo lô 100 cổ':'tới 0,00001'}${a==='spotVN'?', giá cắt lỗ làm tròn lên bội số 10đ':''}. Muốn tự nhập giá cắt lỗ hoặc khối lượng thì xoá ô Bỏ vào.</div>`;
+  return h;
+}
+function editSpot(id){const t=id?S.spot.find(x=>x.id===id):{dateIn:today(),mkt:'Crypto',riskPct:''};
+  form(id?'Sửa lệnh spot':'Ghi lệnh spot',spotFields(false,!!id),t,v=>{v.sym=v.sym.toUpperCase();if(!(N(v.riskPct)>0&&N(v.riskPct)<100)){toast('% rủi ro phải lớn hơn 0 và dưới 100');return false}if(!(N(v.entry)>0)||!(N(v.qty)>0)){toast('Giá mua và khối lượng phải lớn hơn 0');return false}if(v.dateOut&&v.dateIn&&v.dateOut<v.dateIn){toast('Ngày bán đang trước ngày mua');return false}
+    v.sl0=!id?v.sl:(N(v.sl0)>0?N(v.sl0):(t.sl0||t.sl||v.sl));if(v.exit!==''&&!v.dateOut)v.dateOut=today();if(id)Object.assign(t,v);else S.spot.push({id:uid(),...v});commit('Đã lưu lệnh spot')},v=>spotCalcBox(v,id))}
+/* Đóng một phần: tách phần đã bán thành một lệnh đã đóng riêng (ghi chú "Đóng một phần"), lệnh gốc giữ phần còn lại */
+function partSpot(id){const t=S.spot.find(x=>x.id===id);if(!t)return;const vn=t.mkt!=='Crypto';
+  form('Đóng một phần · '+t.sym,[{k:'dateOut',l:'Ngày bán',t:'date',req:1},{k:'qty',l:'Khối lượng bán (đang giữ '+qtyFmt(t.qty)+')',t:'number',req:1,vn:vn},{k:'exit',l:'Giá bán',t:'number',req:1,vn:vn},{k:'fee',l:'Phí + thuế phần này',t:'number',vn:vn},{k:'lesson',l:'Bài học rút ra',t:'textarea',full:1}],{dateOut:today(),exit:t.cur||''},v=>{
+    const q=N(v.qty);if(!(q>0)||q>=N(t.qty)){toast('Khối lượng phải lớn hơn 0 và nhỏ hơn '+qtyFmt(t.qty)+' (bán hết thì bấm “Bán / đóng”)');return false}
+    S.spot.push({...t,id:uid(),qty:q,dateOut:v.dateOut,exit:N(v.exit),fee:N(v.fee),cur:'',lesson:v.lesson||'',note:'Đóng một phần'+(t.note?' · '+t.note:''),partOf:t.id});
+    t.qty=+(N(t.qty)-q).toFixed(8);commit('Đã đóng '+qtyFmt(q)+' '+t.sym+', còn giữ '+qtyFmt(t.qty))})}
+function partLev(id){const t=S.lev.find(x=>x.id===id);if(!t)return;
+  form('Đóng một phần · '+t.sym,[{k:'close',l:'Thời điểm đóng',t:'datetime-local',req:1},{k:'lot',l:'Khối lượng đóng (lot, đang mở '+qtyFmt(t.lot)+')',t:'number',req:1},{k:'exit',l:'Giá đóng thực tế',t:'number',req:1},{k:'fee',l:'Phí + swap phần này (USDT)',t:'number'},{k:'lesson',l:'Bài học rút ra',t:'textarea',full:1}],{close:nowLocal(),exit:t.cur||''},v=>{
+    const q=N(v.lot);if(!(q>0)||q>=N(t.lot)){toast('Khối lượng phải lớn hơn 0 và nhỏ hơn '+qtyFmt(t.lot)+' (đóng hết thì chọn trạng thái Chốt lời / Cắt lỗ)');return false}
+    const dir=String(t.ordertype).startsWith('Sell')?-1:1,pnl=dir*(N(v.exit)-N(t.entry))*q-N(v.fee);
+    S.lev.push({...t,id:uid(),lot:q,lotIn:'',status:pnl>0?'Chốt lời':'Cắt lỗ',close:v.close,exit:N(v.exit),fee:N(v.fee),cur:'',lesson:v.lesson||'',note:'Đóng một phần'+(t.note?' · '+t.note:''),partOf:t.id,open:t.open||t.placed});
+    t.lot=+(N(t.lot)-q).toFixed(8);if(N(t.lotIn)>0)t.lotIn=t.lot;commit('Đã đóng '+qtyFmt(q)+' lot '+t.sym+', còn mở '+qtyFmt(t.lot))})}
+/* Cập nhật nhanh giá hiện tại cho lệnh đang giữ */
+function quickCur(kind,id){const t=(kind==='lev'?S.lev:S.spot).find(x=>x.id===id);if(!t)return;const vn=kind==='spot'&&t.mkt!=='Crypto';
+  form('Cập nhật giá hiện tại · '+t.sym,[{k:'cur',l:'Giá hiện tại'+(vn?' (USDT)':' (USDT)'),t:'number',req:1,full:1,vn:vn}],t,v=>{t.cur=N(v.cur);commit('Đã cập nhật giá '+t.sym)})}
+function closeSpot(id){const t=S.spot.find(x=>x.id===id);
+  form('Bán / đóng lệnh · '+t.sym,spotFields(true),{...t,dateOut:today(),exit:t.cur||''},v=>{Object.assign(t,v);t.cur='';commit('Đã đóng lệnh '+t.sym);lessonPrompt('spot',id)})}
+/* Xoá lệnh: lệnh chưa đóng (chờ, đang mở, huỷ) xoá ngay; lệnh đã chốt lời / cắt lỗ phải bấm đồng ý vì lãi/lỗ đã vào danh mục */
+/* Hộp hỏi trong trang (thay confirm của trình duyệt: chạy được ở mọi nơi, chữ nút rõ việc) */
+function askBox(title,html,onYes,yesL,noL,safe,onNo){$('aTitle').textContent=title;$('aBody').innerHTML=html;const m=$('ask'),off=()=>m.classList.remove('on');
+  const y=$('aYes');y.textContent=yesL||'Có, xoá lệnh';$('aNo').textContent=noL||'Không xoá';y.style.cssText=safe?'':'background:var(--red);border-color:var(--red);color:#fff';y.className=safe?'btn pri':'btn';
+  $('aNo').onclick=()=>{off();if(onNo)onNo()};$('aYes').onclick=()=>{off();onYes()};m.onclick=e=>{if(e.target===m){off();if(onNo)onNo()}};m.classList.add('on');$('aNo').focus()}
+function delTrade(kind,id){const arr=kind==='lev'?S.lev:S.spot,t=arr.find(x=>x.id===id);if(!t)return;const c=kind==='lev'?lcalc(t):scalc(t),cur=kind==='lev'?'USDT':c.c;
+  const go2=()=>{snap();if(kind==='lev')S.lev=S.lev.filter(x=>x.id!==id);else S.spot=S.spot.filter(x=>x.id!==id);commit('Đã xoá lệnh '+t.sym+'. Lấy lại lần xoá gần nhất: Cài đặt → Dữ liệu → Hoàn tác')};
+  if(!c.closed)return go2();
+  const kq=c.pnl>0?'chốt lời':'cắt lỗ';
+  askBox('Bạn có chắc chắn muốn xoá lệnh này?',`Lệnh <b>${esc(t.sym)}</b> đã <b>${kq}</b>, lãi/lỗ <b class="${cls(c.pnl)}">${sMoney(c.pnl,cur)}</b>.<br><br>Xoá lệnh này sẽ <b>ảnh hưởng đến toàn bộ danh mục</b>: vốn ví, lãi/lỗ đã chốt, tỷ lệ thắng, hệ số lợi nhuận, đường vốn và bậc thang rủi ro đều tính lại như lệnh này chưa từng có.<br><br><span class="small muted">Chỉ nên xoá khi ghi nhầm hoặc ghi trùng. Muốn sửa số thì bấm ✎ Sửa. Xoá rồi vẫn lấy lại được ở Cài đặt → Dữ liệu → Hoàn tác.</span>`,go2)}
+function delSpot(id){delTrade('spot',id)}
+function delLev(id){delTrade('lev',id)}
+
+/* ===================================================================
+   TAB: FUTURE (theo file Quản Trị Giao Dịch)
+   =================================================================== */
+function lev(){
+  const f=F.lev;let L=S.lev.map(t=>({...t,...lcalc(t)}));
+  if(f.st==='open')L=L.filter(t=>!t.closed&&!t.cancelled);if(f.st==='closed')L=L.filter(t=>t.closed||t.cancelled);
+  if(f.q)L=L.filter(t=>t.sym.toLowerCase().includes(f.q.toLowerCase()));
+  {const P=perInit('lev');L=L.filter(t=>!(t.closed||t.cancelled)||inPer(t.close||t.placed||t.open,P))}
+  L.sort((a,b)=>(b.open||b.placed||'').localeCompare(a.open||a.placed||''));
+  const Pl=perInit('lev'),pl=perLabel(Pl),allA=trades('lev'),all=allA.filter(t=>!t.closed||inPer(t.dateOut,Pl)),st=tstats(all),E=clipEq(equity('lev'),Pl),base=capInit('lev')+capFlows('lev');
+  const rows=L.map(t=>`<tr style="${t.cancelled?'opacity:.55':''}">
+    <td>${t.open?fdate(t.open):'<span class="muted">chưa khớp</span>'}${t.close?`<div class="small muted">→ ${fdate(t.close)}</div>`:''}</td>
+    <td><div class="sym">${av(t.sym)}${esc(t.sym)}</div></td>
+    <td>${tag(t.ordertype,t.dir>0?'#059669':'#e11d48')}</td>
+    <td class="small">${esc(t.setup)}</td>
+    <td class="num">${price(t.entry)}</td><td class="num down">${t.sl?price(t.sl):'—'}</td><td class="num up">${t.tp?price(t.tp):'—'}</td>
+    <td class="num">${t.closed?price(t.exit):`<span class="muted">${t.cur&&!t.pending?price(t.cur):'—'}</span>`}</td>
+    <td class="num">${t.pipSL?t.pipSL.toLocaleString('vi-VN',{maximumFractionDigits:1}):'—'}<div class="small up">${t.pipTP?t.pipTP.toLocaleString('vi-VN',{maximumFractionDigits:1}):''}</div></td>
+    <td class="num"><b>${qtyFmt(t.lot)}</b></td>
+    <td class="num">${t.rr?'1 : '+f2(t.rr):'—'}${t.hasPx&&t.risk?`<div class="small ${cls(t.R)}">${(t.R>0?'+':'')+f2(t.R)}R</div>`:''}</td>
+    <td class="num ${cls(t.pnl)}"><b>${t.hasPx?sMoney(t.pnl,'USDT'):'—'}</b><div class="small">${t.hasPx?sMoney(toV(t.pnl,'USDT'),'VND',true):''}</div></td>
+    <td class="small">${t.open?dur(t.hold):'—'}</td>
+    <td><select class="st" style="color:${ST_COLOR[t.status]};border-color:${ST_COLOR[t.status]}" onchange="setLevStatus('${t.id}',this.value)">${LEV_STATUS.map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}</select></td>
+    <td style="white-space:nowrap">${['Đang mở','Đã dời về 0','Đã dời về dương'].includes(t.status)?`<button class="ibtn" title="Đóng một phần" onclick="partLev('${t.id}')">½</button><button class="ibtn" title="Cập nhật giá hiện tại" onclick="quickCur('lev','${t.id}')">↻</button>`:''}<button class="ibtn" title="Đúc kết" onclick="lessonFrom('lev','${t.id}')">📝</button><button class="ibtn" title="Sửa lệnh" onclick="editLev('${t.id}')">✎</button><button class="ibtn del" title="Xoá lệnh" onclick="delLev('${t.id}')">🗑</button></td></tr>`).join('');
+  return`
+  ${sizingCard('lev')}
+  <div class="grid kpis sec">
+    ${kpi('Tỷ lệ thắng · '+pl,'★','#db2777',pct(st.wr,false),`${st.w} thắng / ${st.l} thua`)}
+    ${kpi('R:R trung bình','⇅','#0891b2',(L=>L.length?'1 : '+f2(L.reduce((a,t)=>a+t.rr,0)/L.length):'—')(st.list.filter(t=>t.rr>0)),`R thực TB ${f2(st.avgR)}R`)}
+    ${kpi('Lãi/lỗ đã chốt · '+pl,'₮','#059669',sMoney(st.net,'USDT'),'≈ '+sMoney(toV(st.net,'USDT'),'VND',true),cls(st.net))}
+    ${kpi('Tăng trưởng vốn','▲','#7c3aed',pct(base?st.net/base*100:0),`Sụt giảm tối đa ${pct(E.mdd,false)}`,cls(st.net))}
+    ${kpi('Chuỗi hiện tại','🔥','#ea580c',curStreak(allA),'số lệnh liên tiếp gần nhất')}
+    ${kpi('Hệ số lợi nhuận','÷','#ca8a04',isFinite(st.pf)?f2(st.pf):'∞','Tổng lãi ÷ tổng lỗ')}
+  </div>
+  <div class="sech"><h2>Quản lý lệnh Future</h2><span class="sp"></span>
+    <div class="flt">${seg([['all','Tất cả'],['open','Chưa đóng'],['closed','Đã đóng / huỷ']],f.st,'setLevSt')}${perBar('lev')}
+    <input id="qLev" placeholder="🔍 Tìm mã…" value="${esc(f.q)}" oninput="F.lev.q=this.value;deb('qLev')">
+    <button class="btn" onclick="exportCSV('lev')">⤓ CSV</button><button class="btn pri" onclick="editLev()">＋ Thêm lệnh</button></div></div>
+  <div class="tw"><table><thead><tr><th>Mở / đóng</th><th>Mã</th><th>Loại lệnh</th><th>Chiến lược</th><th class="num">Entry</th><th class="num">SL</th><th class="num">TP</th><th class="num">Giá đóng / hiện tại</th><th class="num" title="Khoảng giá tới cắt lỗ / chốt lời">Pip SL / TP</th><th class="num" title="Khối lượng, 1 lot = 1 coin">Lot</th><th class="num" title="Tỷ lệ lời : lỗ kế hoạch">R:R</th><th class="num">Lãi/lỗ</th><th>Thời gian giữ</th><th>Trạng thái</th><th></th></tr></thead>
+  <tbody>${rows||'<tr><td colspan="15" class="empty">Chưa có lệnh nào. Bấm “Thêm lệnh”.</td></tr>'}</tbody></table></div>
+  <div class="card sec"><h3>📈 Đường vốn Future · ${pl}</h3>${lineChart(E.pts,E.base,'USDT')}</div>
+  <div class="small muted" style="margin-top:8px">Công thức (crypto): pip = giá · pip SL = |Entry − SL| · Khối lượng (lot) = số tiền cắt lỗ ÷ pip SL · Giá trị 1 pip = lot × 1 USDT · Lãi/lỗ = (giá đóng − Entry) × lot − phí. Lệnh “Chờ lệnh” và “Đang mở” giữ chỗ rủi ro; dời về 0 hoặc dương thì nhả chỗ. % rủi ro chọn một lần cho cả ví (1 · 2 · 3 · 5%), tính trên vốn hiện tại; vốn sụt mỗi ${pct(N(S.settings.ladderStep)||10,false)} từ đỉnh thì % tự hạ một mức 5→3→2→1.</div>`;
+}
+function setLevSt(k){F.lev.st=k;render()}
+function levFields(closing,edit){
+  const setups=setupList();
+  if(closing)return[{k:'status',l:'Kết quả',t:'select',o:['Chốt lời','Cắt lỗ']},{k:'close',l:'Thời điểm đóng',t:'datetime-local',req:1},{k:'exit',l:'Giá đóng thực tế',t:'number',req:1},
+    {k:'fee',l:'Phí + swap (USDT)',t:'number'},{k:'emo',l:'Tâm lý khi vào lệnh',t:'select',o:['',...EMOTIONS]},{k:'lesson',l:'Bài học rút ra',t:'textarea',full:1}];
+  return[
+    {k:'sym',l:'Mã crypto (tự nhập)',req:1,list:CRYPTO_SYMS,ph:'VD: BTCUSDT'},{k:'ordertype',l:'Loại lệnh',t:'select',o:ORDER_TYPES},{k:'setup',l:'Chiến lược',t:'select',o:['',...setups],ol:['— Chọn chiến lược —',...setups]},
+    {k:'status',l:'Trạng thái',t:'select',o:LEV_STATUS},{k:'placed',l:'📅 Ngày đặt lệnh',t:'datetime-local'},{k:'open',l:'📂 Ngày mở lệnh (khớp lệnh)',t:'datetime-local'},
+    {k:'entry',l:'Entry · điểm vào lệnh',t:'number',req:1},{k:'sl',l:'SL · điểm cắt lỗ',t:'number',req:1},{k:'tp',l:'TP · điểm chốt lời',t:'number'},
+    {k:'cur',l:'Giá hiện tại (chỉ để cập nhật)',t:'number'},{k:'lotIn',l:'Khối lượng thực tế trên sàn (lot) · để trống = tự tính',t:'number'},
+    ...(edit?[{k:'sl0',l:'Cắt lỗ lúc vào lệnh (dùng tính R)',t:'number'}]:[]),
+    {calc:1},
+    {k:'close',l:'📕 Ngày đóng lệnh',t:'datetime-local'},{k:'exit',l:'Giá đóng thực tế',t:'number'},{k:'fee',l:'Phí + swap (USDT)',t:'number'},
+    {k:'emo',l:'Tâm lý khi vào lệnh',t:'select',o:['',...EMOTIONS]},{k:'note',l:'Ghi chú lệnh',t:'textarea',full:1}];
+}
+/* Ô tính tự động Future crypto: pip = giá; khối lượng = số tiền cắt lỗ ÷ số pip SL */
+function levPlan(v,id,t){
+  const z=sizing('lev',id),e=N(v.entry),sl=N(v.sl),tp=N(v.tp),pipSL=e&&sl?Math.abs(e-sl):0,pipTP=tp&&e?Math.abs(tp-e):0;
+  /* lệnh cũ giữ nguyên khối lượng đã vào, trừ khi đổi Entry hoặc SL */
+  const pend=!t||(v.status||t.status)==='Chờ lệnh';
+  const keep=!!(t&&N(t.lot)&&(!pend||(N(t.entry)===e&&N(t.sl)===sl)));
+  let lot=keep?N(t.lot):(pend?lotFor(z.usd,pipSL):N(t&&t.lot));const manual=N(v.lotIn)>0;if(manual)lot=N(v.lotIn);
+  return{z,e,sl,tp,pipSL,pipTP,lot,keep:keep&&!manual,manual};
+}
+function levCalcBox(v,id){
+  const t=id?S.lev.find(x=>x.id===id):null,P=levPlan(v,id,t),z=P.z,x=N(v.exit),dir=String(v.ordertype).startsWith('Sell')?-1:1;
+  let h=`<div class="t">⚡ Tính toán tự động · Rủi ro mỗi lệnh = vốn hiện tại × ${pct(z.p,false)}</div><div class="cg"><div><span>Vốn hiện tại</span><b>${money(z.avail,'USDT')}</b></div><div><span>Số tiền cắt lỗ của lệnh</span><b style="color:var(--violet)">${money(z.usd,'USDT')}</b></div>`;
+  if(!(P.pipSL))return h+`</div><div class="warn" style="color:var(--tx2)">Nhập Entry và SL để tự tính pip và khối lượng.</div>`;
+  const rr=P.pipTP/P.pipSL,riskReal=P.pipSL*P.lot,pv=P.lot;
+  h+=`<div><span>Pip SL (= giá)</span><b class="down">${P.pipSL.toLocaleString('vi-VN',{maximumFractionDigits:8})}</b></div><div><span>Pip TP (= giá)</span><b class="up">${P.pipTP?P.pipTP.toLocaleString('vi-VN',{maximumFractionDigits:8}):'—'}</b></div>
+    <div><span>Khối lượng (lot)${P.manual?' · bạn nhập':P.keep?' · giữ như lúc vào':''}</span><b style="color:var(--blue)">${qtyFmt(P.lot)}</b><span>= ${money(z.usd,'USDT')} ÷ ${P.pipSL.toLocaleString('vi-VN',{maximumFractionDigits:8})} pip</span></div>
+    <div><span>Giá trị 1 pip của lệnh</span><b>${money(pv,'USDT')}</b><span>giá chạy 1 = lãi/lỗ ${money(pv,'USDT')}</span></div>
+    <div><span>R:R lệnh</span><b style="color:${rr>=mRR()?'var(--up)':rr>=1?'var(--amber)':'var(--down)'}">${rr?'1 : '+f2(rr):'—'}</b></div>
+    <div><span>Mất nếu chạm SL</span><b class="down">${money(riskReal,'USDT')}</b></div>`;
+  if(x){const pnl=dir*(x-P.e)*P.lot-N(v.fee);h+=`<div><span>Lãi/lỗ thực tế</span><b class="${cls(pnl)}">${sMoney(pnl,'USDT')}</b><span>${riskReal?f2(pnl/riskReal):'0'}R · ≈ ${sMoney(toV(pnl,'USDT'),'VND',true)}</span></div>`}
+  else if(P.tp)h+=`<div><span>Lãi nếu chạm TP</span><b class="up">${sMoney(P.pipTP*P.lot,'USDT')}</b><span>≈ ${money(toV(P.pipTP*P.lot,'USDT'),'VND',true)}</span></div>`;
+  h+=`</div>`;
+  const w=[];if(!P.lot)w.push(N(S.settings.riskLev)>0?'Rủi ro mỗi lệnh đang bằng 0: kiểm tra vốn hoặc rủi ro treo.':'Chưa chọn % rủi ro: vào tab Future, bấm một mức 1 – 5% ở ô đầu trang.');
+  if((dir>0&&(P.sl>=P.e||(P.tp&&P.tp<=P.e)))||(dir<0&&(P.sl<=P.e||(P.tp&&P.tp>=P.e))))w.push('Kiểm tra lại chiều lệnh: SL/TP đang ngược phía với lệnh '+(dir>0?'Buy':'Sell')+'.');
+  if(rr&&rr<mRR())w.push('R:R dưới mức tối thiểu bạn đặt (1 : '+f2(mRR())+').');
+  if(P.manual&&z.usd>0&&riskReal>z.usd*1.0001&&(!t||t.status==='Chờ lệnh'))w.push('Khối lượng bạn nhập làm số tiền mất khi chạm SL ('+money(riskReal,'USDT')+') lớn hơn số tiền rủi ro mỗi lệnh ('+money(z.usd,'USDT')+').');
+  if(w.length)h+=`<div class="warn">⚠️ ${w.join(' ')}</div>`;
+  return h;
+}
+function editLev(id){const t=id?S.lev.find(x=>x.id===id):{placed:nowLocal(),ordertype:'Buy Limit',status:'Chờ lệnh',setup:''};
+  form(id?'Sửa lệnh Future':'Thêm lệnh Future',levFields(false,!!id),t,v=>{v.sym=v.sym.toUpperCase().replace(/\s+/g,'');
+    const P=levPlan(v,id,id?t:null);if(!P.lot){toast(id&&t.status!=='Chờ lệnh'?'Lệnh này thiếu khối lượng: mở lại trạng thái Chờ lệnh để tính':N(S.settings.riskLev)>0?'Chưa tính được khối lượng: kiểm tra Entry, SL và vốn':'Chưa chọn % rủi ro Future: bấm một mức ở ô đầu tab Future');return false}v.lot=P.lot;v.pip=1;v.pipVal=1;
+    /* SL gốc lúc vào lệnh: dùng để tính R, không đổi khi dời SL; sửa tay được */v.sl0=id&&N(v.sl0)>0?N(v.sl0):(!id||(!P.keep&&!P.manual))?v.sl:(t.sl0||t.sl);
+    /* 10. mở lại lệnh qua form: xoá giờ đóng, giá đóng */if(v.status!=='Chốt lời'&&v.status!=='Cắt lỗ'){v.close='';v.exit=''}
+    if((v.status==='Chốt lời'||v.status==='Cắt lỗ')&&!(N(v.exit)>0)){toast('Lệnh đã đóng cần Giá đóng thực tế');$('fm_exit').focus();return false}
+    if(v.status!=='Chờ lệnh'&&v.status!=='Huỷ lệnh'&&!v.open)v.open=v.placed||nowLocal();
+    if((v.status==='Chốt lời'||v.status==='Cắt lỗ')&&!v.close)v.close=nowLocal();
+    if(id)Object.assign(t,v);else S.lev.push({id:uid(),...v});commit('Đã lưu lệnh '+v.sym)},v=>levCalcBox(v,id))}
+function setLevStatus(id,s){const t=S.lev.find(x=>x.id===id);if((t.status==='Chốt lời'||t.status==='Cắt lỗ')&&s!=='Chốt lời'&&s!=='Cắt lỗ'&&!t._reopen){render();return askBox('Mở lại lệnh đã đóng?','Lệnh <b>'+esc(t.sym)+'</b> đã đóng. Đổi sang “'+esc(s)+'” sẽ xoá giá đóng và giờ đóng, lãi/lỗ của lệnh bỏ khỏi vốn.',()=>{t._reopen=1;setLevStatus(id,s);delete t._reopen;save()},'Có, mở lại','Giữ nguyên',1)}
+  if(s==='Chốt lời'||s==='Cắt lỗ'){closeLev(id,s);return}
+  if(s==='Đã dời về 0')t.sl=t.entry;
+  if(s==='Đã dời về dương'&&N(t.sl)&&(String(t.ordertype).startsWith('Sell')?N(t.sl)>=N(t.entry):N(t.sl)<=N(t.entry)))setTimeout(()=>toast('Nhớ bấm ✎ Sửa để nhập SL mới bên phía lãi; SL chưa đổi thì rủi ro treo vẫn tính'),400);
+  t.status=s;if(s==='Chờ lệnh')t.open='';else if(s!=='Huỷ lệnh'&&!t.open)t.open=nowLocal();t.close='';t.exit='';commit(t.sym+': '+s)}
+function closeLev(id,s){const t=S.lev.find(x=>x.id===id);
+  form('Đóng lệnh · '+t.sym,levFields(true),{...t,status:s,close:nowLocal(),exit:t.exit||t.cur||(s==='Cắt lỗ'?t.sl:t.tp)||''},v=>{Object.assign(t,v);if(!t.open)t.open=t.placed||v.close;t.cur='';commit('Đã đóng lệnh '+t.sym);lessonPrompt('lev',id)});
+  $('mask').dataset.cancel='1'}
+
+
+/* ===================================================================
+   TĂNG / GIẢM VỐN
+   =================================================================== */
+function editCap(a,id){const x=id?S.capLog.find(y=>y.id===id):{date:today(),acc:a,type:'Tăng vốn'};
+  form('Tăng / giảm vốn',[{k:'acc',l:'Ví',t:'select',o:['spotCR'],ol:['Lướt spot crypto (USDT)']},{k:'type',l:'Loại',t:'select',o:['Tăng vốn','Giảm vốn']},{k:'date',l:'Ngày',t:'date',req:1},
+    {k:'amount',l:'Số tiền (theo đơn vị của ví)',t:'number',req:1,vn:v=>ACC[v.acc]&&ACC[v.acc].c==='VND'},{k:'note',l:'Ghi chú',full:1}],x,v=>{if(N(v.amount)<=0){toast('Số tiền phải lớn hơn 0');return false}if(v.type==='Giảm vốn'){const room=capNow(v.acc)+(id&&x.type==='Giảm vốn'&&x.acc===v.acc?N(x.amount):0);if(N(v.amount)>room+1e-9){toast('Giảm vốn lớn hơn vốn hiện có của ví ('+money(room,ACC[v.acc].c)+')');return false}}if(id)Object.assign(x,v);else S.capLog.push({id:uid(),...v});commit('Đã ghi '+v.type.toLowerCase())})}
+function delCap(id){askBox('Xoá dòng tăng / giảm vốn này?','Vốn ví, đường vốn và bậc thang rủi ro sẽ tính lại như dòng này chưa từng có.',()=>{snap();S.capLog=S.capLog.filter(x=>x.id!==id);commit('Đã xoá. Lấy lại lần xoá gần nhất: Cài đặt → Dữ liệu → Hoàn tác')},'Có, xoá')}
+
+/* ===================================================================
+   TAB: NHẬT KÝ & ĐÚC KẾT
+   =================================================================== */
+/* ===== Kỳ xem: năm · quý · tháng =====
+   Danh sách dài (nhật ký, đúc kết, lệnh đã đóng, tăng/giảm vốn) lọc theo kỳ để xem lại gọn.
+   Lệnh chưa đóng luôn hiện, không bị lọc. */
+function perInit(k){if(!F.per)F.per={};if(!F.per[k]){let y='all';if(k==='log'){const ds=[...S.lessons.map(x=>x.date),...trades('all').filter(t=>t.closed).map(t=>t.dateOut)].filter(Boolean).sort();y=ds.length?String(ds[ds.length-1]).slice(0,4):String(new Date().getFullYear())}F.per[k]={y,p:'all'}};return F.per[k]}
+function inPer(d,P){if(!P||P.y==='all')return true;d=String(d||'');if(!d)return false;if(d.slice(0,4)!==P.y)return false;if(P.p==='all')return true;const m=+d.slice(5,7);return P.p[0]==='Q'?Math.ceil(m/3)===+P.p.slice(1):m===+P.p.slice(1)}
+function perLabel(P){if(P.y==='all')return'mọi năm';if(P.p==='all')return'năm '+P.y;if(P.p[0]==='Q')return'quý '+P.p.slice(1)+'/'+P.y;return'tháng '+(+P.p.slice(1))+'/'+P.y}
+function qKey(d){d=String(d||'');if(!d)return'Không ngày';return d.slice(0,4)+'-Q'+Math.ceil(+d.slice(5,7)/3)}
+function qName(k){return k==='Không ngày'?k:'Quý '+k.slice(-1)+' · '+k.slice(0,4)}
+function yearsOf(){const s=new Set([String(new Date().getFullYear())]);const add=d=>{d=String(d||'');if(/^\d{4}/.test(d))s.add(d.slice(0,4))};
+  S.spot.forEach(t=>{add(t.dateIn);add(t.dateOut)});S.lev.forEach(t=>{add(t.placed);add(t.open);add(t.close)});S.lessons.forEach(x=>add(x.date));S.capLog.forEach(x=>add(x.date));(S.holdSales||[]).forEach(x=>add(x.date));(S.holdHist||[]).forEach(x=>add(x&&x.d));
+  return[...s].sort().reverse()}
+function perBar(k){const P=perInit(k);
+  const qb=P.y==='all'?'':`<div class="seg">${[['all','Cả năm'],['Q1','Q1'],['Q2','Q2'],['Q3','Q3'],['Q4','Q4']].map(([v,l])=>`<button class="${P.p===v||(v!=='all'&&P.p[0]==='M'&&Math.ceil(+P.p.slice(1)/3)===+v.slice(1))?'on':''}" onclick="setPer('${k}','p','${v}')">${l}</button>`).join('')}</div>
+    <select style="width:auto" onchange="setPer('${k}','p',this.value||'all')"><option value="">Cả tháng…</option>${Array.from({length:12},(_,i)=>'M'+String(i+1).padStart(2,'0')).map(v=>`<option value="${v}" ${P.p===v?'selected':''}>Tháng ${+v.slice(1)}</option>`).join('')}</select>`;
+  return`<div class="perbar"><span class="small muted">📅 Kỳ xem</span><select style="width:auto" onchange="setPer('${k}','y',this.value)"><option value="all" ${P.y==='all'?'selected':''}>Mọi năm</option>${yearsOf().map(y=>`<option ${P.y===y?'selected':''}>${y}</option>`).join('')}</select>${qb}</div>`}
+/* Đầu kỳ dạng YYYY-MM */
+function perStart(P){if(P.y==='all')return'';if(P.p==='all')return P.y+'-01';if(P.p[0]==='Q')return P.y+'-'+String((+P.p.slice(1)-1)*3+1).padStart(2,'0');return P.y+'-'+P.p.slice(1)}
+/* Cắt đường vốn theo kỳ: giữ điểm trong kỳ, thêm điểm đầu kỳ = giá trị cuối kỳ trước; mốc so sánh = đầu kỳ */
+function clipEq(E,P){if(!P||P.y==='all')return E;const st=perStart(P),inside=E.pts.filter(p=>inPer(p.d,P)),prev=E.pts.filter(p=>String(p.d||'').slice(0,7)<st).pop();
+  const pts=(prev?[{...prev,d:st+'-01'}]:[]).concat(inside);return{...E,pts,base:pts.length?pts[0].v:E.base,mdd:mddOf(pts)}}
+/* Lãi/lỗ đã chốt chia cột theo kỳ: mọi năm → tháng (dài quá 18 tháng thì theo quý); năm → 12 tháng; quý → 3 tháng; tháng → tuần */
+function pnlBuckets(list,P,f){f=f||'pnlV';const c=list.filter(t=>t.closed&&t.dateOut);const add=(m,k,v)=>m.set(k,(m.get(k)||0)+v);const m=new Map();let unit='tháng';
+  if(P.y==='all'){const ks=c.map(t=>t.dateOut.slice(0,7)).sort();if(!ks.length)return{items:[],unit};
+    let [y,mo]=ks[0].split('-').map(Number);const [y2,m2]=ks[ks.length-1].split('-').map(Number);const span=(y2-y)*12+m2-mo+1;
+    if(span<=18){for(let i=0;i<span;i++){m.set(y+'-'+String(mo).padStart(2,'0'),0);mo++;if(mo>12){mo=1;y++}}c.forEach(t=>add(m,t.dateOut.slice(0,7),t[f]));
+      return{unit,items:[...m].map(([k,v])=>({l:k.slice(5)+'/'+k.slice(2,4),v}))}}
+    unit='quý';for(let yy=y;yy<=y2;yy++)for(let q=1;q<=4;q++){const k=yy+'-Q'+q;if(k>=qKey(ks[0]+'-01')&&k<=qKey(ks[ks.length-1]+'-01'))m.set(k,0)}
+    c.forEach(t=>add(m,qKey(t.dateOut),t[f]));return{unit,items:[...m].map(([k,v])=>({l:'Q'+k.slice(-1)+'/'+k.slice(2,4),v}))}}
+  const cc=c.filter(t=>inPer(t.dateOut,P));
+  if(P.p==='all'||P.p[0]==='Q'){const ms=P.p==='all'?[1,2,3,4,5,6,7,8,9,10,11,12]:[0,1,2].map(i=>(+P.p.slice(1)-1)*3+1+i);ms.forEach(x=>m.set(x,0));cc.forEach(t=>add(m,+t.dateOut.slice(5,7),t[f]));return{unit,items:[...m].map(([k,v])=>({l:'T'+k,v}))}}
+  unit='tuần';[1,2,3,4,5].forEach(x=>m.set(x,0));cc.forEach(t=>add(m,Math.min(5,Math.ceil(+t.dateOut.slice(8,10)/7)),t[f]));return{unit,items:[...m].map(([k,v])=>({l:'Tuần '+k,v}))}}
+function setPer(k,f,v){const P=perInit(k);P[f]=v;if(f==='y')P.p='all';render()}
+function jumpQ(k,key){const P=perInit(k);P.y=key.slice(0,4);P.p='Q'+key.slice(-1);render()}
+/* Gom theo quý, quý mới nhất mở sẵn, quý cũ gập lại */
+function byQuarter(list,dateOf){const g={};list.forEach(x=>{const k=qKey(dateOf(x));(g[k]=g[k]||[]).push(x)});return Object.keys(g).sort().reverse().map(k=>[k,g[k]])}
+function log(){
+  const f=F.log,P=perInit('log');
+  const Lall=trades(f.acc).filter(t=>t.closed);
+  const L=Lall.filter(t=>inPer(t.dateOut,P)).sort((a,b)=>(b.dateOut||'').localeCompare(a.dateOut||''));
+  const st=tstats(L,'pnlV');
+  const row=t=>`<tr><td>${fdate(t.dateOut)}</td><td>${accTag(t.acc)}</td><td><div class="sym">${av(t.sym)}${esc(t.sym)}</div></td><td class="small">${esc(t.setup)}</td>
+    <td>${t.emo?tag(t.emo,EMO_COLOR[t.emo]||'#64748b'):''}</td><td class="num ${cls(t.pnl)}"><b>${sMoney(t.pnl,t.c)}</b></td><td class="num ${cls(t.R)}">${t.risk?(t.R>0?'+':'')+f2(t.R)+'R':'—'}</td><td class="small" style="color:var(--violet);max-width:260px">${t.lesson?'💡 '+esc(t.lesson):''}</td>
+    <td><button class="ibtn" title="Đúc kết" onclick="lessonFrom('${t.kind}','${t.id}')">📝</button></td></tr>`;
+  let LsAll=S.lessons.slice();if(f.acc!=='all')LsAll=LsAll.filter(x=>x.acc===f.acc);
+  let Ls=LsAll.filter(x=>inPer(x.date,P));if(f.cat)Ls=Ls.filter(x=>x.cat===f.cat);Ls.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const card=x=>{const c=CAT_COLOR[x.cat]||'#64748b';return`<div class="lesson" style="--c:${c}">
+    <div class="flt">${tag(x.cat||'Khác',c)}${accTag(x.acc)}${x.result?tag(x.result,x.result==='Chốt lời'?'#059669':'#e11d48'):''}<span class="small muted" style="margin-left:auto">${fdate(x.date)}</span></div>
+    <h4><span>${x.sym?`<b style="color:${color(x.sym)}">${esc(x.sym)}</b> · `:''}${esc(x.title)}</span><span style="color:#ca8a04;white-space:nowrap">${'★'.repeat(N(x.stars))}</span></h4>
+    ${x.situation?`<div class="row"><b>📋 Tình huống:</b> ${esc(x.situation)}</div>`:''}${x.mistake?`<div class="row"><b>❌ Sai lầm:</b> ${esc(x.mistake)}</div>`:''}
+    ${x.lesson?`<div class="row"><b>💡 Bài học:</b> ${esc(x.lesson)}</div>`:''}${x.action?`<div class="row"><b>🎯 Hành động:</b> ${esc(x.action)}</div>`:''}
+    <div style="text-align:right"><button class="ibtn" onclick="editLesson('${x.id}')">✎</button><button class="ibtn del" onclick="delLesson('${x.id}')">🗑</button></div></div>`};
+  const byCat={};Ls.forEach(x=>byCat[x.cat||'Khác']=(byCat[x.cat||'Khác']||0)+1);
+  /* Bảng tổng kết theo quý: mọi quý trong năm đang chọn (hoặc mọi năm) */
+  const Pq={y:P.y,p:'all'};
+  const qs={};const qa=k=>qs[k]=qs[k]||{n:0,w:0,net:0,R:0,nr:0,les:0,cats:{}};
+  Lall.filter(t=>inPer(t.dateOut,Pq)).forEach(t=>{const q=qa(qKey(t.dateOut));q.n++;if(t.pnl>0)q.w++;q.net+=t.pnlV;if(t.risk){q.R+=t.R;q.nr++}});
+  LsAll.filter(x=>inPer(x.date,Pq)).forEach(x=>{const q=qa(qKey(x.date));q.les++;const c=x.cat||'Khác';q.cats[c]=(q.cats[c]||0)+1});
+  const qRows=Object.keys(qs).sort().reverse().map(k=>{const q=qs[k],top=Object.entries(q.cats).sort((a,b)=>b[1]-a[1])[0];const sel=P.p==='Q'+k.slice(-1)&&P.y===k.slice(0,4);
+    return`<tr class="qrow${sel?' on':''}" onclick="jumpQ('log','${k}')" title="Bấm để xem riêng quý này"><td><b>${qName(k)}</b></td><td class="num">${q.n}</td><td class="num">${q.n?pct(q.w/q.n*100,false):'—'}</td><td class="num ${cls(q.net)}"><b>${sMoney(q.net,'VND',true)}</b></td><td class="num ${cls(q.R)}">${q.nr?f2(q.R/q.nr)+'R':'—'}</td><td class="num">${q.les}</td><td class="small">${top?esc(top[0])+' ('+top[1]+')':'—'}</td></tr>`}).join('');
+  const grp=(list,dateOf,body,sum)=>byQuarter(list,dateOf).map(([k,items],i)=>`<details class="qgrp" ${i===0?'open':''}><summary><b>${qName(k)}</b><span class="small muted">${sum(items)}</span></summary>${body(items)}</details>`).join('');
+  const lesHtml=Ls.length?grp(Ls,x=>x.date,items=>`<div class="lessons">${items.map(card).join('')}</div>`,items=>items.length+' đúc kết'):'<div class="card empty">Chưa có đúc kết trong '+perLabel(P)+'. Bấm 📝 ở một lệnh, hoặc “Thêm đúc kết”.</div>';
+  const th='<thead><tr><th>Ngày đóng</th><th>Ví</th><th>Mã</th><th>Chiến lược</th><th>Tâm lý</th><th class="num">Lãi/lỗ</th><th class="num">R</th><th>Bài học</th><th></th></tr></thead>';
+  const logHtml=L.length?grp(L,t=>t.dateOut,items=>`<div class="tw"><table>${th}<tbody>${items.map(row).join('')}</tbody></table></div>`,items=>{const s=tstats(items,'pnlV');return`${s.n} lệnh · ${s.w} thắng / ${s.l} thua · <b class="${cls(s.net)}">${sMoney(s.net,'VND',true)}</b>`}):'<div class="card empty">Chưa có lệnh đóng trong '+perLabel(P)+'</div>';
+  return`
+  <div class="flt" style="margin-bottom:10px"></div>
+  <div class="flt" style="margin-bottom:14px">${perBar('log')}</div>
+  <div class="grid kpis">
+    ${kpi('Lệnh đã đóng · '+perLabel(P),'✓','#2563eb',String(st.n),`${st.w} thắng · ${st.l} thua`)}
+    ${kpi('Lãi/lỗ','$','#059669',sMoney(st.net,'VND',true),'Gộp các ví đang chọn',cls(st.net))}
+    ${kpi('Số đúc kết','📝','#7c3aed',String(Ls.length),Object.entries(byCat).map(([k,v])=>k+' '+v).join(' · ')||'Chưa có')}
+    ${kpi('Lệnh có bài học','💡','#ca8a04',String(L.filter(t=>t.lesson).length),'trên '+st.n+' lệnh đã đóng')}
+  </div>
+  <div class="sech"><h2>📊 Tổng kết theo quý · ${P.y==='all'?'mọi năm':'năm '+P.y}</h2><span class="sp"></span><span class="small muted">Bấm một quý để xem riêng</span></div>
+  ${qRows?`<div class="tw"><table><thead><tr><th>Quý</th><th class="num">Lệnh đóng</th><th class="num">Thắng</th><th class="num">Lãi/lỗ (USDT)</th><th class="num">R TB</th><th class="num">Đúc kết</th><th>Bài học nhiều nhất</th></tr></thead><tbody>${qRows}</tbody></table></div>`:'<div class="card empty">Chưa có dữ liệu trong năm này</div>'}
+  <div class="sech"><h2>📚 Đúc kết · ${perLabel(P)}</h2><span class="sp"></span><select style="width:auto" onchange="F.log.cat=this.value;render()"><option value="">Tất cả phân loại</option>${LESSON_CATS.map(c=>`<option ${f.cat===c?'selected':''}>${c}</option>`).join('')}</select><button class="btn pri" onclick="editLesson()">＋ Thêm đúc kết</button></div>
+  ${lesHtml}
+  <div class="sech"><h2>🗂 Nhật ký lệnh đã đóng · ${perLabel(P)}</h2><span class="sp"></span><button class="btn" onclick="exportCSV('all')">⤓ Xuất CSV tất cả lệnh</button></div>
+  ${logHtml}`;
+}
+function setLogAcc(k){F.log.acc=k;render()}
+function lessonFields(){return[{k:'date',l:'Ngày',t:'date',req:1},{k:'acc',l:'Ví',t:'select',o:['',...Object.keys(ACC)],ol:['—',...Object.values(ACC).map(v=>v.n)]},{k:'sym',l:'Mã liên quan'},
+  {k:'result',l:'Kết quả lệnh',t:'select',o:['','Chốt lời','Cắt lỗ']},{k:'cat',l:'Phân loại',t:'select',o:LESSON_CATS},{k:'stars',l:'Mức độ quan trọng',t:'select',o:['5','4','3','2','1'],ol:['★★★★★','★★★★','★★★','★★','★']},
+  {k:'title',l:'🚀 Tiêu đề',req:1,full:1},{k:'situation',l:'📋 Tình huống',t:'textarea'},{k:'mistake',l:'❌ Sai lầm',t:'textarea'},{k:'lesson',l:'💡 Bài học',t:'textarea'},{k:'action',l:'🎯 Hành động lần sau',t:'textarea',full:1}]}
+function editLesson(id,pre){const x=id?S.lessons.find(y=>y.id===id):{date:today(),cat:'Kỷ luật',stars:'5',...pre};
+  form(id?'Sửa đúc kết':'Thêm đúc kết',lessonFields(),x,v=>{v.sym=v.sym.toUpperCase();if(id)Object.assign(x,v);else S.lessons.push({id:uid(),...v});commit('Đã lưu đúc kết')})}
+function lessonFrom(kind,id){const t=(kind==='lev'?S.lev:S.spot).find(x=>x.id===id);if(!t)return;const c=kind==='lev'?lcalc(t):scalc(t);
+  editLesson(null,{acc:c.acc,sym:t.sym,title:'Lệnh '+t.sym+(c.closed?(c.pnl>0?' · chốt lời':' · cắt lỗ'):''),result:c.closed?(c.pnl>0?'Chốt lời':'Cắt lỗ'):'',lesson:t.lesson||'',date:String(kind==='lev'?(t.close||t.open||''):(t.dateOut||t.dateIn||'')).slice(0,10)||today()})}
+function lessonPrompt(kind,id){setTimeout(()=>askBox('Viết đúc kết cho lệnh này?','Lệnh đã đóng. Ghi lại điều rút ra lúc còn nhớ rõ.',()=>lessonFrom(kind,id),'Viết đúc kết','Để sau',1),300)}
+function delLesson(id){askBox('Xoá đúc kết này?','Đúc kết sẽ bị xoá khỏi nhật ký.',()=>{snap();S.lessons=S.lessons.filter(x=>x.id!==id);commit('Đã xoá. Lấy lại lần xoá gần nhất: Cài đặt → Dữ liệu → Hoàn tác')},'Có, xoá')}
+
+/* ===================================================================
+   TAB: RỦI RO & KHỐI LƯỢNG
+   =================================================================== */
+let C=null;
+function risk(){
+  const st=S.settings;
+  if(!C)C={mode:'spotCR',entry:'',sl:'',tp:'',rp:'',cp:''};
+  const card=a=>{const lim=openLim(a),c=ACC[a].c,cap=capNow(a),r=openRiskOf(a),p=cap?r/cap*100:0,gc=p>lim?'#e11d48':p>lim*.7?'#d97706':'#059669';
+    const op=trades(a).filter(t=>t.isOpen||t.pending),noSL=op.filter(t=>!N(t.sl)),big=op.filter(t=>a!=='lev'&&cap&&t.val/cap*100>posLim(a)),E=equity(a);
+    return`<div class="card" style="border-top:4px solid ${ACC[a].col}"><h3>${accTag(a)}<span style="margin-left:auto" class="small muted">${op.length} lệnh chưa đóng</span></h3>
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:26px;font-weight:800;color:${gc}">${pct(p,false)}</span><span class="muted small">vốn đang chịu rủi ro · giới hạn ${pct(lim,false)}</span></div>
+      <div class="gauge"><span style="width:${Math.min(p/Math.max(lim,0.01)*100,100)}%;background:${gc}"></span></div>
+      <div class="small muted">Chạm cắt lỗ cùng lúc: mất ${money(r,c)} trên vốn ${money(cap,c)}.</div>
+      <ul class="rules" style="margin-top:8px">
+        <li>${p<=lim?'✅':'⛔'} Tổng rủi ro treo ≤ ${pct(lim,false)} vốn</li>
+        <li>${noSL.length?'⛔':'✅'} Mọi lệnh có cắt lỗ ${noSL.length?`<span class="down">(thiếu: ${noSL.map(t=>esc(t.sym)).join(', ')})</span>`:''}</li>
+        ${a!=='lev'?`<li>${big.length?'⚠️':'✅'} Không lệnh nào vượt ${pct(posLim(a),false)} vốn ${big.length?`<span style="color:var(--amber)">(${big.map(t=>esc(t.sym)).join(', ')})</span>`:''}</li>`:''}
+        <li>${E.mdd<10?'✅':E.mdd<20?'⚠️':'⛔'} Sụt giảm tối đa ${pct(E.mdd,false)} (cảnh báo từ 10%)</li></ul></div>`};
+  const open=trades('all').filter(t=>t.isOpen||t.pending).sort((a,b)=>b.openRisk*(b.c==='VND'?1:fx())-a.openRisk*(a.c==='VND'?1:fx()));
+  const rows=open.map(t=>{const cap=capNow(t.acc);return`<tr><td>${accTag(t.acc)}</td><td><div class="sym">${av(t.sym)}${esc(t.sym)}</div></td><td>${t.kind==='lev'?tag(t.status,ST_COLOR[t.status]):tag('Đang giữ','#d97706')}</td><td class="num">${money(t.val,t.c,true)}</td><td class="num down">${t.sl?(t.openRisk?money(t.openRisk,t.c):'<span class="muted">0 (đã an toàn)</span>'):'<b>Chưa đặt</b>'}</td><td class="num">${pct(cap?t.openRisk/cap*100:0,false)}</td><td class="num ${cls(t.pnl)}">${t.hasPx?sMoney(t.pnl,t.c):'—'}</td></tr>`}).join('');
+  return`
+  <div class="grid g3">${['spotCR'].map(card).join('')}</div>
+  <div class="card calc sec"><h3>🧮 ${C.mode==='lev'?'Tính khối lượng theo rủi ro':'Tính cắt lỗ và khối lượng'} </h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+      ${C.mode!=='lev'?(()=>{const vin=k=>C.mode==='spotVN'?`<input type="text" inputmode="numeric" value="${fmtIn(C[k])}" oninput="liveVN(this);C.${k}=String(pVN(this.value));calcOut()">`:`<input type="number" step="any" value="${C[k]}" oninput="C.${k}=this.value;calcOut()">`;
+        return`<label class="f">Giá mua${vin('entry')}</label><label class="f">Bỏ vào (% vốn ví)<input type="number" step="any" placeholder="VD: 50" value="${C.cp}" oninput="C.cp=this.value;calcOut()"></label><label class="f">% rủi ro mã = % cắt lỗ<input type="number" step="any" placeholder="VD: 10" value="${C.rp}" oninput="C.rp=this.value;calcOut()"></label><label class="f">Giá chốt lời${vin('tp')}</label>`})():''}
+      ${C.mode!=='lev'?'':['entry:Giá vào','sl:Giá cắt lỗ','tp:Giá chốt lời'].map(s=>{const[k,l]=s.split(':');return`<label class="f">${l}${C.mode==='spotVN'?`<input type="text" inputmode="numeric" value="${fmtIn(C[k])}" oninput="liveVN(this);C.${k}=String(pVN(this.value));calcOut()">`:`<input type="number" step="any" value="${C[k]}" oninput="C.${k}=this.value;calcOut()">`}</label>`}).join('')}
+    </div><div id="calcOut"></div></div>
+  <div class="sech"><h2>Lệnh chưa đóng và rủi ro treo</h2></div>
+  <div class="tw"><table><thead><tr><th>Ví</th><th>Mã</th><th>Trạng thái</th><th class="num">Giá trị</th><th class="num">Rủi ro treo</th><th class="num">% vốn ví</th><th class="num">Tạm tính</th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="empty">Không có lệnh đang mở</td></tr>'}</tbody></table></div>
+  <div class="card sec"><h3>📏 Quy tắc của tôi <button class="btn sm" style="margin-left:auto" onclick="go('set')">Chỉnh</button></h3>
+    <div class="grid g3" style="gap:10px">
+      ${[['Đầu tư dài hạn','% rủi ro đặt riêng từng coin','#7c3aed'],['Spot crypto','% rủi ro riêng từng lệnh · một lệnh ≤ '+pct(posLim('spotCR'),false)+' · treo ≤ '+pct(openLim('spotCR'),false)+' vốn ví',ACC.spotCR.col],['Bậc thang','mỗi '+pct(N(st.ladderStep)||10,false)+' sụt từ đỉnh hạ một bậc','#0891b2'],['R:R tối thiểu','1 : '+f2(mRR()),'#ca8a04']].map(([a,b,c])=>`<div style="border-left:4px solid ${c};padding:6px 12px;background:var(--bg2);border-radius:8px"><div class="small muted">${a}</div><b style="font-size:16px">${b}</b></div>`).join('')}
+    </div></div>
+  ${glossary()}`;
+}
+/* ===== Giải thích thuật ngữ (hiện ở tab Rủi ro & Khối lượng) ===== */
+const GLOSS=[
+ ['R','Một đơn vị rủi ro = số tiền bạn chấp nhận mất nếu lệnh chạm cắt lỗ (tính theo cắt lỗ lúc vào lệnh). Lãi +2R nghĩa là lãi gấp 2 lần số tiền đã chấp nhận mất.'],
+ ['R:R (tỷ lệ lời : lỗ)','Khoảng giá từ điểm vào tới chốt lời chia cho khoảng giá từ điểm vào tới cắt lỗ. 1 : 2 nghĩa là lãi dự kiến gấp đôi lỗ dự kiến.'],
+ ['Lãi/lỗ TB mỗi lệnh (R / lệnh)','Lãi/lỗ trung bình của các lệnh đã đóng, gộp cả lệnh thắng và thua; tính bằng tiền hoặc bằng R. Là số đã xảy ra, không phải dự báo.'],
+ ['Entry · SL · TP','Entry = giá vào lệnh. SL (stop loss) = giá cắt lỗ. TP (take profit) = giá chốt lời.'],
+ ['FOMO','Sợ bỏ lỡ: vào lệnh vội vì thấy giá đang chạy, không theo kế hoạch.'],
+ ['Breakout, MA20, Fibo','Tên chiến lược mẫu, bạn tự đổi trong Cài đặt. Breakout = giá vượt vùng cản; MA20 = đường trung bình 20 phiên; Fibo = các mức tỷ lệ Fibonacci.'],
+ ['K · M','Viết tắt số lớn: K = nghìn, M = triệu (ví dụ 12,5K USDT = 12.500 USDT).'],
+ ['Tỷ lệ thắng','Số lệnh có lãi chia cho tổng số lệnh đã đóng. Lệnh hoà vốn hoặc lãi sau phí bằng 0 được tính là lệnh thua.'],
+ ['Hệ số lợi nhuận (Hệ số LN)','Tổng tiền lãi của các lệnh thắng chia cho tổng tiền lỗ của các lệnh thua. Trên 1 là tổng lãi lớn hơn tổng lỗ.'],
+ ['% rủi ro mã (lướt spot)','Khoảng cách từ giá mua tới giá cắt lỗ, tính bằng %. Giá cắt lỗ = giá mua × (1 − % rủi ro mã). Mất trên vốn ví = % bỏ vào × % rủi ro mã. Ví dụ bỏ vào 50% vốn, rủi ro mã 10% thì chạm cắt lỗ mất 5% vốn ví.'],
+ ['Rủi ro treo','Tiền sẽ mất nếu mọi lệnh đang chờ khớp hoặc đang mở cùng chạm cắt lỗ. Lệnh đã dời cắt lỗ về hoà vốn hoặc sang lãi không tính.'],
+ ['Bậc thang','Vốn sụt mỗi một bậc (mặc định 10%) tính từ đỉnh thì mức rủi ro hạ một nấc; vốn hồi thì lên lại. Sổ hạ vốn tính rủi ro.'],
+ ['Sụt từ đỉnh','Vốn hiện tại thấp hơn đỉnh vốn cao nhất trước đó bao nhiêu %. Sụt giảm tối đa là mức sụt lớn nhất từng gặp.'],
+ ['Phí + swap / funding','Phí giao dịch cộng phí qua đêm (funding) của sàn, trừ vào lãi/lỗ khi đóng lệnh.'],
+ ['Khối lượng tự tính (lướt spot)','Vốn ví × % bỏ vào ÷ giá mua. Làm tròn xuống tới 0,00001. Muốn tự nhập khối lượng thì xoá ô Bỏ vào.'],
+];
+function glossary(){return`<div class="sech"><h2>📖 Giải thích thuật ngữ</h2></div><div class="card"><dl class="gloss">${GLOSS.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><div class="small muted" style="margin-top:8px">Mọi con số trong sổ là số liệu ghi nhận từ chính lệnh của bạn, không phải khuyến nghị đầu tư.</div></div>`}
+function setCalcMode(k){if(C.mode!==k)Object.assign(C,{entry:'',sl:'',tp:''});C.mode=k;render()}
+function calcOut(){
+  const o=$('calcOut');if(!o||!C)return;const a=C.mode,c=ACC[a].c;
+  if(a!=='lev'){const e=N(C.entry),r=N(C.rp),cp=N(C.cp),tp=N(C.tp),cap=capNow(a),u=a==='spotVN'?' cổ':'',pv=x=>cap?pct(x/cap*100,false)+' vốn ví':'';
+    if(!(cap>0)){o.innerHTML='<div class="banner" style="margin:12px 0 0">Ví chưa có vốn: vào Cài đặt nhập Tổng vốn và tỷ lệ chia.</div>';return}
+    if(!(e>0&&cp>0&&r>0&&r<100)){o.innerHTML=`<div class="small muted" style="margin-top:12px">Vốn ví ${ACC[a].n}: <b>${money(cap,c)}</b>. Nhập giá mua, % bỏ vào và % rủi ro mã: sổ tính giá cắt lỗ và khối lượng. Mất trên vốn ví = % bỏ vào × % rủi ro mã.</div>`;return}
+    const sl=spotSlOf(a,e,r),q=floorStep(cap*cp/100/e,a==='spotVN'?LOT_VN:STEP_CR),val=q*e,loss=q*(e-sl),rr=tp>e?(tp-e)/(e-sl):0,warn=[];
+    if(!q)warn.push(pct(cp,false)+' vốn chưa đủ mua '+(a==='spotVN'?'một lô 100 cổ':'một bước khối lượng')+' ở giá này.');
+    if(cp>posLim(a))warn.push(`Bỏ vào vượt ${pct(posLim(a),false)} vốn ví (mức “Một lệnh tối đa” trong Cài đặt).`);
+    {const tr=openRiskOf(a);if(tr+loss>cap*openLim(a)/100+0.5)warn.push(`Cộng lệnh này, tổng rủi ro treo của ví là ${money(tr+loss,c)} (${pv(tr+loss)}), vượt mức ${pct(openLim(a),false)} bạn đặt.`)}
+    if(tp&&tp<=e)warn.push('Giá chốt lời phải cao hơn giá mua.');if(rr&&rr<mRR())warn.push('R:R dưới mức tối thiểu bạn đặt (1 : '+f2(mRR())+').');
+    o.innerHTML=`<div class="res">
+      <div><span class="small muted">Giá cắt lỗ</span><b>${price(sl)}</b><span class="small muted">−${pct(r,false)} so với giá mua</span></div>
+      <div><span class="small muted">Khối lượng</span><b style="color:var(--blue)">${qtyFmt(q)}${u}</b></div>
+      <div><span class="small muted">Tiền bỏ vào</span><b>${money(val,c)}</b><span class="small muted">${pv(val)}</span></div>
+      <div><span class="small muted">Mất nếu chạm cắt lỗ</span><b class="down">${money(loss,c)}</b><span class="small muted">${pv(loss)}</span></div>
+      <div><span class="small muted">Tỷ lệ lời : lỗ</span><b style="color:${rr>=mRR()?'var(--up)':rr>=1?'var(--amber)':'var(--down)'}">${rr?'1 : '+f2(rr):'—'}</b></div>
+      <div><span class="small muted">Lãi nếu chạm mục tiêu</span><b class="up">${tp>e?money(q*(tp-e),c):'—'}</b></div></div>
+      <div class="plan">🎯 Bỏ vào <b>${pct(cp,false)}</b> vốn × rủi ro mã <b>${pct(r,false)}</b> = mất tối đa <b>${pct(cp*r/100,false)} vốn ví</b> nếu chạm cắt lỗ.</div>
+      ${warn.length?`<div class="banner" style="margin:12px 0 0">⚠️ ${warn.join(' ')}</div>`:''}`;return}
+  const z=sizing(a,null,C.rp),e=N(C.entry),sl=N(C.sl),tp=N(C.tp);
+  if(!z.p){o.innerHTML='<div class="small muted" style="margin-top:12px">'+(a==='lev'?'Chưa chọn % rủi ro Future: chọn ở ô đầu tab Future.':'Đặt % rủi ro cho mã này để tính khối lượng.')+'</div>';return}
+  if(!e||!sl||e===sl){o.innerHTML=`<div class="small muted" style="margin-top:12px">Số tiền rủi ro mỗi lệnh của ví ${ACC[a].n}: <b>${money(z.usd,c)}</b> (${pct(z.p,false)} × (${a==='lev'?'vốn hiện tại':'vốn tính rủi ro'} ${money(z.avail,c)}). Nhập giá vào và giá cắt lỗ để tính khối lượng.</div>`;return}
+  let q,val,real,win,unit='';const warn=[];
+  if(a==='lev'){const pipSL=Math.abs(e-sl);q=lotFor(z.usd,pipSL);unit=' lot';real=pipSL*q;val=q*e;win=tp?Math.abs(tp-e)*q:0;if(!q)warn.push('Rủi ro mỗi lệnh đang bằng 0.')}
+  else{if(sl>e){o.innerHTML='<div class="banner" style="margin:12px 0 0">⚠️ Spot chỉ mua: giá cắt lỗ phải thấp hơn giá vào.</div>';return}
+    q=floorStep(z.usd/(e-sl),a==='spotVN'?LOT_VN:STEP_CR);real=q*(e-sl);val=q*e;win=tp>e?q*(tp-e):0;if(tp&&tp<=e)warn.push('Giá chốt lời phải cao hơn giá vào.');
+    if(a!=='lev'&&val>capNow(a)*posLim(a)/100)warn.push(`Giá trị lệnh vượt ${pct(posLim(a),false)} vốn ví.`);if(!q)warn.push(capNow(a)>0?'Số tiền rủi ro không đủ một bước lô.':'Ví chưa có vốn: vào Cài đặt nhập Tổng vốn.')}
+  const rr=tp&&(a==='lev'||tp>e)?Math.abs(tp-e)/Math.abs(e-sl):0;if(rr&&rr<mRR())warn.push('R:R dưới mức tối thiểu bạn đặt (1 : '+f2(mRR())+').');
+  o.innerHTML=`<div class="res">
+    <div><span class="small muted">Số tiền rủi ro (${pct(z.p,false)})</span><b class="down">${money(z.usd,c)}</b></div>
+    <div><span class="small muted">Khối lượng theo rủi ro đã đặt</span><b style="color:var(--blue)">${qtyFmt(q)}${unit}</b></div>
+    <div><span class="small muted">${a==='lev'?'Giá trị danh nghĩa':'Giá trị lệnh'}</span><b>${money(val,c)}</b><span class="small muted">${pct(capNow(a)?val/capNow(a)*100:0,false)} vốn</span></div>
+    <div><span class="small muted">Mất nếu chạm cắt lỗ</span><b class="down">${money(real,c)}</b></div>
+    <div><span class="small muted">Tỷ lệ lời : lỗ</span><b style="color:${rr>=mRR()?'var(--up)':rr>=1?'var(--amber)':'var(--down)'}">${rr?'1 : '+f2(rr):'—'}</b></div>
+    <div><span class="small muted">Lãi nếu chạm mục tiêu</span><b class="up">${tp?money(win,c):'—'}</b></div></div>
+    ${warn.length?`<div class="banner" style="margin:12px 0 0">⚠️ ${warn.join(' ')}</div>`:''}`;
+}
+
+/* ===================================================================
+   TAB: PHÂN TÍCH
+   =================================================================== */
+/* ===== Năng lực thật · chỉ ghi nhận số liệu =====
+   So toàn bộ lệnh đã đóng với các lệnh gần nhất của một ví. Không đưa ra khuyến nghị tăng / giảm vốn:
+   người dùng tự đọc số và tự quyết theo kế hoạch của mình. */
+const SKILL={recent:20,sample:30};
+function skillOf(a){
+  const cA=sortClosed(trades(a)),c=cA.filter(t=>inPer(t.dateOut,perInit('ana'))),n=c.length,rc=c.slice(-SKILL.recent);
+  const S0=tstats(c),S1=tstats(rc),L=ladder(a);
+  let lr=0;for(let i=cA.length-1;i>=0&&cA[i].pnl<=0;i--)lr++;
+  let wr=0;for(let i=cA.length-1;i>=0&&cA[i].pnl>0;i--)wr++;
+  return{a,n,S0,S1,rc:rc.length,L,lr,wr};
+}
+function skillCard(a,compact){
+  const k=skillOf(a),c=ACC[a].c,pf=x=>isFinite(x)?f2(x):'∞';
+  const run=k.lr?`thua ${k.lr} lệnh liền`:k.wr?`thắng ${k.wr} lệnh liền`:'—';
+  const note=k.n<SKILL.sample?`Mới có ${k.n} lệnh đã đóng. Dưới ${SKILL.sample} lệnh, các tỷ lệ còn dao động nhiều theo từng lệnh.`:`${k.n} lệnh đã đóng.`;
+  if(compact)return`<div class="card skill" style="--c:${ACC[a].col}" onclick="setAna('${a}')" title="Bấm để xem chi tiết"><div class="small muted">${ACC[a].n}</div>
+    <div class="sv">${k.n} lệnh · thắng ${pct(k.S0.wr,false)}</div><div class="small">TB ${f2(k.S0.avgR)}R/lệnh · hệ số LN ${pf(k.S0.pf)} · sụt từ đỉnh ${pct(k.L.dd,false)}</div></div>`;
+  const row=(l,s)=>`<tr><td>${l}</td><td class="num">${s.n}</td><td class="num">${pct(s.wr,false)}</td><td class="num ${cls(s.avgR)}">${f2(s.avgR)}R</td><td class="num">${pf(s.pf)}</td><td class="num ${cls(s.net)}"><b>${sMoney(s.net,c,true)}</b></td></tr>`;
+  return`<div class="card skill big" style="--c:${ACC[a].col}">
+    <div class="small muted">Năng lực thật · ${ACC[a].n}</div>
+    <div class="tw" style="margin-top:8px"><table><thead><tr><th>Số liệu</th><th class="num">Lệnh</th><th class="num">Thắng</th><th class="num">Lãi/lỗ TB / lệnh</th><th class="num">Hệ số LN</th><th class="num">Lãi/lỗ</th></tr></thead><tbody>${row('Lệnh đã đóng · '+perLabel(perInit('ana')),k.S0)}${row(k.rc+' lệnh gần nhất',k.S1)}</tbody></table></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px">
+      <div><div class="small muted">Sụt từ đỉnh vốn</div><b>${pct(k.L.dd,false)}</b></div>
+      <div><div class="small muted">Chuỗi hiện tại</div><b>${run}</b></div>
+      <div><div class="small muted">Mẫu</div><b>${k.n} lệnh</b></div>
+    </div>
+    <div class="small muted" style="margin-top:8px">${note} Lãi/lỗ TB / lệnh = lãi lỗ trung bình mỗi lệnh đã đóng, tính theo R (1R = số tiền chấp nhận mất khi đặt lệnh). Hệ số LN = tổng tiền lãi ÷ tổng tiền lỗ. Đây là số liệu ghi nhận từ chính các lệnh của bạn, không phải khuyến nghị đầu tư.</div>
+  </div>`;
+}
+/* ===== Phân tích đầu tư dài hạn · chỉ ghi nhận số liệu =====
+   Giá trị danh mục được ghi lại mỗi ngày bạn mở sổ hoặc cập nhật giá (holdHist), để vẽ đường giá trị theo thời gian. */
+function recordHold(){if(!S.holdings.length)return;/* mỗi ngày một điểm */const P=portfolio();if(!Array.isArray(S.holdHist))S.holdHist=[];const d=today(),last=S.holdHist[S.holdHist.length-1];
+  const p={d,v:Math.round(P.total),c:Math.round(P.cost)};if(last&&last.d===d)Object.assign(last,p);else S.holdHist.push(p);if(S.holdHist.length>3660)S.holdHist=S.holdHist.slice(-3660)}
+function holdAna(){
+  const P=portfolio(),R=P.rows;if(!R.length)return'<div class="card empty">Chưa có khoản đầu tư dài hạn nào.</div>';
+  const win=R.filter(r=>r.pnl>0),lose=R.filter(r=>r.pnl<0);const best=R.slice().sort((a,b)=>(b.pp||0)-(a.pp||0))[0],worst=R.slice().sort((a,b)=>(a.pp||0)-(b.pp||0))[0];
+  const maxL=R.reduce((s,r)=>s+r.maxLoss,0),hit=R.filter(r=>r.rst==='hit').length,near=R.filter(r=>r.rst==='near').length;
+  const H=clipEq({pts:(S.holdHist||[]).filter(x=>x&&x.d)},perInit('ana')).pts;let peak=0,mdd=0;H.forEach(x=>{peak=Math.max(peak,x.v);if(peak)mdd=Math.max(mdd,(peak-x.v)/peak*100)});
+  const ch=H.length>=2?H[H.length-1].v-H[0].v:0;
+  const tsum=R.reduce((s,r)=>s+N(r.target),0);const cl={};R.forEach(r=>{const g=cl[r.cls]=cl[r.cls]||{n:0,cost:0,val:0,tg:0};g.n++;g.cost+=r.costV;g.val+=r.value;g.tg+=N(r.target)});
+  const clRows=Object.entries(cl).sort((a,b)=>b[1].val-a[1].val).map(([k,g])=>{const pnl=g.val-g.cost,w=P.total?g.val/P.total*100:0,tw=tsum?g.tg/tsum*100:0;
+    return`<tr><td>${tag(k,CLASSES[k]||'#94a3b8')}</td><td class="num">${g.n}</td><td class="num">${money(g.cost,'VND',true)}</td><td class="num">${money(g.val,'VND',true)}</td><td class="num ${cls(pnl)}"><b>${sMoney(pnl,'VND',true)}</b><div class="small">${g.cost?pct(pnl/g.cost*100):'—'}</div></td><td class="num">${pct(w,false)}</td><td class="num">${tsum?pct(tw,false):'—'}</td><td class="num ${tsum?cls(w-tw):'muted'}">${tsum?(w-tw>=0?'+':'')+f2(w-tw)+' điểm':'—'}</td></tr>`}).join('');
+  const itRows=R.slice().sort((a,b)=>b.value-a.value).map(r=>`<tr><td><b>${esc(r.sym)}</b><div class="small muted">${esc(r.name||'')}</div></td><td>${tag(r.cls,CLASSES[r.cls]||'#94a3b8')}</td><td class="num">${money(r.value,'VND',true)}</td><td class="num ${cls(r.pnl)}"><b>${isFinite(r.pp)?pct(r.pp):'—'}</b><div class="small">${sMoney(r.pnl,'VND',true)}</div></td><td class="num">${pct(r.w,false)}</td><td class="num">${r.rk?`<span class="${r.rst==='hit'?'down':''}" style="${r.rst==='near'?'color:var(--amber)':''}">${r.pnl<0?pct(r.used,false)+' đã dùng':'chưa dùng'}</span><div class="small muted">tối đa ${pct(r.rk,false)} · ${money(r.maxLoss,'VND',true)}</div>`:'<span class="muted">chưa đặt</span>'}</td></tr>`).join('');
+  const pts=H.map(x=>({d:x.d,v:x.v}));
+  return`
+  <div class="grid kpis">
+    ${kpi('Giá trị danh mục','◆','#2563eb',money(P.total,'VND',true),'giá vốn '+money(P.cost,'VND',true))}
+    ${kpi('Lãi/lỗ chưa chốt','▲','#7c3aed',sMoney(P.pnl,'VND',true),(isFinite(P.pp)?pct(P.pp):'—')+' trên giá vốn',cls(P.pnl))}
+    ${(()=>{const sl=S.holdSales.filter(x=>inPer(x.date,perInit('ana'))),n=sl.reduce((a,x)=>a+x.pnl,0);return kpi('Lãi/lỗ đã chốt · '+perLabel(perInit('ana')),'✓','#059669',sMoney(n,'VND',true),sl.length+' lần bán',cls(n))})()}
+    ${kpi('Số khoản','◎','#0891b2',String(R.length),`${win.length} đang lãi · ${lose.length} đang lỗ`)}
+    ${kpi('Khoản tăng nhiều nhất','🔼','#059669',best&&isFinite(best.pp)?pct(best.pp):'—',best?esc(best.sym):'',best?cls(best.pnl):'')}
+    ${kpi('Khoản giảm nhiều nhất','🔽','#e11d48',worst&&worst.pnl<0&&isFinite(worst.pp)?pct(worst.pp):'—',worst&&worst.pnl<0?esc(worst.sym):'không có khoản đang lỗ',worst&&worst.pnl<0?'down':'')}
+    ${kpi('Rủi ro chấp nhận (tổng các mã)','⛨','#db2777',money(maxL,'VND',true),(hit?hit+' mã chạm ngưỡng · ':'')+(near?near+' mã gần ngưỡng':'')||'các mã đã đặt ngưỡng')}
+  </div>
+  <div class="card sec"><h3>📈 Giá trị danh mục theo thời gian · ${perLabel(perInit('ana'))}</h3>${pts.length>=2?lineChart(pts,H[0].c||pts[0].v,'VND'):'<div class="empty">Sổ ghi giá trị danh mục mỗi ngày bạn mở sổ hoặc cập nhật giá. Cần ít nhất 2 ngày để vẽ.</div>'}
+    ${pts.length>=2?`<div class="small muted" style="margin-top:6px">Từ ${fdate(H[0].d)} tới ${fdate(H[H.length-1].d)}: ${sMoney(ch,'VND',true)} (gồm cả tiền mua thêm) · sụt từ đỉnh lớn nhất ${pct(mdd,false)}</div>`:''}</div>
+  <div class="sech"><h2>Theo loại tài sản</h2></div>
+  <div class="tw"><table><thead><tr><th>Loại</th><th class="num">Khoản</th><th class="num">Giá vốn</th><th class="num">Giá trị</th><th class="num">Lãi/lỗ</th><th class="num">Tỷ trọng</th><th class="num">Mục tiêu bạn đặt</th><th class="num">Chênh</th></tr></thead><tbody>${clRows}</tbody></table></div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>Lãi/lỗ từng khoản (% trên giá vốn)</h3>${hbars(R.filter(r=>isFinite(r.pp)).sort((a,b)=>b.pp-a.pp).map(r=>({l:r.sym,v:r.pp,c:r.pp>=0?'#059669':'#e11d48'})),v=>pct(v))}</div>
+    <div class="card"><h3>Đóng góp vào lãi/lỗ danh mục</h3>${hbars(R.filter(r=>r.pnl).sort((a,b)=>b.pnl-a.pnl).map(r=>({l:r.sym,v:r.pnl,c:r.pnl>=0?'#059669':'#e11d48'})),v=>sMoney(v,'VND',true))}</div>
+  </div>
+  <div class="sech"><h2>Từng khoản</h2></div>
+  <div class="tw"><table><thead><tr><th>Mã</th><th>Loại</th><th class="num">Giá trị</th><th class="num">Lãi/lỗ</th><th class="num">Tỷ trọng</th><th class="num">Rủi ro mã</th></tr></thead><tbody>${itRows}</tbody></table></div>
+  <div class="small muted" style="margin-top:8px">Số liệu ghi nhận theo giá bạn cập nhật, không phải khuyến nghị đầu tư. “Rủi ro mã … đã dùng” = phần lỗ hiện tại so với mức lỗ tối đa bạn tự đặt cho mã đó.</div>`;
+}
+function anaSeg(){return seg([['hold','Đầu tư dài hạn'],['spotCR','Lướt spot crypto']],F.ana,'setAna')}
+function ana(){
+  if(F.ana==='hold')return`<div class="flt" style="margin-bottom:14px">${anaSeg()}${perBar('ana')}</div>`+holdAna();
+  const a=F.ana,one=a!=='all',f=one?'pnl':'pnlV',cc=one?ACC[a].c:'VND';
+  const Pa=perInit('ana'),all=trades(a).filter(t=>!t.closed||inPer(t.dateOut,Pa)),st=tstats(all,f);const m=v=>sMoney(v,cc,true);
+  const tbl=(arr,first,colorFn)=>`<div class="tw"><table><thead><tr><th>${first}</th><th class="num">Lệnh</th><th class="num">Thắng %</th><th class="num">R TB</th><th class="num">Hệ số LN</th><th class="num">Lãi/lỗ</th></tr></thead><tbody>${arr.filter(g=>g.n).sort((x,y)=>y.net-x.net).map(g=>`<tr><td>${colorFn?tag(g.k,colorFn(g.k)):`<b>${esc(g.k)}</b>`}</td><td class="num">${g.n}</td><td class="num"><b style="color:${g.wr>=50?'var(--up)':'var(--down)'}">${pct(g.wr,false)}</b></td><td class="num ${cls(g.avgR)}">${f2(g.avgR)}R</td><td class="num">${isFinite(g.pf)?f2(g.pf):'∞'}</td><td class="num ${cls(g.net)}"><b>${m(g.net)}</b></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Chưa có lệnh đã đóng</td></tr>'}</tbody></table></div>`;
+  const Rs=st.list.filter(t=>t.risk).map(t=>t.R);const bins=[['≤-2R',-Infinity,-2],['-2..-1',-2,-1],['-1..0',-1,0],['0..1',0,1],['1..2',1,2],['2..3',2,3],['>3R',3,Infinity]];
+  const hist=bins.map(([l,lo,hi],i)=>({l,v:Rs.filter(r=>r>lo&&r<=hi).length,c:i<3?'#e11d48':'#059669'}));
+  const sk=streaks(all);const best=st.list.slice().sort((x,y)=>y[f]-x[f])[0],worst=st.list.slice().sort((x,y)=>x[f]-y[f])[0];
+  const avgDays=st.n?st.list.reduce((s,t)=>s+t.days,0)/st.n:0;
+  return`
+  <div class="flt" style="margin-bottom:14px">${anaSeg()}${perBar('ana')}</div>
+  <div class="sech" style="margin-top:0"><h2>🎯 Năng lực thật · số liệu ghi nhận · ${perLabel(Pa)}</h2></div>
+  ${a==='all'?`<div class="grid g3 sec">${['spotCR'].map(x=>skillCard(x,1)).join('')}</div>`:skillCard(a)}
+  <div class="grid kpis">
+    ${kpi('Chuỗi thắng dài nhất','🔥','#059669',String(sk.bw),'lệnh liên tiếp')}
+    ${kpi('Chuỗi thua dài nhất','❄','#e11d48',String(sk.bl),'lệnh liên tiếp')}
+    ${kpi('Lệnh tốt nhất','▲','#2563eb',best?m(best[f]):'—',best?`${esc(best.sym)} · ${fdate(best.dateOut)}`:'',best?cls(best[f]):'')}
+    ${kpi('Lệnh tệ nhất','▼','#db2777',worst?m(worst[f]):'—',worst?`${esc(worst.sym)} · ${fdate(worst.dateOut)}`:'',worst?cls(worst[f]):'')}
+    ${kpi('Thời gian giữ TB','⏱','#ca8a04',avgDays.toFixed(1)+' ngày','Với lệnh đã đóng')}
+  </div>
+  <div class="grid g2 sec">
+    <div class="card"><h3>📊 Phân phối kết quả theo R (số lệnh)</h3>${barChart(hist,cc,true)}</div>
+    <div class="card"><h3>🧠 Lãi/lỗ theo tâm lý khi vào lệnh</h3>${hbars(groupBy(all,'emo',f).filter(g=>g.n).sort((x,y)=>y.net-x.net).map(g=>({l:g.k,v:g.net,c:g.net>=0?EMO_COLOR[g.k]:'#e11d48'})),m)}<div class="small muted" style="margin-top:8px">Trạng thái nào làm mình thắng, trạng thái nào làm mình thua.</div></div>
+  </div>
+  <div class="sech"><h2>Hiệu quả theo chiến lược</h2></div>${tbl(groupBy(all,'setup',f),'Chiến lược',k=>color(k))}
+  <div class="grid g2 sec">
+    <div><div class="sech" style="margin-top:6px"><h2>Theo mã</h2></div>${tbl(groupBy(all,'sym',f),'Mã')}</div>
+    <div><div class="sech" style="margin-top:6px"><h2>Theo tâm lý</h2></div>${tbl(groupBy(all,'emo',f),'Tâm lý',k=>EMO_COLOR[k]||'#64748b')}</div>
+  </div>`;
+}
+function setAna(k){F.ana=k;render()}
+
+/* ===================================================================
+   TAB: CÀI ĐẶT
+   =================================================================== */
+function setAlloc(k,v){const s=S.settings;if(N(s.capTotal)>0&&Math.abs(allocSum(s)-100)<0.001&&(S.spot.length||S.lev.length||S.capLog.length)&&!S.sample&&!setAlloc._ok){render();return askBox('Đổi vốn ban đầu khi sổ đã có lệnh?','Đổi tổng vốn hoặc tỷ lệ sẽ đổi vốn ban đầu của các ví, kéo theo % lãi, bậc thang và rủi ro đã tính.<br>Muốn tăng hay giảm vốn về sau thì dùng <b>Tăng / giảm vốn</b>.',()=>{setAlloc._ok=1;setAlloc(k,v);setAlloc._ok=0},'Vẫn đổi','Không đổi',1)}if(k==='capTotal')s.capTotal=N(v);else s.alloc[k]=N(v);
+  if(applyAlloc(s)){C=null;commit('Đã chia vốn theo tỷ lệ')}else{save();render();if(N(s.capTotal)>0)toast('Tổng tỷ lệ phải bằng 100% mới chia vốn')}}
+function setCapHold(v){v=N(v);if(!(v>=0)||cashH()+v-N(S.settings.capHold)<-0.005){toast('Vốn mới nhỏ hơn số đã mua coin');return render()}addCash(v-N(S.settings.capHold));S.settings.capHold=v;S.settings.capTotal=v+N(S.settings.capCR);commit('Đã lưu vốn dài hạn')}
+function setCapCR(v){v=N(v);if(!(v>=0))return render();const go2=()=>{S.settings.capCR=v;S.settings.capTotal=v+N(S.settings.capHold);C=null;commit('Đã lưu vốn lướt spot')};if(S.spot.length||S.capLog.length){render();return askBox('Đổi vốn ban đầu?','Ví lướt spot đã có lệnh. Đổi số này sẽ tính lại % lãi và bậc thang từ đầu. Muốn thêm hay bớt vốn từ nay thì dùng <b>Tăng / giảm vốn</b>.',go2,'Vẫn đổi','Không đổi',1)}go2()}
+function allocCard(){const s=S.settings,i=(k,l,fn,h)=>`<label class="f">${l}<input type="text" inputmode="decimal" value="${N(s[k])?fmtIn(s[k]):''}" oninput="liveVN(this)" onchange="${fn}(pVN(this.value))"><span class="small muted" style="font-weight:400">${h}</span></label>`;
+  return`<div class="card"><h3>💼 Vốn ban đầu (USDT)</h3><div class="grid" style="gap:12px">${i('capHold','Đầu tư dài hạn','setCapHold','Phần chưa mua coin nằm ở dòng USDT trong danh mục dài hạn.')}${i('capCR','Lướt spot','setCapCR','Tách riêng, không tính trong vốn dài hạn.')}<div>Tổng cộng: <b>${money(N(s.capHold)+N(s.capCR))}</b></div></div></div>`}
+function set(){
+  const s=S.settings;const fh=(k,l,hint)=>fld(k,l).replace('</label>',`<span class="small muted" style="font-weight:400">${hint}</span></label>`);const fld=(k,l,t='number')=>`<label class="f">${l}<input type="${t}" step="any" value="${esc(s[k])}" onchange="${t==='number'?`if(!(N(this.value)>0)){toast('Giá trị phải lớn hơn 0');render();return}`:''}S.settings.${k}=${t==='number'?'N(this.value)':'this.value'};C=null;commit('Đã lưu cài đặt')"></label>`;
+  const caps=S.capLog.filter(x=>inPer(x.date,perInit('cap'))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<tr><td>${fdate(x.date)}</td><td>${accTag(x.acc)}</td><td>${tag(x.type,x.type==='Giảm vốn'?'#e11d48':'#059669')}</td><td class="num ${x.type==='Giảm vốn'?'down':'up'}"><b>${x.type==='Giảm vốn'?'-':'+'}${money(x.amount,ACC[x.acc]?.c||'VND')}</b></td><td class="small muted">${esc(x.note)}</td><td><button class="ibtn" onclick="editCap('${x.acc}','${x.id}')">✎</button><button class="ibtn del" onclick="delCap('${x.id}')">🗑</button></td></tr>`).join('');
+  return`<div class="grid g2">
+  <div class="card"><h3>👤 Thông tin sổ</h3><div class="grid" style="gap:12px">
+    ${fld('owner','Tên chủ sổ (hiện trên tiêu đề)','text')}
+    <div class="small muted">Đồng bộ: <b>${syText()}</b></div><div class="flt"><button class="btn sm" onclick="syPull(1)">↻ Đồng bộ ngay</button><button class="btn sm" onclick="syOut()">Ngắt máy này</button></div>
+  </div></div>
+  ${allocCard()}
+  <div class="card" style="grid-column:1/-1"><h3>📏 Quy tắc quản trị rủi ro</h3>
+    <div class="small muted" style="margin:-4px 0 12px">Mỗi khối là quy tắc của một loại. Đã có sẵn mức mặc định, chỉ đổi khi bạn có quy tắc riêng.</div>
+    <div class="grid rules">
+      <div class="rblk" style="--c:#7c3aed"><div class="rh">🌳 Đầu tư dài hạn</div>
+        <div class="small" style="line-height:1.6">Không có quy tắc chung. Mỗi khoản tự đặt khi thêm vào danh mục:<br>· <b>% rủi ro mã</b>: mức lỗ tối đa chấp nhận trên giá vốn của mã đó.<br>· <b>Tỷ trọng mục tiêu</b>: phần trăm danh mục bạn muốn dành cho mã đó.</div>
+        <button class="btn sm" style="margin-top:10px" onclick="go('hold')">Mở tab Đầu tư dài hạn</button></div>
+      <div class="rblk" style="--c:#ea580c"><div class="rh">⚡ Lướt spot crypto</div>
+        <div class="small muted">Vốn ví = phần “Lướt spot crypto” đã chia ở trên (USDT). % rủi ro mỗi lệnh đặt riêng khi ghi lệnh.</div>
+        ${fh('maxPosCR','Một lệnh tối đa (% vốn ví)','Giá trị một lệnh vượt mức này thì sổ nhắc.')}
+        ${fh('maxOpenCR','Tổng rủi ro treo tối đa (% vốn ví)','Tổng tiền mất nếu mọi lệnh crypto đang giữ cùng chạm cắt lỗ.')}</div>
+      <div class="rblk" style="--c:#0891b2"><div class="rh">🔗 Quy tắc lướt spot khác</div>
+        ${fh('ladderStep','Bậc thang (% sụt từ đỉnh) · mặc định 10','Vốn ví sụt mỗi bậc này từ đỉnh thì sổ hạ vốn tính rủi ro một bậc.')}
+        ${fh('minRR','R:R tối thiểu của tôi (1 : x)','Lệnh có tỷ lệ lời : lỗ dưới mức này thì sổ tô màu và nhắc.')}</div>
+    </div></div>
+  <div class="card"><h3>🎯 Chiến lược hay dùng</h3><div class="grid" style="gap:12px">
+    <div class="flt">${s.setups.map(x=>tag(x,color(x))).join('')}</div>
+    <label class="f">Danh sách chiến lược để chọn khi ghi lệnh (cách nhau dấu phẩy)<input value="${esc(s.setups.join(', '))}" onchange="S.settings.setups=this.value.split(',').map(x=>x.trim()).filter(Boolean);commit('Đã lưu chiến lược')"></label>
+    <div class="small muted">Mặc định 3 chiến lược: Tỷ lệ vàng · Chỉ báo · Breakout. </div>
+  </div></div>
+  </div>
+  <div class="sech"><h2>💸 Tăng / giảm vốn</h2><span class="sp"></span>${perBar('cap')}<button class="btn pri" onclick="editCap('spotCR')">＋ Ghi tăng / giảm vốn</button></div>
+  <div class="tw"><table><thead><tr><th>Ngày</th><th>Ví</th><th>Loại</th><th class="num">Số tiền</th><th>Ghi chú</th><th></th></tr></thead><tbody>${caps||'<tr><td colspan="6" class="empty">Chưa có</td></tr>'}</tbody></table></div>
+  <div class="grid g2 sec">
+  <div class="card"><h3>💾 Dữ liệu</h3><p class="small muted" style="margin-bottom:12px">Dữ liệu tự đồng bộ giữa các máy qua kho GitHub riêng tư. Vẫn có thể sao lưu ra file.</p>
+    <div class="flt"><button class="btn pri" onclick="exportJSON()">⤓ Sao lưu (.json)</button><button class="btn" onclick="$('fileIn').click()">⤒ Khôi phục từ file</button><button class="btn" onclick="exportCSV('all')">Xuất lệnh CSV</button><button class="btn" onclick="exportCSV('hold')">Xuất danh mục CSV</button><button class="btn" onclick="window.print()">🖨 In</button></div>${(()=>{const x=snapInfo();return x?`<div class="small muted" style="margin-top:10px">Có bản chụp tự động lúc ${fdate(x.at)} (trước lần xoá / tải mẫu / khôi phục gần nhất). <button class="btn sm" onclick="undoSnap()">↶ Hoàn tác về bản này</button></div>`:''})()}</div>
+  <div class="card"><h3>⚠️ Làm mới</h3><p class="small muted" style="margin-bottom:12px">Xoá toàn bộ dữ liệu để bắt đầu sổ mới. Việc xoá áp dụng cho mọi máy đã kết nối.</p>
+    <div class="flt"><button class="btn red" onclick="clearAll()">Xoá toàn bộ dữ liệu</button></div></div>
+  </div>`;
+}
+function loadSample(){askBox('Tải dữ liệu mẫu?','Dữ liệu hiện tại sẽ được thay bằng dữ liệu mẫu. Sổ tự chụp một bản để hoàn tác.',()=>{snap();const th=S.settings.theme;S=sample();S.settings.theme=th;C=null;commit('Đã tải dữ liệu mẫu')},'Tải mẫu','Thôi')}
+
+/* ===================================================================
+   FORM CHUNG (có ô tính tự động)
+   =================================================================== */
+/* ===== Ô tiền VND có dấu chấm phân cách (3.500.000.000) =====
+   Chỉ áp cho ô tính bằng VND. Ô USDT giữ dấu chấm thập phân như sàn (96000.5), để không lẫn. */
+function fmtIn(n){if(n===''||n==null)return'';const x=Number(n);if(!isFinite(x))return String(n);const[i,d]=String(x).split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(d?','+d:'')}
+function pVN(t){t=String(t??'').trim();if(t==='')return'';return N(t.replace(/\./g,'').replace(',','.'))}
+function liveVN(el){const raw=el.value,pos=el.selectionStart??raw.length;const before=raw.slice(0,pos).replace(/[^\d,]/g,'').length;
+  let[i,...d]=raw.replace(/[^\d,]/g,'').split(',');i=(i||'').replace(/^0+(?=\d)/,'');
+  const out=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(d.length?','+d.join(''):'');if(out===raw)return;el.value=out;
+  let c=0,p=0;while(p<out.length&&c<before){if(/[\d,]/.test(out[p]))c++;p++}try{el.setSelectionRange(p,p)}catch(e){}}
+function vnOn(f,vals){return typeof f.vn==='function'?!!f.vn(vals):!!f.vn}
+function form(title,fields,obj,onSave,calc){
+  $('mTitle').textContent=title;
+  $('mBody').innerHTML=fields.map(f=>{
+    if(f.calc)return calc?'<div class="calcbox" id="fmCalc"></div>':'';
+    if(f.t==='hint')return`<div class="hint">${esc(f.l)}</div>`;
+    const v=obj[f.k]??'',id='fm_'+f.k;let inp;
+    if(f.t==='select')inp=`<select id="${id}">${f.o.map((o,i)=>`<option value="${esc(o)}" ${String(v)===String(o)?'selected':''}>${esc((f.ol&&f.ol[i])||o||'—')}</option>`).join('')}</select>`;
+    else if(f.t==='textarea')inp=`<textarea id="${id}" rows="2">${esc(v)}</textarea>`;
+    else if(f.vn){const on=vnOn(f,obj);inp=`<input id="${id}" type="text" inputmode="decimal" data-vn="${on?1:0}" value="${esc(on?fmtIn(v):v)}" placeholder="${esc(f.ph||'')}" autocomplete="off">`}
+    else inp=`<input id="${id}" type="${f.t==='number'?'text':(f.t||'text')}" ${f.t==='number'?'inputmode="decimal" autocomplete="off"':''} value="${esc(v)}" placeholder="${esc(f.ph||'')}" ${f.list?`list="dl_${f.k}"`:''}>${f.list?`<datalist id="dl_${f.k}">${f.list.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`:''}`;
+    return`<label class="f ${f.full?'full':''}">${esc(f.l)}${f.req?' *':''}${inp}</label>`}).join('');
+  const valOf=(f,el)=>el.dataset.vn==='1'?String(pVN(el.value)):el.value.trim();
+  const read=()=>{const v={};fields.forEach(f=>{if(!f.k)return;const el=$('fm_'+f.k);if(el)v[f.k]=valOf(f,el)});return v};
+  const remode=()=>{const vals={...obj,...read()};fields.forEach(f=>{if(!f.vn||typeof f.vn!=='function')return;const el=$('fm_'+f.k);if(!el)return;const on=vnOn(f,vals)?'1':'0';if(el.dataset.vn===on)return;const num=vals[f.k];el.dataset.vn=on;el.value=on==='1'?fmtIn(num):(num===''?'':String(num))})};
+  const upd=()=>{if(calc&&$('fmCalc'))$('fmCalc').innerHTML=calc(read())};
+  $('mBody').oninput=$('mBody').onchange=e=>{if(e.target.closest('#fmCalc'))return;if(e.type==='input'&&e.target.dataset&&e.target.dataset.vn==='1')liveVN(e.target);if(e.target.tagName==='SELECT')remode();upd()};upd();
+  $('mSave').onclick=()=>{const v={};for(const f of fields){if(!f.k)continue;const el=$('fm_'+f.k);const x=valOf(f,el);
+      if(f.req&&x===''){el.focus();el.style.borderColor='var(--red)';toast('Vui lòng điền: '+f.l);return}
+      if((f.t==='number'||f.vn)&&x!==''&&!/^-?\d+([.,]\d+)?$/.test(String(x).trim())){el.focus();el.style.borderColor='var(--red)';toast('Ô “'+f.l+'” phải là số (số lẻ dùng dấu chấm hoặc dấu phẩy)');return}
+      v[f.k]=(f.t==='number'||f.vn)?(x===''?'':N(x)):x}
+    if(onSave(v)===false)return;closeModal(true)};
+  $('mask').classList.add('on');$('mask')._read=read;$('mask')._init=JSON.stringify(read());setTimeout(()=>$('mBody').querySelector('input,select,textarea')?.focus(),50);
+}
+function tryClose(){const m=$('mask');if(m._read&&JSON.stringify(m._read())!==m._init)return askBox('Đóng mà không lưu?','Những gì vừa nhập trong biểu mẫu sẽ mất.',()=>closeModal(),'Đóng, không lưu','Nhập tiếp');closeModal()}
+function useVal(k,v){const el=$('fm_'+k);if(el){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}}
+function closeModal(saved){$('mask').classList.remove('on');if($('mask').dataset.cancel){delete $('mask').dataset.cancel;if(!saved)render()}}
+document.addEventListener('keydown',e=>{if($('ask').classList.contains('on')){if(e.key==='Escape')$('aNo').click();return}if(!$('mask').classList.contains('on'))return;if(e.key==='Escape')tryClose();if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&e.target.tagName!=='BUTTON'&&!e.target.getAttribute('list')){e.preventDefault();$('mSave').click()}});
+$('mask').addEventListener('mousedown',e=>{if(e.target.id==='mask')tryClose()});
+
+/* ===================================================================
+   LƯU, NHẬP, XUẤT
+   =================================================================== */
+function commit(msg){recordHold();save();render();if(msg)toast(msg)}
+function toggleTheme(){S.settings.theme=S.settings.theme==='dark'?'light':'dark';commit()}
+/* Bản chụp an toàn: trước khi xoá, tải mẫu hay khôi phục, giữ bản hiện tại để hoàn tác */
+function snap(){if(!(S.spot.length||S.lev.length||S.holdings.length||S.lessons.length||S.capLog.length))return;try{localStorage.setItem(LS+'-ban-chup',JSON.stringify({at:nowLocal(),d:S}))}catch(e){}}
+function snapInfo(){try{const x=JSON.parse(localStorage.getItem(LS+'-ban-chup'));return x&&x.d?x:null}catch(e){return null}}
+function undoSnap(){const x=snapInfo();if(!x)return;askBox('Hoàn tác?','Đưa sổ về bản lúc <b>'+fdate(x.at)+'</b>. Bản đang có được giữ lại làm bản chụp, bấm Hoàn tác lần nữa là quay lại.<br><span class="small muted">Sổ chỉ giữ một bản chụp: lần xoá gần nhất.</span>',()=>{const cur=JSON.stringify({at:nowLocal(),d:S});S=fix(x.d);try{localStorage.setItem(LS+'-ban-chup',cur)}catch(e){}C=null;commit('Đã hoàn tác. Bấm Hoàn tác lần nữa để quay lại bản vừa rồi')},'Hoàn tác','Thôi',1)}
+function clearAll(fromBanner){askBox(fromBanner?'Bắt đầu sổ mới?':'Xoá toàn bộ dữ liệu?',fromBanner?'Mọi dữ liệu đang có trong sổ (kể cả lệnh bạn đã nhập thêm vào dữ liệu mẫu) sẽ được xoá để bắt đầu sổ của riêng mình. Sổ tự chụp một bản để hoàn tác.':'Mọi khoản đầu tư, lệnh, nhật ký và đúc kết sẽ bị xoá. Nên bấm <b>Sao lưu</b> trước. Sổ tự chụp một bản để hoàn tác.',()=>{snap();S=blank();C=null;commit('Sổ mới đã sẵn sàng. Vào Cài đặt nhập Tổng vốn và tỷ lệ chia.');if(fromBanner)go('set')},fromBanner?'Bắt đầu sổ mới':'Có, xoá hết','Thôi',!!fromBanner)}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exportJSON(){download(`so-dau-tu-${today()}.json`,JSON.stringify(S,null,1),'application/json');toast('Đã tải file sao lưu')}
+function importJSON(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.holdings||!d.spot||!d.lev)throw 0;askBox('Khôi phục từ file?','Dữ liệu hiện tại sẽ được thay bằng dữ liệu trong file <b>'+esc(f.name)+'</b>. Sổ tự chụp một bản để hoàn tác.',()=>{snap();S=fix(d);C=null;commit('Đã khôi phục dữ liệu')},'Khôi phục','Thôi',1)}catch(e){toast('File không hợp lệ: hãy chọn file .json tải từ nút Sao lưu')}inp.value=''};r.readAsText(f)}
+function exportCSV(kind){
+  const q=v=>{let x=typeof v==='number'?String(v):String(v??'');if(/^-?\d+\.\d+$/.test(x))x=x.replace('.',',');return`"${x.replace(/"/g,'""')}"`};let rows;
+  if(kind==='hold'){rows=[['Mã','Tên','Loại','Số lượng','Giá vốn','Giá hiện tại','Giá trị','Lãi/lỗ','Tỷ trọng mục tiêu %','Ghi chú']];
+    S.holdings.forEach(h=>{const c=hcalc(h);rows.push([h.sym,h.name,h.cls,h.qty,h.cost,h.price,Math.round(c.value),Math.round(c.pnl),h.target,h.note])})}
+  else{rows=[['Ví','Đơn vị','Mã','Loại lệnh','Trạng thái','Ngày vào','Ngày ra','Giá vào','Khối lượng','Cắt lỗ','Chốt lời','Giá ra','Phí','Lãi/lỗ','Lãi/lỗ (USDT)','R','Chiến lược','Tâm lý','Ghi chú','Bài học']];
+    [...trades('all'),...S.lev.filter(t=>t.status==='Huỷ lệnh').map(t=>({...t,kind:'lev',acc:'lev',c:'USDT',pnl:0,pnlV:0,R:0}))].filter(t=>kind==='all'||t.kind===kind).forEach(t=>rows.push([ACC[t.acc].n,t.c,t.sym,t.kind==='lev'?t.ordertype:'Mua',t.kind==='lev'?t.status:(t.closed?'Đã đóng':'Đang giữ'),
+      t.kind==='lev'?(t.open||t.placed):t.dateIn,t.kind==='lev'?t.close:t.dateOut,t.entry,t.kind==='lev'?t.lot:t.qty,t.sl,t.tp,t.exit,t.fee,+t.pnl.toFixed(2),Math.round(t.pnlV),t.R.toFixed(2),t.setup,t.emo,t.note,t.lesson]))}
+  download(`${kind==='hold'?'danh-muc':'lenh-'+(kind==='lev'?'future':kind)}-${today()}.csv`,'﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv');toast('Đã xuất CSV')
+}
+/* ===================================================================
+   ĐỒNG BỘ qua kho GitHub riêng tư. Khoá truy cập chỉ nằm trong trình duyệt của máy đã kết nối.
+   =================================================================== */
+const GH='https://api.github.com/repos/tranniem/so-quan-tri-von/contents/so.json';
+const SYK=LS+'-dong-bo';
+var SY=(()=>{try{return JSON.parse(localStorage.getItem(SYK))||{}}catch(e){return{}}})();
+let syMsg='',syT=0,syBusy=false,syReady=false,syAsk=false;
+function sySave(){try{localStorage.setItem(SYK,JSON.stringify(SY))}catch(e){}}
+function syText(){return SY.token?(syMsg||'Đang kết nối…'):'Chưa kết nối'}
+function sySay(m){syMsg=m;$('hFx').textContent=syText()}
+/* Dấu vân tay nội dung, bỏ lịch sử giá trị theo ngày và nền sáng/tối: hai thứ này không tính là sửa đổi */
+function sySig(d){const{holdHist,...r}=d;const t=JSON.stringify({...r,settings:{...r.settings,theme:0}});let h=5381;for(let i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h+'.'+t.length}
+const syFull=()=>sySig(S)+'|'+JSON.stringify((S.holdHist||[]).slice(-1));
+const b64=t=>{const b=new TextEncoder().encode(t);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
+const unb64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function syReq(opt={}){const r=await fetch(GH+(opt.method?'':'?t='+Date.now()),{cache:'no-store',...opt,headers:{Authorization:'Bearer '+SY.token,Accept:'application/vnd.github+json'}});
+  if(r.status===401||r.status===403){const e=new Error('khoa');e.st=r.status;throw e}return r}
+const syTime=()=>new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+function syQueue(){if(!syReady||!SY.token)return;clearTimeout(syT);syT=setTimeout(syPush,1200)}
+async function syPush(){if(syBusy||syAsk||!SY.token){if(syBusy)syQueue();return}const now=syFull();if(now===SY.full)return;
+  syBusy=true;let clash=false;sySay('Đang lưu…');const sig=sySig(S),body=JSON.stringify(S,null,1);
+  try{const r=await syReq({method:'PUT',body:JSON.stringify({message:'Cập nhật sổ '+nowLocal(),content:b64(body),...(SY.sha?{sha:SY.sha}:{})})});
+    if(r.status===409||r.status===422)clash=true;else if(!r.ok)throw new Error(r.status);
+    else{SY.sha=(await r.json()).content.sha;SY.sig=sig;SY.full=now;sySave();sySay('✓ Đã lưu '+syTime())}}
+  catch(e){syFail(e)}
+  syBusy=false;if(clash)return syPull();if(syFull()!==now)syQueue()}
+function syFail(e){sySay(e.message==='khoa'?'⚠ Khoá hết hạn hoặc sai':'⚠ Chưa gửi được, sẽ thử lại')}
+function syTake(d,sha){S=fix(d);SY.sha=sha;SY.sig=sySig(S);SY.full=syFull();sySave();C=null;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+async function syPull(loud){if(!SY.token||syBusy||syAsk||$('mask').classList.contains('on'))return false;syBusy=true;let ok=false;
+  try{const r=await syReq();
+    if(r.status===404)throw new Error('khoa');if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    if(j.sha!==SY.sha){const d=JSON.parse(unb64(j.content));if(!d.holdings||!d.spot||!d.lev)throw new Error('file');
+      if(SY.sha&&sySig(S)!==SY.sig&&sySig(fix(JSON.parse(JSON.stringify(d))))!==sySig(S)){syAsk=true;
+        askBox('Hai máy cùng sửa sổ','Máy này có thay đổi chưa gửi, còn máy khác đã lưu một bản mới hơn. Anh muốn giữ bản nào?<br><span class="small muted">Bản không chọn được giữ làm bản chụp, lấy lại ở Cài đặt → Dữ liệu → Hoàn tác.</span>',
+          ()=>{syAsk=false;snap();syTake(d,j.sha);render();sySay('✓ Đã lấy bản mới '+syTime())},'Lấy bản máy khác','Giữ bản máy này',1,
+          ()=>{syAsk=false;try{localStorage.setItem(LS+'-ban-chup',JSON.stringify({at:nowLocal(),d}))}catch(e){}SY.sha=j.sha;sySave();save()});
+      }else syTake(d,j.sha)}
+    ok=true;sySay('✓ Đã đồng bộ '+syTime());if(loud)toast('Đã đồng bộ')}
+  catch(e){syFail(e);if(loud)toast('Chưa đồng bộ được')}
+  syBusy=false;if(ok&&!syAsk){syReady=true;recordHold();save();render()}return ok}
+function lockHtml(){return`<div class="card" style="max-width:460px;margin:40px auto"><h3>🔒 Sổ riêng tư</h3><p class="muted" style="line-height:1.6;margin:0 0 14px">Dán khoá truy cập để mở sổ trên máy này. Mỗi máy chỉ cần dán một lần.</p>
+  <label class="f">Khoá truy cập<input id="syKey" type="password" autocomplete="off" placeholder="github_pat_…" onkeydown="if(event.key==='Enter')syIn()"></label>
+  <div id="syErr" class="small down" style="min-height:20px;margin:8px 0"></div><button class="btn pri" onclick="syIn()">Mở sổ</button></div>`}
+async function syIn(){const k=$('syKey').value.trim(),er=t=>{const x=$('syErr');if(x)x.textContent=t};if(!k)return er('Chưa dán khoá.');er('Đang kiểm tra…');SY={token:k};
+  if(await syPull()){sySave();render();return}SY={};er('Không mở được. Khoá chưa đúng, đã hết hạn, hoặc máy đang mất mạng.');$('hFx').textContent=syText()}
+function syOut(){askBox('Ngắt máy này?','Xoá khoá và bản sổ đang lưu trên máy này. Sổ trong kho riêng tư vẫn còn nguyên.'+(sySig(S)!==SY.sig?'<br><b>Máy này còn thay đổi chưa gửi, ngắt là mất.</b>':''),()=>{clearTimeout(syT);syReady=false;Object.keys(localStorage).filter(k=>k.startsWith(LS)).forEach(k=>localStorage.removeItem(k));SY={};syMsg='';S=blank();render()},'Ngắt','Thôi')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SY.token)syPull();else if(document.hidden&&syReady){clearTimeout(syT);syPush()}});
+window.addEventListener('online',()=>{if(SY.token)syPull()});
+S=load();render();
+if(SY.token)syPull().then(ok=>{if(!ok&&!syAsk){syReady=true;recordHold();save();render()}});
+</script>
+</body>
+</html>
