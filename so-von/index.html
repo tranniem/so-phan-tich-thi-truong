@@ -630,7 +630,7 @@ function editHold(id){const h=id?S.holdings.find(x=>x.id===id):{cls:'Crypto'};
     {k:'use',l:'Tiền mua lấy từ',t:'select',o:['cash','no'],ol:['USDT chưa mua coin','Không trừ (tiền ngoài sổ)']},
     {calc:1},{t:'hint',l:'Dấu chấm là số lẻ, không dùng để ngăn hàng nghìn: sáu mươi nghìn gõ 60000. Xem dòng “Tiền mua” để kiểm lại trước khi lưu.'},
     {k:'note',l:'Luận điểm đầu tư / điều kiện bán',t:'textarea',full:1}],{use:'cash',...h},v=>{
-      if(N(v.qty)<=0||N(v.cost)<=0||N(v.price)<0||N(v.target)<0||N(v.riskPct)<0||N(v.riskPct)>=100){toast('Số lượng và giá mua phải lớn hơn 0; rủi ro phải dưới 100%');return false}
+      const chua=id&&!N(v.qty)&&!N(h.qty)&&N(v.cost)>=0;if((!chua&&(N(v.qty)<=0||N(v.cost)<=0))||N(v.price)<0||N(v.target)<0||N(v.riskPct)<0||N(v.riskPct)>=100){toast('Số lượng và giá mua phải lớn hơn 0; rủi ro phải dưới 100%');return false}
       v.sym=v.sym.toUpperCase().replace(/[\s/]*USDT$/,'').trim();if(!v.sym){toast('Mã coin chưa đúng');return false}
       if(S.holdings.some(x=>x.sym===v.sym&&x.id!==id)){toast(v.sym+' đã có trong danh mục: bấm ✎ ở dòng đó để sửa');return false}
       if(!N(v.price))v.price=v.cost;const d=N(v.qty)*N(v.cost)-old,use=v.use;delete v.use;
